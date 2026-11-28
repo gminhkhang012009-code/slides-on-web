@@ -27,16 +27,38 @@
   html { scroll-padding-top: env(safe-area-inset-top, 0px); }
   body { margin: 0; color: var(--text); font-family: var(--body); background: #000; min-height: 100%; }
 
-  /* nền tĩnh (không animation) nên rất nhẹ */
+  /* Nền sinh thái mới: lớp màu xanh sâu, ánh sáng chuyển động chậm */
   .bg {
-    position: fixed; inset: 0; z-index: -1;
-    animation: fadeIn 1.6s ease-out both;
+    position: fixed; inset: 0; z-index: -1; overflow: hidden;
     background:
-      radial-gradient(600px 420px at 12% 8%, rgba(94,231,255,.22), transparent 70%),
-      radial-gradient(640px 460px at 88% 30%, rgba(139,123,255,.26), transparent 70%),
-      radial-gradient(520px 380px at 40% 100%, rgba(255,138,76,.18), transparent 70%),
-      radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px) 0 0 / 26px 26px,
-      var(--bg);
+      radial-gradient(ellipse at 12% 16%, rgba(37, 190, 145, .25), transparent 38%),
+      radial-gradient(ellipse at 88% 18%, rgba(57, 175, 211, .19), transparent 42%),
+      radial-gradient(ellipse at 50% 100%, rgba(124, 195, 91, .16), transparent 45%),
+      linear-gradient(145deg, #061b1b 0%, #071522 48%, #071c20 100%);
+    animation: fadeIn 1.6s ease-out both;
+    isolation: isolate;
+  }
+  .bg::before, .bg::after {
+    content: ""; position: absolute; inset: -18%; pointer-events: none;
+  }
+  .bg::before {
+    background:
+      radial-gradient(ellipse at 22% 35%, rgba(71, 224, 160, .15), transparent 24%),
+      radial-gradient(ellipse at 77% 62%, rgba(76, 201, 218, .13), transparent 25%),
+      radial-gradient(ellipse at 48% 88%, rgba(172, 224, 112, .10), transparent 23%);
+    filter: blur(30px);
+    animation: atmosphereDrift 19s ease-in-out infinite alternate;
+  }
+  .bg::after {
+    inset: 0;
+    background-image: radial-gradient(rgba(210,255,239,.12) .75px, transparent 1px);
+    background-size: 34px 34px;
+    opacity: .18;
+    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+  }
+  @keyframes atmosphereDrift {
+    from { transform: translate3d(-2%, -1%, 0) scale(.98) rotate(-2deg); }
+    to { transform: translate3d(2%, 2%, 0) scale(1.06) rotate(2deg); }
   }
   .glass {
     background: var(--glass);
@@ -229,6 +251,95 @@
 
 
 
+  /* Slide mở đầu được làm tối giản như một bìa thuyết trình học sinh:
+     bỏ các quả cầu/emoji bay và dùng màu giấy, nét lá vẽ đơn giản. */
+  #slide-1 {
+    justify-content: center;
+    text-align: left;
+  }
+  #slide-1 .intro-panel {
+    width: min(100%, 980px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px;
+    align-items: center;
+    gap: clamp(18px, 4vw, 42px);
+    padding: clamp(28px, 5vw, 58px);
+    color: #253d2d;
+    background: #f1f0e7;
+    border: 1px solid rgba(37, 61, 45, .14);
+    border-left: 7px solid #718f68;
+    border-radius: 12px;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, .2);
+  }
+  #slide-1 .intro-eyebrow {
+    margin: 0 0 18px;
+    color: #688269;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  #slide-1 h1 {
+    max-width: 15ch;
+    margin: 0;
+    color: #233d2d;
+    font-family: var(--head);
+    font-size: clamp(38px, 5.6vw, 70px);
+    font-weight: 800;
+    line-height: 1.07;
+    letter-spacing: -.045em;
+    text-align: left;
+    text-shadow: none;
+    animation: none;
+  }
+  #slide-1 .topic {
+    max-width: 650px;
+    margin: 22px 0 0;
+    padding-top: 17px;
+    border-top: 1px solid rgba(45, 76, 53, .2);
+    color: #405d45;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0;
+    text-shadow: none;
+    animation: none;
+  }
+  #slide-1 .intro-credit {
+    margin: 22px 0 0;
+    color: #71816e;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .035em;
+  }
+  #slide-1 .intro-credit span { padding: 0 5px; color: #9aa68f; }
+  #slide-1 .intro-illustration {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 150px;
+  }
+  #slide-1 .intro-illustration svg {
+    display: block;
+    width: min(100%, 138px);
+    height: auto;
+  }
+  @media (max-width: 560px) {
+    #slide-1 .intro-panel {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      padding: 27px 24px 24px;
+    }
+    #slide-1 .intro-illustration {
+      justify-content: start;
+      min-height: 78px;
+    }
+    #slide-1 .intro-illustration svg { width: 76px; }
+    #slide-1 .intro-eyebrow { margin-bottom: 13px; }
+    #slide-1 .topic { margin-top: 17px; padding-top: 14px; }
+    #slide-1 .intro-credit { margin-top: 15px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .pill, .pill svg, .pill small, main, .bg { animation: none; }
     .deck-slide { transition: none; filter: none; transform: none; }
@@ -245,6 +356,190 @@
       animation-timing-function: cubic-bezier(.22, 1, .36, 1);
     }
   }
+
+
+  /* ===== Nội dung trình chiếu chủ đề BẢO VỆ MÔI TRƯỜNG KHÔNG KHÍ ===== */
+  .deck-slide .eco-page {
+    width: min(100%, 980px);
+    max-height: calc(100dvh - 142px);
+    overflow: auto;
+    padding: 8px 4px 18px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(116, 220, 184, .35) transparent;
+  }
+  .eco-kicker {
+    margin: 0 0 12px; color: #8be7c1; font-size: 12px; font-weight: 700;
+    letter-spacing: .2em; text-transform: uppercase;
+  }
+  .eco-title {
+    margin: 0; color: #f1fff9; font-family: var(--head); font-weight: 800;
+    font-size: clamp(34px, 5.2vw, 62px); line-height: 1.04;
+    letter-spacing: -.04em; text-wrap: balance;
+    text-shadow: 0 0 34px rgba(69, 220, 163, .18);
+  }
+  .eco-lead {
+    max-width: 720px; margin: 15px 0 0; color: rgba(221, 245, 236, .78);
+    font-size: clamp(15px, 1.8vw, 18px); line-height: 1.7;
+  }
+  .eco-layout {
+    display: grid; grid-template-columns: 1.06fr .94fr; gap: clamp(20px, 4vw, 42px);
+    align-items: center; margin-top: clamp(22px, 4vh, 38px);
+  }
+  .eco-copy { text-align: left; }
+  .eco-points { display: grid; gap: 12px; margin-top: 22px; }
+  .eco-point {
+    display: flex; align-items: flex-start; gap: 12px; padding: 13px 15px;
+    border: 1px solid rgba(195, 255, 231, .12); border-radius: 17px;
+    background: linear-gradient(130deg, rgba(230,255,245,.075), rgba(230,255,245,.025));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 28px rgba(0,0,0,.14);
+    -webkit-backdrop-filter: blur(13px) saturate(145%);
+    backdrop-filter: blur(13px) saturate(145%);
+    animation: ecoRise .7s both;
+  }
+  .eco-point:nth-child(2) { animation-delay: .1s; }
+  .eco-point:nth-child(3) { animation-delay: .2s; }
+  .eco-point:nth-child(4) { animation-delay: .3s; }
+  .eco-point strong { display: block; color: #f0fff8; font-size: 15px; margin-bottom: 3px; }
+  .eco-point span:last-child { color: rgba(220,244,235,.72); font-size: 13px; line-height: 1.55; }
+  .eco-point-icon {
+    width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center;
+    border-radius: 13px; background: rgba(93, 222, 172, .13);
+    border: 1px solid rgba(134, 240, 197, .2); font-size: 19px;
+  }
+  .eco-art {
+    position: relative; min-height: 310px; display: grid; place-items: center;
+    border: 1px solid rgba(189, 255, 227, .14); border-radius: 30px;
+    background: radial-gradient(circle at 50% 42%, rgba(100,226,177,.14), transparent 58%),
+                linear-gradient(145deg, rgba(220,255,240,.09), rgba(220,255,240,.018));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 22px 55px rgba(0,0,0,.2);
+    -webkit-backdrop-filter: blur(18px) saturate(145%); backdrop-filter: blur(18px) saturate(145%);
+    overflow: hidden;
+  }
+  .eco-art svg { width: min(92%, 390px); height: auto; overflow: visible; }
+  .eco-art .orbit { transform-origin: 180px 150px; animation: orbitSpin 22s linear infinite; }
+  .eco-art .particle { animation: airFloat 4.5s ease-in-out infinite alternate; }
+  .eco-art .particle:nth-child(2n) { animation-delay: -1.4s; }
+  .eco-art .leaf-motion { transform-origin: center; animation: leafSway 3.8s ease-in-out infinite; }
+  .eco-art .air-line { stroke-dasharray: 10 13; animation: airFlow 7s linear infinite; }
+  .eco-art .soft-pulse { transform-origin: center; animation: softPulse 3.2s ease-in-out infinite; }
+  @keyframes orbitSpin { to { transform: rotate(360deg); } }
+  @keyframes airFloat { from { transform: translateY(8px); opacity: .45; } to { transform: translateY(-12px); opacity: 1; } }
+  @keyframes leafSway { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg); } }
+  @keyframes airFlow { to { stroke-dashoffset: -92; } }
+  @keyframes softPulse { 0%,100% { transform: scale(.96); opacity: .5; } 50% { transform: scale(1.06); opacity: .95; } }
+  @keyframes ecoRise { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+  .eco-stat {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 17px;
+    padding: 9px 13px; border: 1px solid rgba(144, 239, 199, .2); border-radius: 999px;
+    color: #c9f8e4; background: rgba(67, 188, 139, .09); font-size: 12px;
+  }
+  .eco-cards {
+    display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px;
+    margin-top: clamp(24px, 4vh, 38px);
+  }
+  .eco-card {
+    position: relative; min-height: 190px; padding: 20px 17px; text-align: left;
+    border: 1px solid rgba(200,255,233,.14); border-radius: 22px;
+    background: linear-gradient(145deg, rgba(231,255,244,.09), rgba(231,255,244,.025));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 16px 32px rgba(0,0,0,.16);
+    -webkit-backdrop-filter: blur(16px) saturate(145%); backdrop-filter: blur(16px) saturate(145%);
+    overflow: hidden; animation: ecoRise .72s both;
+  }
+  .eco-card:nth-child(2) { animation-delay: .1s; }
+  .eco-card:nth-child(3) { animation-delay: .2s; }
+  .eco-card:nth-child(4) { animation-delay: .3s; }
+  .eco-card::after {
+    content: ""; position: absolute; width: 120px; height: 120px; right: -46px; top: -54px;
+    border-radius: 50%; background: rgba(100, 228, 172, .1); filter: blur(2px);
+  }
+  .eco-card-icon {
+    position: relative; z-index: 1; display: grid; place-items: center;
+    width: 52px; height: 52px; margin-bottom: 16px; border-radius: 17px;
+    border: 1px solid rgba(163,245,205,.2); background: rgba(74,194,144,.13);
+    font-size: 26px; animation: iconBob 3.4s ease-in-out infinite;
+  }
+  .eco-card:nth-child(2) .eco-card-icon { animation-delay: -.7s; }
+  .eco-card:nth-child(3) .eco-card-icon { animation-delay: -1.4s; }
+  .eco-card:nth-child(4) .eco-card-icon { animation-delay: -2.1s; }
+  @keyframes iconBob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+  .eco-card h3 { position: relative; z-index: 1; margin: 0 0 7px; color: #f2fff8; font: 700 17px var(--head); }
+  .eco-card p { position: relative; z-index: 1; margin: 0; color: rgba(220,244,235,.73); font-size: 13px; line-height: 1.55; }
+  .eco-note { margin-top: 17px; color: rgba(207,238,224,.55); font-size: 11px; text-align: left; }
+  .eco-steps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; margin-top: 24px; }
+  .eco-step {
+    display: flex; gap: 13px; align-items: flex-start; padding: 16px;
+    border-radius: 19px; border: 1px solid rgba(193,255,227,.13);
+    background: rgba(222,255,240,.055); text-align: left;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    animation: ecoRise .7s both;
+  }
+  .eco-step:nth-child(2) { animation-delay: .1s; }
+  .eco-step:nth-child(3) { animation-delay: .2s; }
+  .eco-step:nth-child(4) { animation-delay: .3s; }
+  .eco-step .n {
+    flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center;
+    border-radius: 12px; color: #05251b; background: linear-gradient(135deg,#b6f6d0,#55d6a0);
+    font: 800 15px var(--head); box-shadow: 0 4px 18px rgba(75,218,157,.18);
+  }
+  .eco-step strong { display: block; color: #f0fff8; font-size: 14px; margin-bottom: 4px; }
+  .eco-step p { margin: 0; color: rgba(220,244,235,.72); font-size: 12px; line-height: 1.55; }
+  .eco-video-page { width: min(100%, 920px); text-align: center; }
+  .eco-video-page .eco-title { font-size: clamp(30px, 4.2vw, 48px); }
+  .video-shell {
+    position: relative; width: min(100%, 850px); margin: 22px auto 0; padding: 9px;
+    border-radius: 25px; border: 1px solid rgba(203,255,234,.2);
+    background: linear-gradient(140deg, rgba(236,255,246,.16), rgba(236,255,246,.045));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 20px 55px rgba(0,0,0,.34), 0 0 34px rgba(89,218,166,.08);
+    -webkit-backdrop-filter: blur(20px) saturate(155%); backdrop-filter: blur(20px) saturate(155%);
+    animation: ecoRise .8s both;
+  }
+  .video-frame {
+    display: block; width: 100%; aspect-ratio: 16 / 9; max-height: min(52vh, 490px);
+    border: 0; border-radius: 17px; background: #020c0a;
+  }
+  .video-caption { margin: 13px auto 0; max-width: 760px; color: rgba(220,244,235,.72); font-size: 13px; line-height: 1.6; }
+  .video-fallback { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; color: #aaf0ce; font-size: 12px; text-decoration: none; border-bottom: 1px solid rgba(170,240,206,.32); }
+  .video-fallback:hover { color: #fff; }
+  .closing-art { position: relative; width: min(82vw, 420px); margin: 26px auto 0; height: 180px; display: grid; place-items: center; }
+  .closing-art .glow-ring { position: absolute; width: 140px; height: 140px; border: 1px solid rgba(154,242,194,.34); border-radius: 50%; box-shadow: 0 0 45px rgba(82,220,151,.12), inset 0 0 35px rgba(82,220,151,.08); animation: ringBreath 4s ease-in-out infinite; }
+  .closing-art .glow-ring:nth-child(2) { width: 190px; height: 190px; animation-delay: -1s; }
+  .closing-art .glow-ring:nth-child(3) { width: 250px; height: 250px; animation-delay: -2s; }
+  @keyframes ringBreath { 0%,100% { transform: scale(.95); opacity: .36; } 50% { transform: scale(1.06); opacity: .9; } }
+  .closing-leaf { position: relative; z-index: 1; font-size: 78px; filter: drop-shadow(0 12px 28px rgba(74,225,143,.3)); animation: leafSway 4s ease-in-out infinite; }
+  .intro-decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .intro-decor .intro-orb { position: absolute; border-radius: 50%; filter: blur(1px); border: 1px solid rgba(197,255,224,.18); background: radial-gradient(circle at 34% 28%, rgba(208,255,229,.28), rgba(63,190,133,.035) 68%); animation: orbDrift 8s ease-in-out infinite alternate; }
+  .intro-decor .intro-orb.one { width: 150px; height: 150px; left: 7%; top: 18%; }
+  .intro-decor .intro-orb.two { width: 90px; height: 90px; right: 13%; bottom: 20%; animation-delay: -3s; }
+  .intro-decor .intro-leaf { position: absolute; font-size: 36px; opacity: .42; animation: leafSway 5s ease-in-out infinite; }
+  .intro-decor .intro-leaf.one { right: 12%; top: 19%; }
+  .intro-decor .intro-leaf.two { left: 16%; bottom: 17%; font-size: 26px; animation-delay: -1.8s; }
+  @keyframes orbDrift { from { transform: translate3d(0,8px,0) scale(.95); } to { transform: translate3d(12px,-14px,0) scale(1.05); } }
+  @media (max-width: 760px) {
+    .deck-slide .eco-page { max-height: calc(100dvh - 128px); }
+    .eco-layout { grid-template-columns: 1fr; }
+    .eco-art { min-height: 220px; }
+    .eco-art svg { max-width: 285px; }
+    .eco-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .eco-card { min-height: 165px; padding: 16px 14px; }
+    .eco-step { padding: 13px; }
+    .video-shell { margin-top: 17px; padding: 6px; border-radius: 19px; }
+    .video-frame { max-height: 36vh; border-radius: 14px; }
+    .closing-art { height: 130px; }
+  }
+  @media (max-width: 460px) {
+    .eco-cards, .eco-steps { grid-template-columns: 1fr 1fr; gap: 9px; }
+    .eco-card { min-height: 185px; }
+    .eco-card h3 { font-size: 15px; }
+    .eco-card p { font-size: 12px; }
+    .eco-point { padding: 11px; }
+    .eco-art { min-height: 190px; }
+    .eco-video-page .eco-title { font-size: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bg::before, .eco-art *, .eco-card-icon, .eco-point, .eco-step, .video-shell,
+    .closing-art *, .intro-decor * { animation: none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -256,15 +551,29 @@
   </div>
 
   <main id="slideDeck" aria-label="Các trang trình chiếu">
-    <!-- SLIDE 01: giữ nguyên nội dung mở đầu đã hoàn thiện. -->
+    <!-- SLIDE 01: Giữ nguyên lời chào và chủ đề đã hoàn thiện. -->
     <section class="hero deck-slide is-active" id="slide-1" aria-hidden="false">
-      <div>
-        <h1>Xin chào tất cả các bạn và cô (thầy)</h1>
-        <p class="topic">Chủ đề: Bảo vệ môi trường không khí</p>
+      <div class="intro-panel">
+        <div class="intro-copy">
+          <p class="intro-eyebrow">Bài thuyết trình KHTN</p>
+          <h1>Dự án bảo vệ môi trường</h1>
+          <p class="topic">Chủ đề: Bảo vệ môi trường không khí</p>
+          <p class="intro-credit">KHTN 6A10 <span aria-hidden="true">·</span> Tổ 3</p>
+        </div>
+        <div class="intro-illustration" aria-hidden="true">
+          <svg viewBox="0 0 140 160" role="img">
+            <path d="M70 145 C69 116 73 91 83 63" fill="none" stroke="#54785a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M76 112 C43 105 24 82 27 49 C58 49 80 71 76 112Z" fill="#c9ddc2" stroke="#54785a" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M76 112 C64 88 48 68 28 51" fill="none" stroke="#54785a" stroke-width="2" stroke-linecap="round"/>
+            <path d="M79 88 C78 59 96 35 124 29 C132 57 114 81 79 88Z" fill="#a9c99f" stroke="#54785a" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M80 87 C94 66 108 48 123 31" fill="none" stroke="#54785a" stroke-width="2" stroke-linecap="round"/>
+            <path d="M70 145 C60 149 53 150 44 149" fill="none" stroke="#54785a" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
       </div>
     </section>
 
-    <!-- SLIDE 02: trang giới thiệu thành viên; nội dung chi tiết sẽ bổ sung sau. -->
+    <!-- SLIDE 02: Giữ nguyên phần giới thiệu thành viên để bổ sung tên sau. -->
     <section class="deck-slide members-slide" id="slide-2" aria-hidden="true">
       <div class="members-content">
         <p class="section-kicker">KHTN 6A10 · TỔ 3</p>
@@ -275,7 +584,173 @@
         </div>
       </div>
     </section>
+
+    <!-- SLIDE 03: Khái niệm không khí ô nhiễm + hình minh họa chuyển động. -->
+    <section class="deck-slide" id="slide-3" aria-hidden="true">
+      <div class="eco-page">
+        <p class="eco-kicker">01 · Hiểu về không khí</p>
+        <div class="eco-layout">
+          <div class="eco-copy">
+            <h2 class="eco-title">Không khí sạch quan trọng thế nào?</h2>
+            <p class="eco-lead">Không khí bao quanh chúng ta và rất cần thiết cho sự sống. Khi bụi, khói và các chất ô nhiễm xuất hiện ở mức gây hại, chất lượng không khí sẽ suy giảm.</p>
+            <div class="eco-points">
+              <div class="eco-point"><span class="eco-point-icon">💨</span><span><strong>Không khí ô nhiễm</strong><span>Có thể chứa bụi, khói và các chất khí gây hại cho sức khỏe.</span></span></div>
+              <div class="eco-point"><span class="eco-point-icon">🔬</span><span><strong>Bụi mịn PM2.5</strong><span>Hạt rất nhỏ, có thể đi sâu vào phổi khi chúng ta hít thở.</span></span></div>
+            </div>
+            <div class="eco-stat">✦ Không khí sạch là nền tảng của cuộc sống khỏe mạnh</div>
+          </div>
+          <div class="eco-art" aria-label="Minh họa luồng không khí sạch và những chiếc lá đang chuyển động">
+            <svg viewBox="0 0 360 300" role="img" aria-hidden="true">
+              <defs>
+                <radialGradient id="airGlow"><stop stop-color="#9bf4c9" stop-opacity=".34"/><stop offset="1" stop-color="#9bf4c9" stop-opacity="0"/></radialGradient>
+                <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c7ffd9"/><stop offset="1" stop-color="#31b982"/></linearGradient>
+              </defs>
+              <circle cx="180" cy="145" r="115" fill="url(#airGlow)" class="soft-pulse"/>
+              <g fill="none" stroke="#8eeac0" stroke-opacity=".28">
+                <circle cx="180" cy="145" r="82" stroke-width="1.2"/>
+                <circle cx="180" cy="145" r="112" stroke-width="1" stroke-dasharray="4 9" class="orbit"/>
+              </g>
+              <g fill="none" stroke="#a8f5d0" stroke-width="2.5" stroke-linecap="round" opacity=".7">
+                <path class="air-line" d="M35 115 C90 70 120 90 155 112 S245 154 325 100"/>
+                <path class="air-line" d="M28 172 C93 205 118 183 164 164 S260 112 330 177"/>
+                <path class="air-line" d="M57 222 C115 192 145 220 190 218 S268 202 310 222" opacity=".55"/>
+              </g>
+              <g class="leaf-motion">
+                <path d="M178 194 C115 151 119 91 190 63 C235 119 225 171 178 194Z" fill="url(#leafGrad)" stroke="#d0ffe0" stroke-opacity=".65" stroke-width="2"/>
+                <path d="M178 194 C178 147 184 106 190 65 M179 159 L150 126 M183 137 L209 112" fill="none" stroke="#e4ffed" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+              </g>
+              <g fill="#d0ffe3">
+                <circle class="particle" cx="66" cy="74" r="4"/><circle class="particle" cx="287" cy="65" r="3"/>
+                <circle class="particle" cx="300" cy="239" r="5"/><circle class="particle" cx="73" cy="231" r="3"/>
+                <circle class="particle" cx="251" cy="269" r="2.5"/><circle class="particle" cx="112" cy="42" r="2.5"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <p class="eco-note">Tham khảo khái niệm và tác động của chất ô nhiễm: Tổ chức Y tế Thế giới (WHO).</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: Các nguồn gây ô nhiễm. -->
+    <section class="deck-slide" id="slide-4" aria-hidden="true">
+      <div class="eco-page">
+        <p class="eco-kicker">02 · Nhận diện nguồn phát thải</p>
+        <h2 class="eco-title">Điều gì làm không khí ô nhiễm?</h2>
+        <p class="eco-lead">Khói, bụi và khí thải có thể đến từ nhiều hoạt động hằng ngày và sản xuất.</p>
+        <div class="eco-cards">
+          <article class="eco-card"><div class="eco-card-icon">🚗</div><h3>Giao thông</h3><p>Khí thải từ xe máy, ô tô và các phương tiện sử dụng nhiên liệu.</p></article>
+          <article class="eco-card"><div class="eco-card-icon">🏭</div><h3>Nhà máy</h3><p>Khói và khí thải phát sinh trong một số hoạt động công nghiệp.</p></article>
+          <article class="eco-card"><div class="eco-card-icon">🔥</div><h3>Đốt ngoài trời</h3><p>Đốt rác, lá cây hoặc phụ phẩm nông nghiệp tạo ra khói và bụi.</p></article>
+          <article class="eco-card"><div class="eco-card-icon">🏗️</div><h3>Công trình</h3><p>Hoạt động xây dựng, đào đường và vận chuyển vật liệu có thể phát tán bụi.</p></article>
+        </div>
+        <div class="eco-art" style="min-height:115px; margin-top:18px; padding:14px 20px;">
+          <svg viewBox="0 0 760 90" role="img" aria-label="Các hạt bụi bay theo luồng gió">
+            <path d="M12 52 C140 4 202 82 330 42 S550 14 748 50" fill="none" stroke="#9be9c2" stroke-width="2" stroke-dasharray="7 10" class="air-line"/>
+            <g fill="#c4f6dc">
+              <circle class="particle" cx="85" cy="34" r="5"/><circle class="particle" cx="185" cy="67" r="3"/><circle class="particle" cx="292" cy="25" r="4"/><circle class="particle" cx="410" cy="55" r="5"/><circle class="particle" cx="525" cy="30" r="3"/><circle class="particle" cx="670" cy="60" r="4"/>
+            </g>
+            <g fill="#76d7a9" opacity=".65"><circle cx="145" cy="49" r="2"/><circle cx="365" cy="22" r="2"/><circle cx="590" cy="65" r="2"/></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: Tác động của ô nhiễm không khí. -->
+    <section class="deck-slide" id="slide-5" aria-hidden="true">
+      <div class="eco-page">
+        <p class="eco-kicker">03 · Vì sao cần bảo vệ?</p>
+        <h2 class="eco-title">Ô nhiễm không khí ảnh hưởng ra sao?</h2>
+        <p class="eco-lead">Chúng ta hít thở mỗi ngày, vì vậy chất lượng không khí có liên quan trực tiếp đến sức khỏe và môi trường sống.</p>
+        <div class="eco-layout">
+          <div class="eco-art" style="min-height:300px;">
+            <svg viewBox="0 0 340 280" role="img" aria-label="Minh họa lá cây được bao quanh bởi các hạt bụi">
+              <defs><radialGradient id="dustGlow"><stop stop-color="#f5d98b" stop-opacity=".28"/><stop offset="1" stop-color="#f5d98b" stop-opacity="0"/></radialGradient></defs>
+              <circle cx="170" cy="140" r="108" fill="url(#dustGlow)" class="soft-pulse"/>
+              <g fill="#e9d59d" opacity=".82">
+                <circle class="particle" cx="64" cy="71" r="4"/><circle class="particle" cx="270" cy="54" r="3"/><circle class="particle" cx="287" cy="184" r="5"/><circle class="particle" cx="53" cy="202" r="3"/><circle class="particle" cx="225" cy="232" r="2.5"/>
+                <circle class="particle" cx="113" cy="39" r="2.5"/><circle class="particle" cx="119" cy="237" r="4"/><circle class="particle" cx="300" cy="117" r="2"/>
+              </g>
+              <g transform="translate(170 148)" class="leaf-motion">
+                <path d="M0 62 C-70 18 -65 -60 9 -91 C67 -44 57 25 0 62Z" fill="#48c993" stroke="#b9f6d4" stroke-width="2"/>
+                <path d="M0 62 L9 -90 M2 21 L-31 -17 M5 -5 L36 -39" fill="none" stroke="#d7ffe7" stroke-width="2.3" stroke-linecap="round"/>
+              </g>
+              <circle cx="170" cy="148" r="118" fill="none" stroke="#d7e9a6" stroke-opacity=".26" stroke-dasharray="4 8" class="orbit"/>
+            </svg>
+          </div>
+          <div class="eco-points">
+            <div class="eco-point"><span class="eco-point-icon">🫁</span><span><strong>Hệ hô hấp</strong><span>Bụi mịn có thể đi sâu vào phổi; ô nhiễm có thể làm nặng thêm bệnh hen suyễn.</span></span></div>
+            <div class="eco-point"><span class="eco-point-icon">❤️</span><span><strong>Sức khỏe lâu dài</strong><span>Phơi nhiễm lâu dài có liên quan đến nguy cơ mắc một số bệnh tim và phổi.</span></span></div>
+            <div class="eco-point"><span class="eco-point-icon">🌫️</span><span><strong>Môi trường sống</strong><span>Khói bụi làm không gian sống kém trong lành và có thể làm giảm tầm nhìn.</span></span></div>
+          </div>
+        </div>
+        <p class="eco-note">Nguồn: WHO – Health impacts of air pollution.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: Việc học sinh và cộng đồng có thể làm. -->
+    <section class="deck-slide" id="slide-6" aria-hidden="true">
+      <div class="eco-page">
+        <p class="eco-kicker">04 · Hành động xanh</p>
+        <h2 class="eco-title">Chúng ta có thể làm gì?</h2>
+        <p class="eco-lead">Những lựa chọn nhỏ, được nhiều người cùng thực hiện, góp phần giảm khói bụi và xây dựng môi trường sống trong lành hơn.</p>
+        <div class="eco-steps">
+          <div class="eco-step"><span class="n">01</span><div><strong>Di chuyển xanh</strong><p>Đi bộ, đi xe đạp khi phù hợp; ưu tiên phương tiện công cộng hoặc đi chung xe.</p></div></div>
+          <div class="eco-step"><span class="n">02</span><div><strong>Không đốt rác</strong><p>Không đốt rác, lá cây hay phụ phẩm ngoài trời; phân loại và xử lý đúng cách.</p></div></div>
+          <div class="eco-step"><span class="n">03</span><div><strong>Tiết kiệm năng lượng</strong><p>Tắt thiết bị khi không dùng và sử dụng điện hợp lý để giảm phát thải.</p></div></div>
+          <div class="eco-step"><span class="n">04</span><div><strong>Thêm mảng xanh</strong><p>Trồng, chăm sóc cây xanh và giữ gìn không gian xanh quanh trường, lớp, nhà ở.</p></div></div>
+        </div>
+        <div class="eco-art" style="min-height:145px; margin-top:18px;">
+          <svg viewBox="0 0 760 120" role="img" aria-label="Minh họa thành phố xanh với cây cối">
+            <path d="M0 104 Q120 78 230 99 T460 94 T760 98 V120 H0Z" fill="#2e9b72" opacity=".28"/>
+            <g fill="#9ae7bf" opacity=".72">
+              <rect x="250" y="39" width="42" height="63" rx="5"/><rect x="300" y="20" width="55" height="82" rx="5"/><rect x="365" y="48" width="42" height="54" rx="5"/><rect x="417" y="31" width="62" height="71" rx="5"/>
+            </g>
+            <g fill="#0c4737"><circle cx="118" cy="62" r="29"/><circle cx="145" cy="71" r="23"/><rect x="127" y="83" width="8" height="30" rx="3"/><circle cx="592" cy="61" r="30"/><circle cx="620" cy="70" r="23"/><rect x="602" y="83" width="8" height="30" rx="3"/></g>
+            <g fill="#bdf6d3"><circle class="particle" cx="205" cy="23" r="3"/><circle class="particle" cx="525" cy="19" r="4"/><circle class="particle" cx="692" cy="40" r="3"/></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: Video 1. Tương tác bên trong khung video không làm chuyển slide. -->
+    <section class="deck-slide" id="slide-7" aria-hidden="true">
+      <div class="eco-page eco-video-page">
+        <p class="eco-kicker">05 · Cùng tìm hiểu qua video</p>
+        <h2 class="eco-title">Ô nhiễm không khí tại Việt Nam</h2>
+        <p class="eco-lead" style="margin-left:auto; margin-right:auto;">Video của UNICEF Việt Nam về thực trạng ô nhiễm không khí và lời kêu gọi chung tay vì bầu không khí trong lành.</p>
+        <div class="video-shell">
+          <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/ZMBLBx9Kb-I?rel=0" title="Ô nhiễm không khí tại Việt Nam – UNICEF Việt Nam" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <a class="video-fallback" href="https://www.youtube.com/watch?v=ZMBLBx9Kb-I" target="_blank" rel="noopener noreferrer">↗ Mở video trên YouTube nếu khung phát không tải được</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: Video 2 do Live&Learn giới thiệu. -->
+    <section class="deck-slide" id="slide-8" aria-hidden="true">
+      <div class="eco-page eco-video-page">
+        <p class="eco-kicker">06 · Khám phá không khí sạch</p>
+        <h2 class="eco-title">Hít hít thở thở – Đi tìm không khí sạch</h2>
+        <p class="eco-lead" style="margin-left:auto; margin-right:auto;">Phim giáo dục giúp nhận biết nguyên nhân ô nhiễm, bụi mịn và những việc có thể làm để bảo vệ sức khỏe, giảm ô nhiễm không khí.</p>
+        <div class="video-shell">
+          <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/a6gokWRUiEY?rel=0" title="Hít hít thở thở – Đi tìm không khí sạch" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <a class="video-fallback" href="https://youtu.be/a6gokWRUiEY" target="_blank" rel="noopener noreferrer">↗ Mở video trên YouTube nếu khung phát không tải được</a>
+        <p class="eco-note" style="text-align:center;">Video được giới thiệu trong tài liệu của Live&Learn về hoạt động giáo dục chủ đề không khí.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: Kết thúc. -->
+    <section class="deck-slide" id="slide-9" aria-hidden="true">
+      <div class="eco-page" style="text-align:center;">
+        <p class="eco-kicker">Thông điệp của tổ 3</p>
+        <h2 class="eco-title" style="font-size:clamp(38px,6vw,72px);">Không khí sạch<br>là món quà của sự chung tay</h2>
+        <p class="eco-lead" style="margin-left:auto; margin-right:auto;">Bắt đầu từ những hành động nhỏ hôm nay, để ngày mai chúng ta cùng hít thở bầu không khí trong lành hơn.</p>
+        <div class="closing-art" aria-hidden="true"><span class="glow-ring"></span><span class="glow-ring"></span><span class="glow-ring"></span><span class="closing-leaf">🌿</span></div>
+        <p style="margin:18px 0 0; color:#b7f2d1; font:700 clamp(17px,2.5vw,23px) var(--head);">Cảm ơn cô (thầy) và các bạn đã lắng nghe!</p>
+      </div>
+    </section>
   </main>
+
 
   <nav class="slide-nav" aria-label="Điều hướng slide">
     <button class="nav-button" id="prevSlide" type="button" aria-label="Quay lại slide trước" hidden>
@@ -365,7 +840,7 @@
       if (event.key === 'Enter') {
         // Enter chuyển tiếp khi đang tập trung trên slide; nút điều hướng vẫn dùng Enter bình thường.
         const target = event.target;
-        if (target instanceof Element && target.closest('button, a, input, textarea, select, [contenteditable="true"]')) return;
+        if (target instanceof Element && target.closest('button, a, input, textarea, select, iframe, [contenteditable="true"]')) return;
         event.preventDefault();
         showSlide(active + 1);
       } else if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
