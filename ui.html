@@ -88,7 +88,7 @@
   }
   .opt b { font-family: var(--head); font-weight: 700; font-size: 17px; }
   .opt small { font-size: 12px; color: var(--dim); }
-  .opt.live { cursor: pointer; border-color: rgba(94,231,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 22px -6px var(--cyan); transition: transform .18s ease; appearance: none; }
+  .opt.live { cursor: pointer; border-color: rgba(94,231,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 22px -6px var(--cyan); transition: transform .18s ease; appearance: none; text-decoration: none; }
   .opt.live:hover { transform: translateY(-3px); }
   .opt.live:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 
@@ -161,7 +161,7 @@
         <!-- ===== 3 LỰA CHỌN: PowerPoint (đang làm), Canva (để trống), Slide trên web (bấm để vào) ===== -->
         <div class="opts">
           <div class="opt glass"><b>PowerPoint</b><small>Đang trong quá trình</small></div>
-          <div class="opt glass"><b>Canva</b></div>
+          <a class="opt glass live" id="goCanva" href="https://www.canva.com/design/DAHb7XlmMPQ/-uU4ghUMtDhLXwSWFPlutQ/edit" target="_blank" rel="noopener noreferrer"><b>Canva</b></a>
           <button class="opt glass live" id="goSlide" type="button"><b>Slide tại đây</b></button>
         </div>
       </div>
