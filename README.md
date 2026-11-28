@@ -1,4 +1,3 @@
-# slides-on-web
 # 🌿 DỰ ÁN KHTN 6A10 – BẢO VỆ MÔI TRƯỜNG KHÔNG KHÍ
 
 Website trình chiếu dự án Khoa học tự nhiên của lớp 6A10, tổ 3. Nội dung tập trung vào chủ đề **Bảo vệ môi trường không khí**.
@@ -110,5 +109,4 @@ Ba file HTML được tách riêng, phối hợp với nhau thông qua liên k�
 ---
 
 **Dự án KHTN 6A10 – Tổ 3**
-
 *Chung tay bảo vệ môi trường không khí, vì một cuộc sống trong lành hơn!* 🌱
