@@ -91,27 +91,46 @@
   .hero { display: flex; align-items: center; justify-content: center; text-align: center; }
 
   /* Chuyển slide ngay trong slide.html, không tải lại trang. */
+  /* Chuyển cảnh kiểu soft-focus reveal: slide mới mở ra như một khung kính,
+     có chiều sâu và độ mờ nhẹ, tránh kiểu đẩy ngang quen thuộc của presentation. */
   .deck-slide {
     position: absolute; inset: 0; width: 100%; min-height: 100%;
     display: flex; align-items: center; justify-content: center;
     padding: clamp(24px, 5vw, 64px);
     opacity: 0; visibility: hidden; pointer-events: none;
-    transform: translate3d(52px, 0, 0) scale(.985);
-    filter: blur(8px);
-    transition: opacity .72s ease, transform .82s cubic-bezier(.22, 1, .36, 1),
-                filter .72s ease, visibility 0s linear .82s;
-    will-change: opacity, transform, filter;
+    transform: translate3d(0, 24px, 0) scale(.972);
+    clip-path: inset(9% 6% round 30px);
+    filter: blur(11px) saturate(.84);
+    transition: opacity .68s ease,
+                transform .92s cubic-bezier(.2, .9, .22, 1),
+                clip-path .92s cubic-bezier(.2, .9, .22, 1),
+                filter .78s ease, visibility 0s linear .92s;
+    will-change: opacity, transform, clip-path, filter;
+    backface-visibility: hidden;
   }
   .deck-slide.is-active {
     position: relative; opacity: 1; visibility: visible; pointer-events: auto;
-    transform: translate3d(0, 0, 0) scale(1); filter: blur(0);
-    transition: opacity .72s ease, transform .82s cubic-bezier(.22, 1, .36, 1),
-                filter .72s ease, visibility 0s;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0 0 0 0 round 0px);
+    filter: blur(0) saturate(1);
+    transition: opacity .68s ease,
+                transform .92s cubic-bezier(.2, .9, .22, 1),
+                clip-path .92s cubic-bezier(.2, .9, .22, 1),
+                filter .78s ease, visibility 0s;
+  }
+  /* Khi tiến tới: slide cũ tan nhẹ lên trên; khi lùi lại, slide cũ lắng xuống. */
+  .deck-slide.is-before {
+    transform: translate3d(0, -18px, 0) scale(.985);
+    clip-path: inset(3% 2% round 20px);
+    filter: blur(9px) saturate(.88);
+  }
+  .deck-slide.is-after {
+    transform: translate3d(0, 24px, 0) scale(.972);
+    clip-path: inset(9% 6% round 30px);
+    filter: blur(11px) saturate(.84);
   }
   /* Giữ nguyên vị trí nhích lên của slide chào mở đầu. */
   .deck-slide.hero.is-active { transform: translate3d(0, -4vh, 0) scale(1); }
-  .deck-slide.is-before { transform: translate3d(-52px, 0, 0) scale(.985); }
-  .deck-slide.is-after { transform: translate3d(52px, 0, 0) scale(.985); }
 
   .members-content { width: min(100%, 900px); text-align: center; }
   .section-kicker {
@@ -128,15 +147,79 @@
     font-size: clamp(16px, 2.2vw, 20px); line-height: 1.65;
   }
   .members-stage {
-    margin: clamp(28px, 5vh, 48px) auto 0; min-height: 150px;
-    display: grid; place-items: center; padding: 28px;
+    margin: clamp(28px, 5vh, 48px) auto 0; min-height: 0;
+    display: block; padding: 10px clamp(18px, 3.5vw, 34px);
     border: 1px solid var(--edge); border-radius: 24px;
     background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
     box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 48px rgba(0,0,0,.22);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     backdrop-filter: blur(14px) saturate(140%);
+    text-align: left;
   }
-  .members-stage p { margin: 0; color: var(--dim); font-size: 15px; line-height: 1.6; }
+  .member-role-row {
+    display: grid; grid-template-columns: minmax(205px, .78fr) minmax(0, 1.22fr);
+    align-items: center; gap: 22px; min-height: 78px;
+    padding: 17px 8px; border-bottom: 1px solid rgba(210,245,230,.13);
+    animation: memberLineIn .72s cubic-bezier(.2,.85,.25,1) both;
+  }
+  .member-role-row:nth-child(2) { animation-delay: .11s; }
+  .member-role-row:nth-child(3) { animation-delay: .22s; }
+  .member-role-row:last-child { border-bottom: 0; }
+  .member-task {
+    color: #a9e8c9; font-size: clamp(13px, 1.55vw, 15px);
+    font-weight: 600; line-height: 1.5; letter-spacing: .01em;
+  }
+  .member-names {
+    color: #f2fff8; font-size: clamp(16px, 1.9vw, 19px);
+    font-weight: 500; line-height: 1.55; letter-spacing: .005em;
+  }
+  @keyframes memberLineIn {
+    from { opacity: 0; transform: translate3d(0, 13px, 0); filter: blur(5px); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+  }
+  @media (max-width: 620px) {
+    .member-role-row { grid-template-columns: minmax(112px, .75fr) minmax(0, 1.25fr); gap: 12px; min-height: 70px; padding: 14px 3px; }
+    .member-task { font-size: 12px; }
+    .member-names { font-size: 15px; }
+  }
+  @media (max-width: 390px) {
+    .members-stage { padding: 8px 14px; }
+    .member-role-row { grid-template-columns: 1fr; gap: 4px; padding: 13px 2px; }
+    .member-task { font-size: 12px; }
+    .member-names { font-size: 15px; }
+  }
+  .toc-page { width: min(100%, 900px); }
+  .toc-intro { margin: 13px 0 0; color: rgba(221,245,236,.76); font-size: 16px; line-height: 1.65; }
+  .toc-list {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+    margin-top: clamp(22px, 4vh, 34px);
+  }
+  .toc-item {
+    display: flex; align-items: center; gap: 14px; min-height: 72px;
+    padding: 14px 16px; border: 1px solid rgba(195,255,231,.13); border-radius: 17px;
+    background: linear-gradient(130deg, rgba(230,255,245,.075), rgba(230,255,245,.025));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 24px rgba(0,0,0,.12);
+    -webkit-backdrop-filter: blur(13px) saturate(140%); backdrop-filter: blur(13px) saturate(140%);
+    text-align: left; animation: ecoRise .65s both;
+  }
+  .toc-item:nth-child(2) { animation-delay: .06s; }
+  .toc-item:nth-child(3) { animation-delay: .12s; }
+  .toc-item:nth-child(4) { animation-delay: .18s; }
+  .toc-item:nth-child(5) { animation-delay: .24s; }
+  .toc-item:nth-child(6) { animation-delay: .30s; }
+  .toc-item:nth-child(7) { animation-delay: .36s; }
+  .toc-number {
+    flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center;
+    border: 1px solid rgba(134,240,197,.2); border-radius: 12px;
+    color: #c9f8e4; background: rgba(93,222,172,.12);
+    font: 700 13px var(--head); font-variant-numeric: tabular-nums;
+  }
+  .toc-item strong { display: block; color: #f0fff8; font-size: 14px; line-height: 1.45; font-weight: 600; }
+  .toc-item small { display: block; margin-top: 3px; color: rgba(220,244,235,.62); font-size: 11px; line-height: 1.4; }
+  @media (max-width: 620px) {
+    .toc-list { grid-template-columns: 1fr; gap: 9px; margin-top: 19px; }
+    .toc-item { min-height: 60px; padding: 10px 12px; }
+  }
   .slide-nav {
     position: fixed; z-index: 10; left: 50%; bottom: max(22px, env(safe-area-inset-bottom));
     display: flex; align-items: center; gap: 14px; transform: translateX(-50%);
@@ -579,14 +662,43 @@
         <p class="section-kicker">KHTN 6A10 · TỔ 3</p>
         <h2 class="members-title">Thành viên tổ 3</h2>
         <p class="members-subtitle">Những thành viên cùng thực hiện chủ đề<br>“Bảo vệ môi trường không khí”</p>
-        <div class="members-stage">
-          <p>Phần giới thiệu từng thành viên sẽ được bổ sung ở đây.</p>
+        <div class="members-stage" aria-label="Phân công công việc của các thành viên">
+          <div class="member-role-row">
+            <div class="member-task">Tìm thông tin</div>
+            <div class="member-names">Đăng Khoa, Hà Anh</div>
+          </div>
+          <div class="member-role-row">
+            <div class="member-task">Làm slide và thuyết trình</div>
+            <div class="member-names">Minh Khang, Phạm Nam</div>
+          </div>
+          <div class="member-role-row">
+            <div class="member-task">Góp ý tưởng</div>
+            <div class="member-names">Bá Quang, Quốc Khánh, Nam Thành, Vinh</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 03: Khái niệm không khí ô nhiễm + hình minh họa chuyển động. -->
+    <!-- SLIDE 03: Mục lục đặt ngay sau phần giới thiệu thành viên. -->
     <section class="deck-slide" id="slide-3" aria-hidden="true">
+      <div class="eco-page toc-page">
+        <p class="eco-kicker">Nội dung bài trình bày</p>
+        <h2 class="eco-title">Mục lục</h2>
+        <p class="toc-intro">Chúng ta sẽ cùng tìm hiểu những nội dung chính sau đây.</p>
+        <div class="toc-list">
+          <div class="toc-item"><span class="toc-number">01</span><span><strong>Không khí sạch quan trọng thế nào?</strong><small>Khái niệm và vai trò của không khí</small></span></div>
+          <div class="toc-item"><span class="toc-number">02</span><span><strong>Điều gì làm không khí ô nhiễm?</strong><small>Những nguồn phát thải thường gặp</small></span></div>
+          <div class="toc-item"><span class="toc-number">03</span><span><strong>Ô nhiễm không khí ảnh hưởng ra sao?</strong><small>Tác động đến sức khỏe và môi trường</small></span></div>
+          <div class="toc-item"><span class="toc-number">04</span><span><strong>Chúng ta có thể làm gì?</strong><small>Những việc thiết thực để giảm ô nhiễm</small></span></div>
+          <div class="toc-item"><span class="toc-number">05</span><span><strong>Video: Ô nhiễm không khí tại Việt Nam</strong><small>Cùng xem và tìm hiểu thực tế</small></span></div>
+          <div class="toc-item"><span class="toc-number">06</span><span><strong>Video: Đi tìm không khí sạch</strong><small>Mở rộng kiến thức qua phim giáo dục</small></span></div>
+          <div class="toc-item"><span class="toc-number">07</span><span><strong>Thông điệp và lời kết</strong><small>Cùng hành động vì bầu không khí trong lành</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: Khái niệm không khí ô nhiễm + hình minh họa chuyển động. -->
+    <section class="deck-slide" id="slide-4" aria-hidden="true">
       <div class="eco-page">
         <p class="eco-kicker">01 · Hiểu về không khí</p>
         <div class="eco-layout">
@@ -631,8 +743,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 04: Các nguồn gây ô nhiễm. -->
-    <section class="deck-slide" id="slide-4" aria-hidden="true">
+    <!-- SLIDE 05: Các nguồn gây ô nhiễm. -->
+    <section class="deck-slide" id="slide-5" aria-hidden="true">
       <div class="eco-page">
         <p class="eco-kicker">02 · Nhận diện nguồn phát thải</p>
         <h2 class="eco-title">Điều gì làm không khí ô nhiễm?</h2>
@@ -655,8 +767,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 05: Tác động của ô nhiễm không khí. -->
-    <section class="deck-slide" id="slide-5" aria-hidden="true">
+    <!-- SLIDE 06: Tác động của ô nhiễm không khí. -->
+    <section class="deck-slide" id="slide-6" aria-hidden="true">
       <div class="eco-page">
         <p class="eco-kicker">03 · Vì sao cần bảo vệ?</p>
         <h2 class="eco-title">Ô nhiễm không khí ảnh hưởng ra sao?</h2>
@@ -687,8 +799,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 06: Việc học sinh và cộng đồng có thể làm. -->
-    <section class="deck-slide" id="slide-6" aria-hidden="true">
+    <!-- SLIDE 07: Việc học sinh và cộng đồng có thể làm. -->
+    <section class="deck-slide" id="slide-7" aria-hidden="true">
       <div class="eco-page">
         <p class="eco-kicker">04 · Hành động xanh</p>
         <h2 class="eco-title">Chúng ta có thể làm gì?</h2>
@@ -712,8 +824,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 07: Video 1. Tương tác bên trong khung video không làm chuyển slide. -->
-    <section class="deck-slide" id="slide-7" aria-hidden="true">
+    <!-- SLIDE 08: Video 1. Tương tác bên trong khung video không làm chuyển slide. -->
+    <section class="deck-slide" id="slide-8" aria-hidden="true">
       <div class="eco-page eco-video-page">
         <p class="eco-kicker">05 · Cùng tìm hiểu qua video</p>
         <h2 class="eco-title">Ô nhiễm không khí tại Việt Nam</h2>
@@ -725,8 +837,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 08: Video 2 do Live&Learn giới thiệu. -->
-    <section class="deck-slide" id="slide-8" aria-hidden="true">
+    <!-- SLIDE 09: Video 2 do Live&Learn giới thiệu. -->
+    <section class="deck-slide" id="slide-9" aria-hidden="true">
       <div class="eco-page eco-video-page">
         <p class="eco-kicker">06 · Khám phá không khí sạch</p>
         <h2 class="eco-title">Hít hít thở thở – Đi tìm không khí sạch</h2>
@@ -739,8 +851,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 09: Kết thúc. -->
-    <section class="deck-slide" id="slide-9" aria-hidden="true">
+    <!-- SLIDE 10: Kết thúc. -->
+    <section class="deck-slide" id="slide-10" aria-hidden="true">
       <div class="eco-page" style="text-align:center;">
         <p class="eco-kicker">Thông điệp của tổ 3</p>
         <h2 class="eco-title" style="font-size:clamp(38px,6vw,72px);">Không khí sạch<br>là món quà của sự chung tay</h2>
