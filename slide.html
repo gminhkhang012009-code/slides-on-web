@@ -1,13 +1,14 @@
 <!DOCTYPE html>
+
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
 <title>Slide – KHTN 6A10</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <style>
   :root {
     --bg: #060914;
@@ -623,260 +624,254 @@
     .closing-art *, .intro-decor * { animation: none !important; }
   }
 
+
+  /* Ảnh ví dụ thực tế được bổ sung cho các slide nội dung. */
+  .eco-photo-panel {
+    align-self: stretch; min-width: 0; margin: 0; overflow: hidden;
+    border: 1px solid rgba(189,255,227,.16); border-radius: 26px;
+    background: linear-gradient(145deg, rgba(220,255,240,.09), rgba(220,255,240,.02));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 20px 48px rgba(0,0,0,.2);
+  }
+  .eco-photo-panel img { display:block; width:100%; height:300px; object-fit:cover; }
+  .eco-photo-panel figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:5px 12px; padding:10px 13px 12px; color:rgba(220,244,235,.78); font-size:12px; line-height:1.5; }
+  .eco-photo-panel figcaption small, .eco-photo-credit { color:rgba(220,244,235,.5); font-size:10px; line-height:1.4; }
+  .eco-photo-panel a, .eco-photo-credit a { color:#a7ebc8; text-decoration:none; }
+  .eco-photo-panel a:hover, .eco-photo-credit a:hover { color:#fff; text-decoration:underline; }
+  .eco-photo-wide img { height:170px; }
+  .eco-card { padding:12px 12px 14px; }
+  .eco-card-photo { display:block; width:100%; height:106px; margin:0 0 11px; object-fit:cover; border-radius:13px; border:1px solid rgba(210,255,235,.14); }
+  .eco-card .eco-card-icon { width:34px; height:34px; margin:0 0 9px; border-radius:11px; font-size:18px; }
+  .eco-card h3 { margin-bottom:6px; }
+  .eco-photo-credit { display:block; margin-top:8px; overflow-wrap:anywhere; }
+  @media (max-width:760px) {
+    .eco-photo-panel img { height:245px; }
+    .eco-photo-wide img { height:150px; }
+    .eco-card-photo { height:96px; }
+  }
+  @media (max-width:460px) {
+    .eco-card { padding:10px; }
+    .eco-card-photo { height:84px; }
+    .eco-card h3 { font-size:14px; }
+    .eco-card p { font-size:11px; }
+    .eco-photo-credit { font-size:9px; }
+    .eco-photo-panel img { height:210px; }
+  }
 </style>
 </head>
 <body>
-  <div class="bg"></div>
-
-  <div class="pill glass">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#5ee7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/></svg>
-    <span>KHTN 6A10</span><small>tổ 3</small>
-  </div>
-
-  <main id="slideDeck" aria-label="Các trang trình chiếu">
-    <!-- SLIDE 01: Giữ nguyên lời chào và chủ đề đã hoàn thiện. -->
-    <section class="hero deck-slide is-active" id="slide-1" aria-hidden="false">
-      <div class="intro-panel">
-        <div class="intro-copy">
-          <p class="intro-eyebrow">Bài thuyết trình KHTN</p>
-          <h1>Dự án bảo vệ môi trường</h1>
-          <p class="topic">Chủ đề: Bảo vệ môi trường không khí</p>
-          <p class="intro-credit">KHTN 6A10 <span aria-hidden="true">·</span> Tổ 3</p>
-        </div>
-        <div class="intro-illustration" aria-hidden="true">
-          <svg viewBox="0 0 140 160" role="img">
-            <path d="M70 145 C69 116 73 91 83 63" fill="none" stroke="#54785a" stroke-width="3" stroke-linecap="round"/>
-            <path d="M76 112 C43 105 24 82 27 49 C58 49 80 71 76 112Z" fill="#c9ddc2" stroke="#54785a" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M76 112 C64 88 48 68 28 51" fill="none" stroke="#54785a" stroke-width="2" stroke-linecap="round"/>
-            <path d="M79 88 C78 59 96 35 124 29 C132 57 114 81 79 88Z" fill="#a9c99f" stroke="#54785a" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M80 87 C94 66 108 48 123 31" fill="none" stroke="#54785a" stroke-width="2" stroke-linecap="round"/>
-            <path d="M70 145 C60 149 53 150 44 149" fill="none" stroke="#54785a" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 02: Giữ nguyên phần giới thiệu thành viên để bổ sung tên sau. -->
-    <section class="deck-slide members-slide" id="slide-2" aria-hidden="true">
-      <div class="members-content">
-        <p class="section-kicker">KHTN 6A10 · TỔ 3</p>
-        <h2 class="members-title">Thành viên tổ 3</h2>
-        <p class="members-subtitle">Những thành viên cùng thực hiện chủ đề<br>“Bảo vệ môi trường không khí”</p>
-        <div class="members-stage" aria-label="Phân công công việc của các thành viên">
-          <div class="member-role-row">
-            <div class="member-task">Tìm thông tin</div>
-            <div class="member-names">Đăng Khoa, Hà Anh</div>
-          </div>
-          <div class="member-role-row">
-            <div class="member-task">Làm slide và thuyết trình</div>
-            <div class="member-names">Minh Khang, Phạm Nam</div>
-          </div>
-          <div class="member-role-row">
-            <div class="member-task">Góp ý tưởng</div>
-            <div class="member-names">Bá Quang, Quốc Khánh, Nam Thành, Vinh</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 03: Mục lục đặt ngay sau phần giới thiệu thành viên. -->
-    <section class="deck-slide" id="slide-3" aria-hidden="true">
-      <div class="eco-page toc-page">
-        <p class="eco-kicker">Nội dung bài trình bày</p>
-        <h2 class="eco-title">Mục lục</h2>
-        <p class="toc-intro">Chúng ta sẽ cùng tìm hiểu những nội dung chính sau đây.</p>
-        <div class="toc-list">
-          <div class="toc-item"><span class="toc-number">01</span><span><strong>Không khí sạch quan trọng thế nào?</strong><small>Khái niệm và vai trò của không khí</small></span></div>
-          <div class="toc-item"><span class="toc-number">02</span><span><strong>Điều gì làm không khí ô nhiễm?</strong><small>Những nguồn phát thải thường gặp</small></span></div>
-          <div class="toc-item"><span class="toc-number">03</span><span><strong>Ô nhiễm không khí ảnh hưởng ra sao?</strong><small>Tác động đến sức khỏe và môi trường</small></span></div>
-          <div class="toc-item"><span class="toc-number">04</span><span><strong>Chúng ta có thể làm gì?</strong><small>Những việc thiết thực để giảm ô nhiễm</small></span></div>
-          <div class="toc-item"><span class="toc-number">05</span><span><strong>Video: Ô nhiễm không khí tại Việt Nam</strong><small>Cùng xem và tìm hiểu thực tế</small></span></div>
-          <div class="toc-item"><span class="toc-number">06</span><span><strong>Video: Đi tìm không khí sạch</strong><small>Mở rộng kiến thức qua phim giáo dục</small></span></div>
-          <div class="toc-item"><span class="toc-number">07</span><span><strong>Thông điệp và lời kết</strong><small>Cùng hành động vì bầu không khí trong lành</small></span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 04: Khái niệm không khí ô nhiễm + hình minh họa chuyển động. -->
-    <section class="deck-slide" id="slide-4" aria-hidden="true">
-      <div class="eco-page">
-        <p class="eco-kicker">01 · Hiểu về không khí</p>
-        <div class="eco-layout">
-          <div class="eco-copy">
-            <h2 class="eco-title">Không khí sạch quan trọng thế nào?</h2>
-            <p class="eco-lead">Không khí bao quanh chúng ta và rất cần thiết cho sự sống. Khi bụi, khói và các chất ô nhiễm xuất hiện ở mức gây hại, chất lượng không khí sẽ suy giảm.</p>
-            <div class="eco-points">
-              <div class="eco-point"><span class="eco-point-icon">💨</span><span><strong>Không khí ô nhiễm</strong><span>Có thể chứa bụi, khói và các chất khí gây hại cho sức khỏe.</span></span></div>
-              <div class="eco-point"><span class="eco-point-icon">🔬</span><span><strong>Bụi mịn PM2.5</strong><span>Hạt rất nhỏ, có thể đi sâu vào phổi khi chúng ta hít thở.</span></span></div>
-            </div>
-            <div class="eco-stat">✦ Không khí sạch là nền tảng của cuộc sống khỏe mạnh</div>
-          </div>
-          <div class="eco-art" aria-label="Minh họa luồng không khí sạch và những chiếc lá đang chuyển động">
-            <svg viewBox="0 0 360 300" role="img" aria-hidden="true">
-              <defs>
-                <radialGradient id="airGlow"><stop stop-color="#9bf4c9" stop-opacity=".34"/><stop offset="1" stop-color="#9bf4c9" stop-opacity="0"/></radialGradient>
-                <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c7ffd9"/><stop offset="1" stop-color="#31b982"/></linearGradient>
-              </defs>
-              <circle cx="180" cy="145" r="115" fill="url(#airGlow)" class="soft-pulse"/>
-              <g fill="none" stroke="#8eeac0" stroke-opacity=".28">
-                <circle cx="180" cy="145" r="82" stroke-width="1.2"/>
-                <circle cx="180" cy="145" r="112" stroke-width="1" stroke-dasharray="4 9" class="orbit"/>
-              </g>
-              <g fill="none" stroke="#a8f5d0" stroke-width="2.5" stroke-linecap="round" opacity=".7">
-                <path class="air-line" d="M35 115 C90 70 120 90 155 112 S245 154 325 100"/>
-                <path class="air-line" d="M28 172 C93 205 118 183 164 164 S260 112 330 177"/>
-                <path class="air-line" d="M57 222 C115 192 145 220 190 218 S268 202 310 222" opacity=".55"/>
-              </g>
-              <g class="leaf-motion">
-                <path d="M178 194 C115 151 119 91 190 63 C235 119 225 171 178 194Z" fill="url(#leafGrad)" stroke="#d0ffe0" stroke-opacity=".65" stroke-width="2"/>
-                <path d="M178 194 C178 147 184 106 190 65 M179 159 L150 126 M183 137 L209 112" fill="none" stroke="#e4ffed" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-              </g>
-              <g fill="#d0ffe3">
-                <circle class="particle" cx="66" cy="74" r="4"/><circle class="particle" cx="287" cy="65" r="3"/>
-                <circle class="particle" cx="300" cy="239" r="5"/><circle class="particle" cx="73" cy="231" r="3"/>
-                <circle class="particle" cx="251" cy="269" r="2.5"/><circle class="particle" cx="112" cy="42" r="2.5"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-        <p class="eco-note">Tham khảo khái niệm và tác động của chất ô nhiễm: Tổ chức Y tế Thế giới (WHO).</p>
-      </div>
-    </section>
-
-    <!-- SLIDE 05: Các nguồn gây ô nhiễm. -->
-    <section class="deck-slide" id="slide-5" aria-hidden="true">
-      <div class="eco-page">
-        <p class="eco-kicker">02 · Nhận diện nguồn phát thải</p>
-        <h2 class="eco-title">Điều gì làm không khí ô nhiễm?</h2>
-        <p class="eco-lead">Khói, bụi và khí thải có thể đến từ nhiều hoạt động hằng ngày và sản xuất.</p>
-        <div class="eco-cards">
-          <article class="eco-card"><div class="eco-card-icon">🚗</div><h3>Giao thông</h3><p>Khí thải từ xe máy, ô tô và các phương tiện sử dụng nhiên liệu.</p></article>
-          <article class="eco-card"><div class="eco-card-icon">🏭</div><h3>Nhà máy</h3><p>Khói và khí thải phát sinh trong một số hoạt động công nghiệp.</p></article>
-          <article class="eco-card"><div class="eco-card-icon">🔥</div><h3>Đốt ngoài trời</h3><p>Đốt rác, lá cây hoặc phụ phẩm nông nghiệp tạo ra khói và bụi.</p></article>
-          <article class="eco-card"><div class="eco-card-icon">🏗️</div><h3>Công trình</h3><p>Hoạt động xây dựng, đào đường và vận chuyển vật liệu có thể phát tán bụi.</p></article>
-        </div>
-        <div class="eco-art" style="min-height:115px; margin-top:18px; padding:14px 20px;">
-          <svg viewBox="0 0 760 90" role="img" aria-label="Các hạt bụi bay theo luồng gió">
-            <path d="M12 52 C140 4 202 82 330 42 S550 14 748 50" fill="none" stroke="#9be9c2" stroke-width="2" stroke-dasharray="7 10" class="air-line"/>
-            <g fill="#c4f6dc">
-              <circle class="particle" cx="85" cy="34" r="5"/><circle class="particle" cx="185" cy="67" r="3"/><circle class="particle" cx="292" cy="25" r="4"/><circle class="particle" cx="410" cy="55" r="5"/><circle class="particle" cx="525" cy="30" r="3"/><circle class="particle" cx="670" cy="60" r="4"/>
-            </g>
-            <g fill="#76d7a9" opacity=".65"><circle cx="145" cy="49" r="2"/><circle cx="365" cy="22" r="2"/><circle cx="590" cy="65" r="2"/></g>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 06: Tác động của ô nhiễm không khí. -->
-    <section class="deck-slide" id="slide-6" aria-hidden="true">
-      <div class="eco-page">
-        <p class="eco-kicker">03 · Vì sao cần bảo vệ?</p>
-        <h2 class="eco-title">Ô nhiễm không khí ảnh hưởng ra sao?</h2>
-        <p class="eco-lead">Chúng ta hít thở mỗi ngày, vì vậy chất lượng không khí có liên quan trực tiếp đến sức khỏe và môi trường sống.</p>
-        <div class="eco-layout">
-          <div class="eco-art" style="min-height:300px;">
-            <svg viewBox="0 0 340 280" role="img" aria-label="Minh họa lá cây được bao quanh bởi các hạt bụi">
-              <defs><radialGradient id="dustGlow"><stop stop-color="#f5d98b" stop-opacity=".28"/><stop offset="1" stop-color="#f5d98b" stop-opacity="0"/></radialGradient></defs>
-              <circle cx="170" cy="140" r="108" fill="url(#dustGlow)" class="soft-pulse"/>
-              <g fill="#e9d59d" opacity=".82">
-                <circle class="particle" cx="64" cy="71" r="4"/><circle class="particle" cx="270" cy="54" r="3"/><circle class="particle" cx="287" cy="184" r="5"/><circle class="particle" cx="53" cy="202" r="3"/><circle class="particle" cx="225" cy="232" r="2.5"/>
-                <circle class="particle" cx="113" cy="39" r="2.5"/><circle class="particle" cx="119" cy="237" r="4"/><circle class="particle" cx="300" cy="117" r="2"/>
-              </g>
-              <g transform="translate(170 148)" class="leaf-motion">
-                <path d="M0 62 C-70 18 -65 -60 9 -91 C67 -44 57 25 0 62Z" fill="#48c993" stroke="#b9f6d4" stroke-width="2"/>
-                <path d="M0 62 L9 -90 M2 21 L-31 -17 M5 -5 L36 -39" fill="none" stroke="#d7ffe7" stroke-width="2.3" stroke-linecap="round"/>
-              </g>
-              <circle cx="170" cy="148" r="118" fill="none" stroke="#d7e9a6" stroke-opacity=".26" stroke-dasharray="4 8" class="orbit"/>
-            </svg>
-          </div>
-          <div class="eco-points">
-            <div class="eco-point"><span class="eco-point-icon">🫁</span><span><strong>Hệ hô hấp</strong><span>Bụi mịn có thể đi sâu vào phổi; ô nhiễm có thể làm nặng thêm bệnh hen suyễn.</span></span></div>
-            <div class="eco-point"><span class="eco-point-icon">❤️</span><span><strong>Sức khỏe lâu dài</strong><span>Phơi nhiễm lâu dài có liên quan đến nguy cơ mắc một số bệnh tim và phổi.</span></span></div>
-            <div class="eco-point"><span class="eco-point-icon">🌫️</span><span><strong>Môi trường sống</strong><span>Khói bụi làm không gian sống kém trong lành và có thể làm giảm tầm nhìn.</span></span></div>
-          </div>
-        </div>
-        <p class="eco-note">Nguồn: WHO – Health impacts of air pollution.</p>
-      </div>
-    </section>
-
-    <!-- SLIDE 07: Việc học sinh và cộng đồng có thể làm. -->
-    <section class="deck-slide" id="slide-7" aria-hidden="true">
-      <div class="eco-page">
-        <p class="eco-kicker">04 · Hành động xanh</p>
-        <h2 class="eco-title">Chúng ta có thể làm gì?</h2>
-        <p class="eco-lead">Những lựa chọn nhỏ, được nhiều người cùng thực hiện, góp phần giảm khói bụi và xây dựng môi trường sống trong lành hơn.</p>
-        <div class="eco-steps">
-          <div class="eco-step"><span class="n">01</span><div><strong>Di chuyển xanh</strong><p>Đi bộ, đi xe đạp khi phù hợp; ưu tiên phương tiện công cộng hoặc đi chung xe.</p></div></div>
-          <div class="eco-step"><span class="n">02</span><div><strong>Không đốt rác</strong><p>Không đốt rác, lá cây hay phụ phẩm ngoài trời; phân loại và xử lý đúng cách.</p></div></div>
-          <div class="eco-step"><span class="n">03</span><div><strong>Tiết kiệm năng lượng</strong><p>Tắt thiết bị khi không dùng và sử dụng điện hợp lý để giảm phát thải.</p></div></div>
-          <div class="eco-step"><span class="n">04</span><div><strong>Thêm mảng xanh</strong><p>Trồng, chăm sóc cây xanh và giữ gìn không gian xanh quanh trường, lớp, nhà ở.</p></div></div>
-        </div>
-        <div class="eco-art" style="min-height:145px; margin-top:18px;">
-          <svg viewBox="0 0 760 120" role="img" aria-label="Minh họa thành phố xanh với cây cối">
-            <path d="M0 104 Q120 78 230 99 T460 94 T760 98 V120 H0Z" fill="#2e9b72" opacity=".28"/>
-            <g fill="#9ae7bf" opacity=".72">
-              <rect x="250" y="39" width="42" height="63" rx="5"/><rect x="300" y="20" width="55" height="82" rx="5"/><rect x="365" y="48" width="42" height="54" rx="5"/><rect x="417" y="31" width="62" height="71" rx="5"/>
-            </g>
-            <g fill="#0c4737"><circle cx="118" cy="62" r="29"/><circle cx="145" cy="71" r="23"/><rect x="127" y="83" width="8" height="30" rx="3"/><circle cx="592" cy="61" r="30"/><circle cx="620" cy="70" r="23"/><rect x="602" y="83" width="8" height="30" rx="3"/></g>
-            <g fill="#bdf6d3"><circle class="particle" cx="205" cy="23" r="3"/><circle class="particle" cx="525" cy="19" r="4"/><circle class="particle" cx="692" cy="40" r="3"/></g>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 08: Video 1. Tương tác bên trong khung video không làm chuyển slide. -->
-    <section class="deck-slide" id="slide-8" aria-hidden="true">
-      <div class="eco-page eco-video-page">
-        <p class="eco-kicker">05 · Cùng tìm hiểu qua video</p>
-        <h2 class="eco-title">Ô nhiễm không khí tại Việt Nam</h2>
-        <p class="eco-lead" style="margin-left:auto; margin-right:auto;">Video của UNICEF Việt Nam về thực trạng ô nhiễm không khí và lời kêu gọi chung tay vì bầu không khí trong lành.</p>
-        <div class="video-shell">
-          <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/ZMBLBx9Kb-I?rel=0" title="Ô nhiễm không khí tại Việt Nam – UNICEF Việt Nam" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <a class="video-fallback" href="https://www.youtube.com/watch?v=ZMBLBx9Kb-I" target="_blank" rel="noopener noreferrer">↗ Mở video trên YouTube nếu khung phát không tải được</a>
-      </div>
-    </section>
-
-    <!-- SLIDE 09: Video 2 do Live&Learn giới thiệu. -->
-    <section class="deck-slide" id="slide-9" aria-hidden="true">
-      <div class="eco-page eco-video-page">
-        <p class="eco-kicker">06 · Khám phá không khí sạch</p>
-        <h2 class="eco-title">Hít hít thở thở – Đi tìm không khí sạch</h2>
-        <p class="eco-lead" style="margin-left:auto; margin-right:auto;">Phim giáo dục giúp nhận biết nguyên nhân ô nhiễm, bụi mịn và những việc có thể làm để bảo vệ sức khỏe, giảm ô nhiễm không khí.</p>
-        <div class="video-shell">
-          <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/a6gokWRUiEY?rel=0" title="Hít hít thở thở – Đi tìm không khí sạch" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <a class="video-fallback" href="https://youtu.be/a6gokWRUiEY" target="_blank" rel="noopener noreferrer">↗ Mở video trên YouTube nếu khung phát không tải được</a>
-        <p class="eco-note" style="text-align:center;">Video được giới thiệu trong tài liệu của Live&Learn về hoạt động giáo dục chủ đề không khí.</p>
-      </div>
-    </section>
-
-    <!-- SLIDE 10: Kết thúc. -->
-    <section class="deck-slide" id="slide-10" aria-hidden="true">
-      <div class="eco-page" style="text-align:center;">
-        <p class="eco-kicker">Thông điệp của tổ 3</p>
-        <h2 class="eco-title" style="font-size:clamp(38px,6vw,72px);">Không khí sạch<br>là món quà của sự chung tay</h2>
-        <p class="eco-lead" style="margin-left:auto; margin-right:auto;">Bắt đầu từ những hành động nhỏ hôm nay, để ngày mai chúng ta cùng hít thở bầu không khí trong lành hơn.</p>
-        <div class="closing-art" aria-hidden="true"><span class="glow-ring"></span><span class="glow-ring"></span><span class="glow-ring"></span><span class="closing-leaf">🌿</span></div>
-        <p style="margin:18px 0 0; color:#b7f2d1; font:700 clamp(17px,2.5vw,23px) var(--head);">Cảm ơn cô (thầy) và các bạn đã lắng nghe!</p>
-      </div>
-    </section>
-  </main>
-
-
-  <nav class="slide-nav" aria-label="Điều hướng slide">
-    <button class="nav-button" id="prevSlide" type="button" aria-label="Quay lại slide trước" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-      <span>Trước</span>
-    </button>
-    <span class="slide-count" id="slideCount" aria-live="polite">01 / 02</span>
-    <button class="nav-button" id="nextSlide" type="button" aria-label="Sang slide tiếp theo">
-      <span>Tiếp theo</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-    </button>
-  </nav>
-
-  <script>
+<div class="bg"></div>
+<div class="pill glass">
+<svg aria-hidden="true" fill="none" stroke="#5ee7ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"></path><path d="M7.5 15h9"></path></svg>
+<span>KHTN 6A10</span><small>tổ 3</small>
+</div>
+<main aria-label="Các trang trình chiếu" id="slideDeck">
+<!-- SLIDE 01: Giữ nguyên lời chào và chủ đề đã hoàn thiện. -->
+<section aria-hidden="false" class="hero deck-slide is-active" id="slide-1">
+<div class="intro-panel">
+<div class="intro-copy">
+<p class="intro-eyebrow">Bài thuyết trình KHTN</p>
+<h1>Dự án bảo vệ môi trường</h1>
+<p class="topic">Chủ đề: Bảo vệ môi trường không khí</p>
+<p class="intro-credit">KHTN 6A10 <span aria-hidden="true">·</span> Tổ 3</p>
+</div>
+<div aria-hidden="true" class="intro-illustration">
+<svg role="img" viewbox="0 0 140 160">
+<path d="M70 145 C69 116 73 91 83 63" fill="none" stroke="#54785a" stroke-linecap="round" stroke-width="3"></path>
+<path d="M76 112 C43 105 24 82 27 49 C58 49 80 71 76 112Z" fill="#c9ddc2" stroke="#54785a" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M76 112 C64 88 48 68 28 51" fill="none" stroke="#54785a" stroke-linecap="round" stroke-width="2"></path>
+<path d="M79 88 C78 59 96 35 124 29 C132 57 114 81 79 88Z" fill="#a9c99f" stroke="#54785a" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M80 87 C94 66 108 48 123 31" fill="none" stroke="#54785a" stroke-linecap="round" stroke-width="2"></path>
+<path d="M70 145 C60 149 53 150 44 149" fill="none" stroke="#54785a" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- SLIDE 02: Giữ nguyên phần giới thiệu thành viên để bổ sung tên sau. -->
+<section aria-hidden="true" class="deck-slide members-slide" id="slide-2">
+<div class="members-content">
+<p class="section-kicker">KHTN 6A10 · TỔ 3</p>
+<h2 class="members-title">Thành viên tổ 3</h2>
+<p class="members-subtitle">Những thành viên cùng thực hiện chủ đề<br/>“Bảo vệ môi trường không khí”</p>
+<div aria-label="Phân công công việc của các thành viên" class="members-stage">
+<div class="member-role-row">
+<div class="member-task">Tìm thông tin</div>
+<div class="member-names">Đăng Khoa, Hà Anh</div>
+</div>
+<div class="member-role-row">
+<div class="member-task">Làm slide và thuyết trình</div>
+<div class="member-names">Minh Khang, Phạm Nam</div>
+</div>
+<div class="member-role-row">
+<div class="member-task">Góp ý tưởng</div>
+<div class="member-names">Bá Quang, Quốc Khánh, Nam Thành, Vinh</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SLIDE 03: Mục lục đặt ngay sau phần giới thiệu thành viên. -->
+<section aria-hidden="true" class="deck-slide" id="slide-3">
+<div class="eco-page toc-page">
+<p class="eco-kicker">Nội dung bài trình bày</p>
+<h2 class="eco-title">Mục lục</h2>
+<p class="toc-intro">Cùng khám phá vai trò của không khí và những cách gần gũi để gìn giữ bầu không khí trong lành.</p>
+<div class="toc-list">
+<div class="toc-item"><span class="toc-number">01</span><span><strong>Không khí quanh ta</strong><small>Một phần thiết yếu của cuộc sống</small></span></div>
+<div class="toc-item"><span class="toc-number">02</span><span><strong>Không khí có ích như thế nào?</strong><small>Với con người, động vật và cây cối</small></span></div>
+<div class="toc-item"><span class="toc-number">03</span><span><strong>Thiên nhiên và bầu không khí</strong><small>Vai trò của rừng cây và không gian xanh</small></span></div>
+<div class="toc-item"><span class="toc-number">04</span><span><strong>Cùng gìn giữ không khí trong lành</strong><small>Những việc làm thiết thực quanh ta</small></span></div>
+<div class="toc-item"><span class="toc-number">05</span><span><strong>Thói quen xanh mỗi ngày</strong><small>Đi lại, sinh hoạt và tiết kiệm năng lượng</small></span></div>
+<div class="toc-item"><span class="toc-number">06</span><span><strong>Video: Cùng quan tâm đến không khí</strong><small>Một tư liệu để tìm hiểu thêm</small></span></div>
+<div class="toc-item"><span class="toc-number">07</span><span><strong>Thông điệp của tổ 3</strong><small>Chung tay vì bầu trời xanh</small></span></div>
+</div>
+</div>
+</section>
+<!-- SLIDE 04: Vai trò của không khí trong cuộc sống. -->
+<section aria-hidden="true" class="deck-slide" id="slide-4">
+<div class="eco-page">
+<p class="eco-kicker">01 · Điều gần gũi quanh ta</p>
+<div class="eco-layout">
+<div class="eco-copy">
+<h2 class="eco-title">Không khí – món quà ta sử dụng mỗi ngày</h2>
+<p class="eco-lead">Không khí bao quanh Trái Đất và hiện diện ở mọi nơi. Dù không thể nhìn thấy, chúng ta luôn cần không khí để hít thở và duy trì sự sống.</p>
+<div class="eco-points">
+<div class="eco-point"><span class="eco-point-icon">🌬️</span><span><strong>Không khí ở khắp nơi</strong><span>Không khí có trong sân trường, khu vườn, ngôi nhà và cả trên những cánh đồng rộng lớn.</span></span></div>
+<div class="eco-point"><span class="eco-point-icon">🌱</span><span><strong>Không khí cần cho sự sống</strong><span>Con người và động vật cần hít thở; cây xanh cũng trao đổi khí để phát triển.</span></span></div>
+</div>
+<div class="eco-stat">✦ Ví dụ: mỗi lần hít thở khi vui chơi ngoài sân, chúng ta đang sử dụng không khí quanh mình.</div>
+</div>
+<figure class="eco-photo-panel">
+<img alt="Ánh nắng chiếu qua khu rừng xanh tươi" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=1400&amp;q=82"/>
+<figcaption><span>Không gian xanh là một phần quan trọng của môi trường sống trong lành.</span><small><a href="https://unsplash.com/" rel="noopener noreferrer" target="_blank">Ảnh minh họa · Unsplash</a></small></figcaption>
+</figure>
+</div>
+<p class="eco-note">Hãy quan sát bầu trời, cây cối và không gian xung quanh để cảm nhận môi trường không khí nơi mình sống.</p>
+</div>
+</section>
+<!-- SLIDE 05: Không gian xanh và ví dụ gần gũi. -->
+<section aria-hidden="true" class="deck-slide" id="slide-5">
+<div class="eco-page">
+<p class="eco-kicker">02 · Thiên nhiên và môi trường sống</p>
+<h2 class="eco-title">Những không gian xanh đáng được gìn giữ</h2>
+<p class="eco-lead">Cây xanh và thiên nhiên làm cho nơi ở thêm dễ chịu, tạo bóng mát và góp phần duy trì môi trường sống cân bằng.</p>
+<div class="eco-cards">
+<article class="eco-card"><img alt="Tán cây xanh trong khu rừng tự nhiên" class="eco-card-photo" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
+<div aria-hidden="true" class="eco-card-icon">🌳</div>
+<h3>Rừng xanh</h3>
+<p>Rừng là nơi sinh sống của nhiều loài và góp phần điều hòa khí hậu. Bảo vệ rừng cũng là bảo vệ môi trường không khí.</p>
+<small class="eco-photo-credit">Ảnh: <a href="https://unsplash.com/" rel="noopener noreferrer" target="_blank">Unsplash</a></small></article>
+<article class="eco-card"><img alt="Những hàng cây xanh trong không gian đô thị" class="eco-card-photo" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
+<div aria-hidden="true" class="eco-card-icon">🏙️</div>
+<h3>Đường phố nhiều cây</h3>
+<p>Hàng cây tạo bóng mát, làm đẹp cảnh quan và giúp mọi người có không gian đi bộ thoải mái hơn.</p>
+<small class="eco-photo-credit">Ảnh: <a href="https://unsplash.com/" rel="noopener noreferrer" target="_blank">Unsplash</a></small></article>
+<article class="eco-card"><img alt="Cây non xanh tốt được chăm sóc trong vườn" class="eco-card-photo" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
+<div aria-hidden="true" class="eco-card-icon">🪴</div>
+<h3>Vườn nhà, vườn trường</h3>
+<p>Một góc cây xanh nhỏ cũng làm không gian sinh hoạt gần gũi với thiên nhiên và dễ chịu hơn.</p>
+<small class="eco-photo-credit">Ảnh: <a href="https://unsplash.com/" rel="noopener noreferrer" target="_blank">Unsplash</a></small></article>
+<article class="eco-card"><img alt="Công viên xanh với lối đi bộ dưới hàng cây" class="eco-card-photo" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
+<div aria-hidden="true" class="eco-card-icon">🌿</div>
+<h3>Công viên</h3>
+<p>Công viên là nơi cộng đồng thư giãn, vận động và cùng giữ gìn cảnh quan xanh, sạch, đẹp.</p>
+<small class="eco-photo-credit">Ảnh: <a href="https://unsplash.com/" rel="noopener noreferrer" target="_blank">Unsplash</a></small></article>
+</div>
+<div class="eco-stat">✦ Ví dụ gần gũi: chăm sóc bồn hoa ở lớp hoặc trồng thêm cây trong sân nhà.</div>
+</div>
+</section>
+<!-- SLIDE 06: Giá trị của bầu không khí trong lành. -->
+<section aria-hidden="true" class="deck-slide" id="slide-6">
+<div class="eco-page">
+<p class="eco-kicker">03 · Giá trị của bầu không khí trong lành</p>
+<h2 class="eco-title">Vì sao chúng ta cần gìn giữ không khí?</h2>
+<p class="eco-lead">Một môi trường không khí trong lành giúp cuộc sống hằng ngày dễ chịu hơn và hỗ trợ sự phát triển của con người cùng thiên nhiên.</p>
+<div class="eco-layout">
+<figure class="eco-photo-panel">
+<img alt="Thảm cây xanh và ánh nắng trong khu vườn" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&amp;fit=crop&amp;w=1200&amp;q=82"/>
+<figcaption><span>Cây xanh và không gian tự nhiên góp phần tạo nên nơi sống dễ chịu.</span><small><a href="https://unsplash.com/" rel="noopener noreferrer" target="_blank">Ảnh minh họa · Unsplash</a></small></figcaption>
+</figure>
+<div class="eco-points">
+<div class="eco-point"><span class="eco-point-icon">🫁</span><span><strong>Đối với con người</strong><span>Không khí trong lành giúp chúng ta hít thở thoải mái khi học tập, vui chơi và làm việc.</span></span></div>
+<div class="eco-point"><span class="eco-point-icon">🐦</span><span><strong>Đối với động vật</strong><span>Không khí là điều kiện cần thiết để các loài động vật tồn tại và phát triển.</span></span></div>
+<div class="eco-point"><span class="eco-point-icon">🌼</span><span><strong>Đối với cây cối</strong><span>Cây cần trao đổi khí để quang hợp, sinh trưởng và góp phần duy trì hệ sinh thái.</span></span></div>
+</div>
+</div>
+<p class="eco-note">Giữ gìn không khí cũng là góp phần bảo vệ sức khỏe, cảnh quan và sự đa dạng của thiên nhiên.</p>
+</div>
+</section>
+<!-- SLIDE 07: Việc học sinh và cộng đồng có thể làm. -->
+<section aria-hidden="true" class="deck-slide" id="slide-7">
+<div class="eco-page">
+<p class="eco-kicker">04 · Hành động từ hôm nay</p>
+<h2 class="eco-title">Mỗi người đều có thể góp phần bảo vệ không khí</h2>
+<p class="eco-lead">Bảo vệ môi trường không khí không phải việc quá xa vời. Chúng ta có thể bắt đầu bằng những thói quen đơn giản ở nhà, ở trường và nơi công cộng.</p>
+<div class="eco-steps">
+<div class="eco-step"><span class="n">01</span><div><strong>Trồng và chăm sóc cây</strong><p>Tưới cây, chăm sóc bồn hoa, không bẻ cành và cùng giữ gìn cây xanh ở trường hoặc khu phố.</p></div></div>
+<div class="eco-step"><span class="n">02</span><div><strong>Chọn cách đi lại xanh</strong><p>Với quãng đường phù hợp và an toàn, hãy đi bộ, đi xe đạp hoặc sử dụng phương tiện công cộng.</p></div></div>
+<div class="eco-step"><span class="n">03</span><div><strong>Tiết kiệm năng lượng</strong><p>Tắt đèn, quạt và thiết bị khi không sử dụng; tận dụng ánh sáng và gió tự nhiên khi phù hợp.</p></div></div>
+<div class="eco-step"><span class="n">04</span><div><strong>Giữ không gian sống sạch</strong><p>Giữ lớp học, nhà ở và đường phố gọn gàng; bỏ rác đúng nơi và cùng chăm sóc nơi công cộng.</p></div></div>
+</div>
+<figure class="eco-photo-panel eco-photo-wide">
+<img alt="Mọi người cùng trồng cây non trong một hoạt động cộng đồng" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&amp;fit=crop&amp;w=1400&amp;q=82"/>
+<figcaption><span>Một hoạt động thiết thực: cùng nhau trồng và chăm sóc cây xanh ở trường hoặc khu phố.</span><small><a href="https://unsplash.com/" rel="noopener noreferrer" target="_blank">Ảnh minh họa · Unsplash</a></small></figcaption>
+</figure>
+</div>
+</section>
+<!-- SLIDE 08: Video 1. Tương tác bên trong khung video không làm chuyển slide. -->
+<section aria-hidden="true" class="deck-slide" id="slide-8">
+<div class="eco-page eco-video-page">
+<p class="eco-kicker">05 · Cùng tìm hiểu qua video</p>
+<h2 class="eco-title">Video tham khảo: Cùng quan tâm đến không khí Việt Nam</h2>
+<p class="eco-lead" style="margin-left:auto; margin-right:auto;">Tư liệu của UNICEF Việt Nam giúp chúng ta hiểu vì sao cần quan tâm đến chất lượng không khí và cùng gìn giữ môi trường sống trong lành.</p>
+<div class="video-shell">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" class="video-frame" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/ZMBLBx9Kb-I?rel=0" title="Ô nhiễm không khí tại Việt Nam – UNICEF Việt Nam"></iframe>
+</div>
+<a class="video-fallback" href="https://www.youtube.com/watch?v=ZMBLBx9Kb-I" rel="noopener noreferrer" target="_blank">↗ Mở video trên YouTube nếu khung phát không tải được</a>
+</div>
+</section>
+<!-- SLIDE 09: Video 2 do Live&Learn giới thiệu. -->
+<section aria-hidden="true" class="deck-slide" id="slide-9">
+<div class="eco-page eco-video-page">
+<p class="eco-kicker">06 · Khám phá không khí sạch</p>
+<h2 class="eco-title">Hít hít thở thở – Đi tìm không khí sạch</h2>
+<p class="eco-lead" style="margin-left:auto; margin-right:auto;">Phim giáo dục giúp chúng ta quan tâm hơn đến bầu không khí, sức khỏe và những thói quen tích cực trong cuộc sống hằng ngày.</p>
+<div class="video-shell">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" class="video-frame" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/a6gokWRUiEY?rel=0" title="Hít hít thở thở – Đi tìm không khí sạch"></iframe>
+</div>
+<a class="video-fallback" href="https://youtu.be/a6gokWRUiEY" rel="noopener noreferrer" target="_blank">↗ Mở video trên YouTube nếu khung phát không tải được</a>
+<p class="eco-note" style="text-align:center;">Video được giới thiệu trong tài liệu của Live&amp;Learn về hoạt động giáo dục chủ đề không khí.</p>
+</div>
+</section>
+<!-- SLIDE 10: Thông điệp. -->
+<section aria-hidden="true" class="deck-slide" id="slide-10">
+<div class="eco-page" style="text-align:center;">
+<p class="eco-kicker">Thông điệp của tổ 3</p>
+<h2 class="eco-title" style="font-size:clamp(38px,6vw,72px);">Giữ bầu không khí sạch bắt đầu từ việc nhỏ</h2>
+<p class="eco-lead" style="margin-left:auto; margin-right:auto;">Trân trọng cây xanh, lựa chọn thói quen thân thiện với môi trường và cùng chăm sóc không gian sống. Mỗi hành động nhỏ đều góp phần gìn giữ bầu không khí trong lành.</p>
+<div aria-hidden="true" class="closing-art"><span class="glow-ring"></span><span class="glow-ring"></span><span class="glow-ring"></span><span class="closing-leaf">🌿</span></div>
+</div>
+</section>
+<!-- SLIDE 11: Cảm ơn. -->
+<section aria-hidden="true" class="deck-slide" id="slide-11">
+<div class="eco-page" style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:65vh;">
+<p class="eco-kicker">TỔ 3 · KẾT THÚC</p>
+<h2 class="eco-title" style="font-size:clamp(42px,7vw,82px);">Cảm ơn!</h2>
+<p class="eco-lead" style="margin-left:auto; margin-right:auto;">Cảm ơn cô (thầy) và các bạn đã lắng nghe.</p>
+<div aria-hidden="true" class="closing-art"><span class="glow-ring"></span><span class="glow-ring"></span><span class="glow-ring"></span><span class="closing-leaf">🌿</span></div>
+</div>
+</section>
+</main>
+<nav aria-label="Điều hướng slide" class="slide-nav">
+<button aria-label="Quay lại slide trước" class="nav-button" hidden="" id="prevSlide" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg>
+<span>Trước</span>
+</button>
+<span aria-live="polite" class="slide-count" id="slideCount">01 / 02</span>
+<button aria-label="Sang slide tiếp theo" class="nav-button" id="nextSlide" type="button">
+<span>Tiếp theo</span>
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg>
+</button>
+</nav>
+<script>
   (() => {
     const slides = [...document.querySelectorAll('.deck-slide')];
     const previous = document.getElementById('prevSlide');
