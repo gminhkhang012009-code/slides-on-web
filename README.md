@@ -1,112 +1,66 @@
-# 🌿 DỰ ÁN KHTN 6A10 – BẢO VỆ MÔI TRƯỜNG KHÔNG KHÍ
+# 🌿 Slide – Bảo vệ môi trường không khí
 
-Website trình chiếu dự án Khoa học tự nhiên của lớp 6A10, tổ 3. Nội dung tập trung vào chủ đề **Bảo vệ môi trường không khí**.
+Website trình chiếu bài thuyết trình với chủ đề **Bảo vệ môi trường không khí**, được xây dựng bằng HTML, CSS và JavaScript.
 
-## 🔗 Liên kết dự án
+## 📌 Giới thiệu
 
-- **Website trình chiếu:** https://gminhkhang012009-code.github.io/slides-on-web/slide.html
-- **Thiết kế Canva:** https://www.canva.com/design/DAHb7XlmMPQ/-uU4ghUMtDhLXwSWFPlutQ/edit
+Dự án mang đến những thông tin dễ hiểu về vai trò của không khí, lợi ích của cây xanh và những hành động thiết thực giúp gìn giữ bầu không khí trong lành.
 
-## 📁 Cấu trúc website
+## ✨ Tính năng
+
+- Giao diện trình chiếu hiện đại.
+- Hiệu ứng chuyển slide.
+- Điều hướng giữa các trang trình chiếu.
+- Hình ảnh minh họa theo chủ đề.
+- Video minh họa được nhúng trực tiếp.
+- Nội dung được chia thành từng phần rõ ràng.
+- Có trang thông điệp và trang cảm ơn riêng.
+
+## 📁 Cấu trúc dự án
 
 ```text
 slides-on-web/
-├── index.html   # Màn hình Loading và mở đầu
-├── ui.html      # Giao diện chính
-├── slide.html   # Toàn bộ nội dung trình chiếu
-└── README.md    # Giới thiệu và lịch sử cập nhật
+│
+├── index.html
+├── ui.html
+├── slide.html
+└── README.md
 ```
 
-Ba file HTML được tách riêng, phối hợp với nhau thông qua liên kết và hiệu ứng chuyển trang.
+## 🚀 Cách sử dụng
 
-## ✨ Các tính năng
+1. Truy cập website.
+2. Sử dụng các nút điều hướng để chuyển giữa các slide.
+3. Theo dõi nội dung và video minh họa.
+4. Sử dụng nút chuyển tiếp hoặc quay lại để điều khiển bài trình chiếu.
 
-- Hiệu ứng Loading mở đầu với logo KHTN 6A10 – tổ 3.
-- Hiệu ứng logo di chuyển giữa các trang.
-- Giao diện nền tối, phong cách Glass và Liquid Glass.
-- Các nút có hiệu ứng phản chiếu ánh sáng khi di chuột và nhấn.
-- Hiệu ứng chuyển slide riêng, mượt và có chiều sâu.
-- Hỗ trợ chuyển slide bằng Enter, click, phím mũi tên và vuốt màn hình.
-- Các nút điều hướng có vị trí cố định, không kéo thả.
-- Website hỗ trợ hiển thị trên máy tính và điện thoại.
+## 🌐 Website
 
-## 📚 Nội dung trình chiếu
-
-1. Mở đầu – Dự án bảo vệ môi trường.
-2. Giới thiệu thành viên tổ 3.
-3. Mục lục.
-4. Vai trò của không khí sạch.
-5. Các nguồn gây ô nhiễm không khí.
-6. Tác hại của ô nhiễm không khí.
-7. Những giải pháp bảo vệ môi trường không khí.
-8. Video về ô nhiễm không khí tại Việt Nam.
-9. Video tìm hiểu về không khí sạch.
-10. Thông điệp và lời kết.
-
-## 👥 Phân công thành viên tổ 3
-
-| Công việc | Thành viên |
-|---|---|
-| Tìm thông tin | Đăng Khoa, Hà Anh |
-| Làm slide và thuyết trình | Minh Khang, Phạm Nam |
-| Góp ý tưởng | Bá Quang, Quốc Khánh, Nam Thành, Vinh |
-
-## 📝 LỊCH SỬ CẬP NHẬT (UPDATE LOG)
-
-### Giai đoạn 1 – Xây dựng và tối ưu hệ thống website
-
-- Hoàn thiện sự phối hợp giữa ba file `index.html`, `ui.html` và `slide.html`.
-- Tối ưu hiệu ứng chuyển trang và chuyển động logo KHTN 6A10.
-- Đồng bộ vị trí và kích thước logo giữa các trang.
-- Điều chỉnh tên nhóm từ tổ 4 thành tổ 3.
-- Giữ các file HTML riêng biệt, không gộp thành một file.
-
-### Giai đoạn 2 – Xây dựng nội dung trình chiếu
-
-- Thiết kế slide mở đầu với chủ đề dự án bảo vệ môi trường không khí.
-- Điều chỉnh lời chào và kích thước chữ.
-- Thêm slide giới thiệu thành viên tổ 3.
-- Bổ sung slide mục lục sau slide thành viên.
-- Xây dựng các phần nội dung về không khí sạch, nguyên nhân, tác hại và giải pháp bảo vệ môi trường.
-- Bổ sung hai video liên quan đến chủ đề.
-- Thiết kế lại background theo hướng tự nhiên, gần gũi hơn.
-- Điều chỉnh phong cách trình bày để tránh cảm giác quá máy móc hoặc giống mẫu trình chiếu có sẵn.
-
-### Giai đoạn 3 – Nâng cấp hiệu ứng và tương tác
-
-- Bổ sung hiệu ứng Glass và Liquid Glass cho nút điều hướng.
-- Thêm hiệu ứng phản chiếu ánh sáng khi di chuột và tương tác với nút.
-- Bổ sung hiệu ứng chuyển slide Soft-focus Reveal.
-- Loại bỏ tính năng kéo thả nút điều hướng, khôi phục vị trí cố định.
-- Hỗ trợ Enter, click, phím mũi tên và thao tác vuốt để chuyển slide.
-- Tránh để thao tác trên video vô tình chuyển sang slide khác.
-
-### Giai đoạn 4 – Hoàn thiện giao diện chính
-
-- Chuyển nút Canva thành nút hoạt động giống nút Slide tại đây.
-- Liên kết nút Canva đến thiết kế Canva của dự án.
-- Giữ nguyên chức năng chuyển đến trang trình chiếu của nút Slide tại đây.
+[Truy cập Slide – Bảo vệ môi trường không khí](https://gminhkhang012009-code.github.io/slides-on-web/slide.html)
 
 ## 🛠️ Công nghệ sử dụng
 
 - HTML5
 - CSS3
 - JavaScript
-- SVG
-- CSS Animations
-- Glass / Liquid Glass inspired UI
 - GitHub Pages
 
-## 📌 Ghi chú
+## 👥 Thực hiện
 
-- `index.html`: phụ trách màn hình Loading và hiệu ứng mở đầu.
-- `ui.html`: phụ trách giao diện chính và điều hướng.
-- `slide.html`: chứa toàn bộ nội dung slide trong một file duy nhất.
-- Khi bổ sung slide mới, ưu tiên chỉ chỉnh sửa `slide.html`.
-- Không thay đổi nội dung các slide đã hoàn thành nếu không có yêu cầu.
-- Các cập nhật tiếp theo sẽ được ghi bổ sung trong phần Update Log này.
+**Tổ 3**
+
+## 📋 Lịch sử cập nhật (Update History)
+
+### 30/11/2026
+- Làm mới nội dung theo chủ đề bảo vệ môi trường không khí.
+- Bổ sung hình ảnh minh họa.
+- Tách trang cảm ơn thành một slide riêng.
+- Cập nhật nội dung và thông điệp ở slide kết thúc.
+
+## 💚 Thông điệp
+
+Bảo vệ môi trường không khí bắt đầu từ những hành động nhỏ trong cuộc sống hằng ngày. Hãy cùng nhau gìn giữ không gian xanh và bầu không khí trong lành!
 
 ---
 
-**Dự án KHTN 6A10 – Tổ 3**
-*Chung tay bảo vệ môi trường không khí, vì một cuộc sống trong lành hơn!* 🌱
+© 2026 – Slide Bảo vệ môi trường không khí.
