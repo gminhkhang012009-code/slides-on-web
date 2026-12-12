@@ -133,41 +133,27 @@
 
   /* màn hình loading phủ lên nền ui (không có nền đen riêng) */
   .ld {
+    --track: #1a1a1a;
+    --dur: 3.2s;
     position: fixed; inset: 0; z-index: 20;
     display: none; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
     opacity: 0; transition: opacity .5s ease;
   }
   .ld.on { display: flex; }
   .ld.vis { opacity: 1; }
-  .label {
+  .ld .label {
     display: flex; align-items: baseline; justify-content: center;
-    color: var(--text); font-family: var(--head); font-weight: 800;
-    font-size: clamp(30px, 9vw, 56px); letter-spacing: -.01em; white-space: nowrap;
-    transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden;
+    color: var(--text);
+    font-family: var(--head);
+    font-weight: 800;
+    font-size: clamp(30px, 9vw, 56px);
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    transform-origin: 50% 50%;
+    will-change: transform;
+    backface-visibility: hidden;
   }
-  .bar {
-    position: relative; width: min(92vw, 760px); height: 4px; border-radius: 4px;
-    background: rgba(255,255,255,.14); overflow: hidden; contain: layout paint; transition: opacity .5s ease;
-  }
-  .fill { position: absolute; top: 0; bottom: 0; background: #fff; border-radius: 4px; will-change: left, right; }
-  .f1 { animation: grow1 3.2s cubic-bezier(.65,.815,.735,.395) infinite; }
-  .f2 { animation: grow2 3.2s cubic-bezier(.165,.84,.44,1) 1.75s infinite; }
-  @keyframes grow1 { 0% { left: -35%; right: 100%; } 60%, 100% { left: 100%; right: -60%; } }
-  @keyframes grow2 { 0% { left: -200%; right: 100%; } 60%, 100% { left: 107%; right: -8%; } }
-  .hint { color: #bdbdbd; font-weight: 500; font-size: clamp(15px, 3.8vw, 20px); letter-spacing: .08em; transition: opacity .5s ease; }
-  .hint i { font-style: normal; animation: dot 1.4s infinite; }
-  .hint i:nth-child(2) { animation-delay: .2s; }
-  .hint i:nth-child(3) { animation-delay: .4s; }
-  @keyframes dot { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
-  .ld.out .bar, .ld.out .hint { opacity: 0; }
-  .ld.still .fill, .ld.still .hint i { animation-play-state: paused; }
-
-
-  #ldLabel > span {
-    display: inline-block;
-    transition: opacity .26s ease, transform .32s cubic-bezier(.22, 1, .36, 1), letter-spacing .32s cubic-bezier(.22, 1, .36, 1);
-  }
-
+  .ld .logo { display: inline-block; -webkit-font-smoothing: antialiased; view-transition-name: khtn-brand; }
   .ld .team {
     display: grid;
     grid-template-columns: 0fr;
@@ -188,6 +174,49 @@
   .ld .team span {
     display: block; min-width: 0; overflow: hidden; white-space: nowrap;
     padding-left: .45em;
+  }
+  .ld .bar {
+    position: relative;
+    width: min(92vw, 760px);
+    height: 4px;
+    border-radius: 4px;
+    background: var(--track);
+    overflow: hidden;
+    contain: layout paint;
+    transition: opacity .5s ease;
+  }
+  .ld .fill {
+    position: absolute; top: 0; bottom: 0;
+    background: #fff;
+    forced-color-adjust: none;
+    border-radius: 4px;
+    will-change: left, right;
+  }
+  .ld .f1 { animation: grow1 var(--dur) cubic-bezier(.65,.815,.735,.395) infinite; }
+  .ld .f2 { animation: grow2 var(--dur) cubic-bezier(.165,.84,.44,1) 1.75s infinite; }
+  @keyframes grow1 {
+    0%   { left: -35%;  right: 100%; }
+    60%  { left: 100%;  right: -60%; }
+    100% { left: 100%;  right: -60%; }
+  }
+  @keyframes grow2 {
+    0%   { left: -200%; right: 100%; }
+    60%  { left: 107%;  right: -8%; }
+    100% { left: 107%;  right: -8%; }
+  }
+  .ld .hint {
+    color: #bdbdbd;
+    font-weight: 500;
+    font-size: clamp(15px, 3.8vw, 20px);
+    letter-spacing: .08em;
+    transition: opacity .5s ease;
+  }
+  .ld .hint i { font-style: normal; animation: dot 1.4s infinite; }
+  .ld .hint i:nth-child(2) { animation-delay: .2s; }
+  .ld .hint i:nth-child(3) { animation-delay: .4s; }
+  @keyframes dot {
+    0%, 60%, 100% { opacity: .25; }
+    30% { opacity: 1; }
   }
   .ld.out .bar, .ld.out .hint { opacity: 0; }
   .ld.still .fill, .ld.still .hint i { animation-play-state: paused; }
@@ -230,19 +259,20 @@
       <span class="logo" id="ldLogo">Khoa học tự nhiên</span>
       <span class="team" id="ldTeam"><span>- 6A10</span></span>
     </div>
-    <div class="bar"><div class="fill f1"></div><div class="fill f2"></div></div>
+    <div class="bar" role="progressbar" aria-label="Đang tải"><div class="fill f1"></div><div class="fill f2"></div></div>
     <div class="hint">Loading ui<i>.</i><i>.</i><i>.</i></div>
   </div>
 
 <script>
-  var SLIDE_PAGE = 'ui_hoa.html';   // trang slide trên web của bạn
+  var NEXT_PAGE = 'ui_hoa.html';   // trang giao diện đích
 
   // Mốc thời gian (ms) tính từ lúc bấm vào Hóa học
-  var T_BAR  = 1500;   // thanh loading + chữ "Loading ui" hiện ra
-  var T_OUT  = 4300;   // thanh loading + chữ Loading biến mất, thu gọn thành KHTN, đi vào chính giữa và to lên
-  var T_SHOW = 5400;   // "- 6A10" lướt ra
-  var T_HIDE = 6700;   // "- 6A10" thụt lại vào trong (chỉ một lần, không lặp)
-  var T_FLY  = 7700;   // thu nhỏ bay lên góc trái, rồi chuyển sang trang đích
+  var T_FLY_IN_DUR = 1450; // thời gian bay từ góc trái ra giữa
+  var T_FULL_AT_MID = 1250; // vừa ra đến giữa thì mở rộng thành "Khoa học tự nhiên" nhanh hơn chút xíu
+  var T_OUT  = 5200;   // thanh loading + chữ Loading biến mất, thu gọn thành KHTN, to lên ở giữa
+  var T_SHOW = 6400;   // "- 6A10" lướt ra
+  var T_HIDE = 7700;   // "- 6A10" thụt lại vào trong (chỉ một lần, không lặp)
+  var T_FLY  = 8700;   // thu nhỏ bay lên góc trái, rồi chuyển trang
   var BIG    = 1.15;   // độ to lên khi ở chính giữa
 
   var ld = document.getElementById('ld');
@@ -263,21 +293,35 @@
   document.getElementById('goSlide').addEventListener('click', start);
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 
+  function setLogoTextSmooth(nextText, scaleFrom) {
+    if (!logo || logo.textContent === nextText) return;
+    logo.style.transition = 'opacity .16s ease, transform .22s cubic-bezier(.22,1,.36,1)';
+    logo.style.opacity = '0';
+    logo.style.transform = 'scale(' + scaleFrom + ')';
+    setTimeout(function () {
+      logo.textContent = nextText;
+      logo.style.opacity = '1';
+      logo.style.transform = 'scale(1)';
+    }, 130);
+  }
+
   function start() {
     if (started) return; started = true;
 
-    // Chuyển tên hiệu ứng từ logo cố định sang logo đang bay; không đổi animation gốc.
     var brandText = document.querySelector('.pill > span');
     brandText.style.viewTransitionName = 'none';
     logo.style.viewTransitionName = 'khtn-brand';
 
-    // giao diện menu mờ đi, nền giữ nguyên
+    // Bắt đầu ở dạng gọn "KHTN" khi đang bay từ góc ra giữa
+    logo.textContent = 'KHTN';
+
     document.querySelector('main').animate({ opacity: [1, 0] }, { duration: 500, fill: 'forwards' });
     document.querySelector('.pill').animate({ opacity: [1, 0] }, { duration: 500, fill: 'forwards' });
 
-    // màn loading hiện ra ngay, chữ đứng đúng chỗ ở góc trái (thanh + chữ Loading chưa hiện)
     ld.style.transition = 'none';
-    ld.classList.add('on', 'vis', 'out');
+    ld.classList.add('on', 'vis');
+
+    // Đo vị trí sau khi đã đặt chữ "KHTN"
     var r = label.getBoundingClientRect();
     var t = brandText.getBoundingClientRect();
     var s = t.width / r.width;
@@ -287,15 +331,18 @@
     label.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + s + ')';
     label.getBoundingClientRect();
 
-    // chữ từ góc đi xuống vị trí trên thanh loading
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
-        label.style.transition = 'transform 1.3s cubic-bezier(.65,0,.35,1)';
+        label.style.transition = 'transform ' + (T_FLY_IN_DUR / 1000) + 's cubic-bezier(.22,1,.36,1)';
         label.style.transform = 'translate3d(0,0,0) scale(1)';
       });
     });
 
-    setTimeout(function () { ld.classList.remove('out'); }, T_BAR);
+    // Vừa ra đến giữa thì viết đầy đủ "Khoa học tự nhiên"
+    setTimeout(function () {
+      setLogoTextSmooth('Khoa học tự nhiên', 0.92);
+    }, T_FULL_AT_MID);
+
     setTimeout(toCenter, T_OUT);
     setTimeout(function () { ld.classList.add('still'); }, T_OUT + 500);
     setTimeout(function () { team.classList.add('show'); }, T_SHOW);
@@ -304,15 +351,7 @@
   }
 
   function collapseLogoToKHTN() {
-    if (!logo || logo.textContent === 'KHTN') return;
-    logo.style.transition = 'opacity .24s ease, transform .24s ease';
-    logo.style.opacity = '0';
-    logo.style.transform = 'scale(.88)';
-    setTimeout(function () {
-      logo.textContent = 'KHTN';
-      logo.style.opacity = '1';
-      logo.style.transform = 'scale(1)';
-    }, 240);
+    setLogoTextSmooth('KHTN', 1.05);
   }
 
   function toCenter() {
@@ -342,7 +381,7 @@
     });
 
     var gone = false;
-    function next() { if (!gone) { gone = true; location.href = SLIDE_PAGE; } }
+    function next() { if (!gone) { gone = true; location.replace(NEXT_PAGE); } }
     label.addEventListener('transitionend', function (e) { if (e.target === label) setTimeout(next, 120); });
     setTimeout(next, 2200);
   }
