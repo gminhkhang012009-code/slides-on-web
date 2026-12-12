@@ -144,7 +144,7 @@
 <body>
   <div class="pill glass ref" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="#5ee7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/></svg>
-    <span>Khoa học tự nhiên</span>
+    <span>KHTN</span>
   </div>
   <div class="label">
     <span class="logo" id="logo">Khoa học tự nhiên</span>
@@ -174,8 +174,22 @@
   setTimeout(function () { team.classList.remove('show'); }, T_HIDE);
   setTimeout(fly, T_FLY);
 
+  function collapseLogoToKHTN() {
+    var logoEl = document.getElementById('logo');
+    if (!logoEl || logoEl.textContent === 'KHTN') return;
+    logoEl.style.transition = 'opacity .24s ease, transform .24s ease';
+    logoEl.style.opacity = '0';
+    logoEl.style.transform = 'scale(.88)';
+    setTimeout(function () {
+      logoEl.textContent = 'KHTN';
+      logoEl.style.opacity = '1';
+      logoEl.style.transform = 'scale(1)';
+    }, 240);
+  }
+
   function toCenter() {
     body.classList.add('out');
+    collapseLogoToKHTN();
     var r = label.getBoundingClientRect();
     ty = innerHeight / 2 - (r.top + r.height / 2);
     label.style.transition = 'transform 1.1s cubic-bezier(.65,0,.35,1)';
