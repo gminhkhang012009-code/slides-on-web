@@ -247,7 +247,7 @@
         <h1>Chọn 1 trong 3 kiến thức trong KHTN</h1>
         <div class="opts">
           <div class="opt glass"><b>Vật lý</b><small>Đang trong quá trình</small></div>
-          <a class="opt glass live" id="goCanva" href="ui_sinh.html" target="_blank" rel="noopener noreferrer"><b>Sinh học</b><small>Beta · Ấn để mở</small></a>
+          <a class="opt glass live" id="goCanva" href="ui_sinh.html"><b>Sinh học</b><small>Beta · Ấn để mở</small></a>
           <button class="opt glass live" id="goSlide" type="button"><b>Hóa học</b><small>Release</small></button>
         </div>
       </div>
@@ -290,7 +290,13 @@
       setTimeout(function () { button.classList.remove('spring'); }, 650);
     });
   });
-  document.getElementById('goSlide').addEventListener('click', start);
+  document.getElementById('goSlide').addEventListener('click', function () {
+    start('ui_hoa.html');
+  });
+  document.getElementById('goCanva').addEventListener('click', function (e) {
+    e.preventDefault();
+    start('ui_sinh.html');
+  });
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 
   function setLogoTextSmooth(nextText, scaleFrom) {
@@ -305,8 +311,9 @@
     }, 130);
   }
 
-  function start() {
+  function start(destination) {
     if (started) return; started = true;
+    NEXT_PAGE = destination || 'ui_hoa.html';
 
     var brandText = document.querySelector('.pill > span');
     brandText.style.viewTransitionName = 'none';
