@@ -1,85 +1,1559 @@
 <!DOCTYPE html>
+
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
 <title>KHTN 6A10 · Vi khuẩn</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <style>
-:root{--bg:#061319;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.14);--ink:#effaf8;--muted:#a5bfba;--mint:#83f0c5;--blue:#78d9ef;--lime:#d2f28a;--head:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;--body:"Be Vietnam Pro",sans-serif}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--body)}
-body:before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(ellipse at 15% 15%,#155c50 0,transparent 35%),radial-gradient(ellipse at 88% 20%,#154d66 0,transparent 34%),radial-gradient(ellipse at 55% 95%,#355c39 0,transparent 35%),linear-gradient(135deg,#061319,#091e27 55%,#071b1c);animation:drift 18s ease-in-out infinite alternate}
-body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.2;background-image:radial-gradient(#d7fff1 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent)}
-@keyframes drift{to{transform:translate(2%,2%) scale(1.06)}}
-.deck{height:100dvh;position:relative}.slide{position:absolute;inset:0;display:grid;align-items:center;padding:clamp(22px,5vw,72px);opacity:0;visibility:hidden;transform:translateY(22px) scale(.985);filter:blur(8px);transition:opacity .55s,transform .7s cubic-bezier(.2,.85,.2,1),filter .55s;overflow:auto}
-.slide.active{opacity:1;visibility:visible;transform:none;filter:none}
-.wrap{width:min(1120px,100%);margin:auto}.eyebrow{font-size:12px;letter-spacing:.19em;text-transform:uppercase;color:var(--mint);font-weight:700}.title{font:800 clamp(42px,7vw,88px)/.98 var(--head);letter-spacing:-.045em;margin:14px 0 18px}.title em{font-style:normal;color:var(--mint)}.lead{color:var(--muted);font-size:clamp(15px,1.7vw,20px);line-height:1.7;max-width:720px}
-.pill{position:fixed;top:15px;left:16px;z-index:5;padding:9px 15px;border:1px solid var(--line);border-radius:99px;background:#ffffff12;backdrop-filter:blur(16px);font:800 13px var(--head);letter-spacing:.02em}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}.card{padding:22px;border:1px solid var(--line);border-radius:24px;background:var(--panel);backdrop-filter:blur(16px);box-shadow:inset 0 1px #ffffff15,0 18px 50px #0003}.card h3{font:700 22px var(--head);margin:0 0 10px}.card p,.card li{color:var(--muted);line-height:1.65}.card ul{margin:8px 0 0;padding-left:20px}
-.kicker{color:var(--mint);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-.two{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}.visual{border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff05);padding:18px;box-shadow:0 22px 70px #0004}.visual svg{width:100%;height:auto;display:block}
-.steps{display:grid;gap:12px;margin-top:22px}.step{display:flex;gap:14px;align-items:flex-start;padding:15px 17px;border-radius:18px;background:#ffffff0b;border:1px solid #ffffff14}.num{width:32px;height:32px;flex:none;border-radius:11px;display:grid;place-items:center;background:#83f0c51c;color:var(--mint);font-weight:800}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.tag{padding:9px 13px;border:1px solid #83f0c54a;border-radius:99px;background:#83f0c510;color:#d7fff1;font-size:13px}
-.controls{position:fixed;right:18px;bottom:18px;z-index:10;display:flex;gap:9px;align-items:center}.btn{border:1px solid var(--line);background:#ffffff13;color:var(--ink);padding:11px 16px;border-radius:99px;font:600 13px var(--body);cursor:pointer;backdrop-filter:blur(12px)}.btn.primary{background:var(--mint);color:#06251d;border-color:transparent}.btn:disabled{opacity:.35;cursor:not-allowed}.count{font-size:12px;color:var(--muted);min-width:48px;text-align:center}
-.progress{position:fixed;left:0;bottom:0;height:3px;background:var(--mint);width:0;z-index:12;transition:width .35s}
-.video-box{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:24px;border-radius:26px;border:1px solid var(--line);background:var(--panel);margin-top:24px}.video-time{font:800 42px var(--head);color:var(--mint)}a{color:var(--mint)}.source{font-size:11px;color:#78938d;margin-top:16px}
+  :root {
+    --bg: #060914;
+    --text: #f2f5ff;
+    --dim: #9aa4c4;
+    --cyan: #5ee7ff;
+    --violet: #8b7bff;
+    --flame: #ff8a4c;
+    --glass: rgba(255,255,255,.06);
+    --edge: rgba(255,255,255,.14);
+    --head: "Bricolage Grotesque", "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+    --body: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+    box-sizing: border-box;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; color: var(--text); font-family: var(--body); background: #000; min-height: 100%; }
 
-.members-page{align-items:center}.members-head{text-align:center;margin-bottom:24px}.members-head .title{font-size:clamp(38px,6vw,68px);margin-bottom:8px}.members-groups{display:grid;grid-template-columns:minmax(260px,620px);justify-content:center;gap:14px}.member-group{padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--panel);backdrop-filter:blur(16px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.member-group h3{grid-column:1/-1}.member-group h3{font:700 19px var(--head);color:var(--mint);margin:0 0 12px}.member-name{padding:9px 12px;margin:7px 0;border-radius:13px;background:#ffffff0b;color:var(--ink);font-weight:600}.member-note{color:var(--muted);font-size:13px;line-height:1.6;margin-top:16px;text-align:center}
-@media(max-width:760px){.members-groups{grid-template-columns:1fr}.members-page{align-items:start}.member-group{padding:16px}}
+  /* Nền sinh thái mới: lớp màu xanh sâu, ánh sáng chuyển động chậm */
+  .bg {
+    position: fixed; inset: 0; z-index: -1; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 12% 16%, rgba(37, 190, 145, .25), transparent 38%),
+      radial-gradient(ellipse at 88% 18%, rgba(57, 175, 211, .19), transparent 42%),
+      radial-gradient(ellipse at 50% 100%, rgba(124, 195, 91, .16), transparent 45%),
+      linear-gradient(145deg, #061b1b 0%, #071522 48%, #071c20 100%);
+    animation: fadeIn 1.6s ease-out both;
+    isolation: isolate;
+  }
+  .bg::before, .bg::after {
+    content: ""; position: absolute; inset: -18%; pointer-events: none;
+  }
+  .bg::before {
+    background:
+      radial-gradient(ellipse at 22% 35%, rgba(71, 224, 160, .15), transparent 24%),
+      radial-gradient(ellipse at 77% 62%, rgba(76, 201, 218, .13), transparent 25%),
+      radial-gradient(ellipse at 48% 88%, rgba(172, 224, 112, .10), transparent 23%);
+    filter: blur(30px);
+    animation: atmosphereDrift 19s ease-in-out infinite alternate;
+  }
+  .bg::after {
+    inset: 0;
+    background-image: radial-gradient(rgba(210,255,239,.12) .75px, transparent 1px);
+    background-size: 34px 34px;
+    opacity: .18;
+    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+  }
+  @keyframes atmosphereDrift {
+    from { transform: translate3d(-2%, -1%, 0) scale(.98) rotate(-2deg); }
+    to { transform: translate3d(2%, 2%, 0) scale(1.06) rotate(2deg); }
+  }
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--edge);
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 8px 24px rgba(0,0,0,.28);
+  }
 
-@media(max-width:760px){.grid,.two{grid-template-columns:1fr}.slide{padding:68px 20px 82px}.title{font-size:48px}.visual{max-width:520px;margin:auto}.video-box{grid-template-columns:1fr}.video-time{font-size:32px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  /* KHTN 6A10 thu nhỏ ở góc trái (khớp với chữ bay lên từ trang loading) */
+  .pill {
+    position: fixed; z-index: 5;
+    top: 14px; left: 14px;
+    display: flex; align-items: center; gap: 8px;
+    height: 38px; padding: 0 14px 0 10px; line-height: 18px;   /* VIÊN NÀY GIỐNG HỆT ở index.html, ui.html, slide.html: không sửa riêng từng file */
+    border-radius: 999px;
+    font-family: var(--head); font-weight: 800; font-size: 15px; letter-spacing: -.01em;
+    animation: pillBg .7s ease-out both;
+  }
+  .pill svg, .pill small { animation: fadeIn .7s ease-out both; }
+  .pill > span { view-transition-name: khtn-brand; }
+  .pill svg { width: 18px; height: 18px; flex: none; }
+  .pill small { font-family: var(--body); font-weight: 500; font-size: 12px; color: var(--dim); letter-spacing: 0; }
+  @keyframes pillBg { from { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+  @keyframes fadeIn { from { opacity: 0; } }
+
+  main { position: relative; max-width: 1040px; margin: 0 auto; padding: 20px; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; overflow: hidden; animation: fadeIn 1.4s ease-out .35s both; }
+
+  .hero { display: flex; align-items: center; justify-content: center; text-align: center; }
+
+  /* Chuyển slide ngay trong slide.html, không tải lại trang. */
+  /* Chuyển cảnh kiểu soft-focus reveal: slide mới mở ra như một khung kính,
+     có chiều sâu và độ mờ nhẹ, tránh kiểu đẩy ngang quen thuộc của presentation. */
+  .deck-slide {
+    position: absolute; inset: 0; width: 100%; min-height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: clamp(24px, 5vw, 64px);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translate3d(0, 24px, 0) scale(.972);
+    clip-path: inset(9% 6% round 30px);
+    filter: blur(11px) saturate(.84);
+    transition: opacity .68s ease,
+                transform .92s cubic-bezier(.2, .9, .22, 1),
+                clip-path .92s cubic-bezier(.2, .9, .22, 1),
+                filter .78s ease, visibility 0s linear .92s;
+    will-change: opacity, transform, clip-path, filter;
+    backface-visibility: hidden;
+  }
+  .deck-slide.is-active {
+    position: relative; opacity: 1; visibility: visible; pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0 0 0 0 round 0px);
+    filter: blur(0) saturate(1);
+    transition: opacity .68s ease,
+                transform .92s cubic-bezier(.2, .9, .22, 1),
+                clip-path .92s cubic-bezier(.2, .9, .22, 1),
+                filter .78s ease, visibility 0s;
+  }
+  /* Khi tiến tới: slide cũ tan nhẹ lên trên; khi lùi lại, slide cũ lắng xuống. */
+  .deck-slide.is-before {
+    transform: translate3d(0, -18px, 0) scale(.985);
+    clip-path: inset(3% 2% round 20px);
+    filter: blur(9px) saturate(.88);
+  }
+  .deck-slide.is-after {
+    transform: translate3d(0, 24px, 0) scale(.972);
+    clip-path: inset(9% 6% round 30px);
+    filter: blur(11px) saturate(.84);
+  }
+  /* Giữ nguyên vị trí nhích lên của slide chào mở đầu. */
+  .deck-slide.hero.is-active { transform: translate3d(0, -4vh, 0) scale(1); }
+
+  .members-content { width: min(100%, 900px); text-align: center; }
+  .section-kicker {
+    margin: 0 0 14px; color: var(--cyan); font-size: 13px; font-weight: 600;
+    letter-spacing: .2em; text-transform: uppercase;
+  }
+  .members-title {
+    margin: 0; font-family: var(--head); font-weight: 800;
+    font-size: clamp(42px, 7vw, 78px); line-height: 1.05; letter-spacing: -.035em;
+    text-shadow: 0 0 36px rgba(94,231,255,.24);
+  }
+  .members-subtitle {
+    max-width: 650px; margin: 20px auto 0; color: var(--dim);
+    font-size: clamp(16px, 2.2vw, 20px); line-height: 1.65;
+  }
+  .members-stage {
+    margin: clamp(28px, 5vh, 48px) auto 0; min-height: 0;
+    display: block; padding: 10px clamp(18px, 3.5vw, 34px);
+    border: 1px solid var(--edge); border-radius: 24px;
+    background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 48px rgba(0,0,0,.22);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    text-align: left;
+  }
+  .member-role-row {
+    display: grid; grid-template-columns: minmax(205px, .78fr) minmax(0, 1.22fr);
+    align-items: center; gap: 22px; min-height: 78px;
+    padding: 17px 8px; border-bottom: 1px solid rgba(210,245,230,.13);
+    animation: memberLineIn .72s cubic-bezier(.2,.85,.25,1) both;
+  }
+  .member-role-row:nth-child(2) { animation-delay: .11s; }
+  .member-role-row:nth-child(3) { animation-delay: .22s; }
+  .member-role-row:last-child { border-bottom: 0; }
+  .member-task {
+    color: #a9e8c9; font-size: clamp(13px, 1.55vw, 15px);
+    font-weight: 600; line-height: 1.5; letter-spacing: .01em;
+  }
+  .member-names {
+    color: #f2fff8; font-size: clamp(16px, 1.9vw, 19px);
+    font-weight: 500; line-height: 1.55; letter-spacing: .005em;
+  }
+  @keyframes memberLineIn {
+    from { opacity: 0; transform: translate3d(0, 13px, 0); filter: blur(5px); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+  }
+  @media (max-width: 620px) {
+    .member-role-row { grid-template-columns: minmax(112px, .75fr) minmax(0, 1.25fr); gap: 12px; min-height: 70px; padding: 14px 3px; }
+    .member-task { font-size: 12px; }
+    .member-names { font-size: 15px; }
+  }
+  @media (max-width: 390px) {
+    .members-stage { padding: 8px 14px; }
+    .member-role-row { grid-template-columns: 1fr; gap: 4px; padding: 13px 2px; }
+    .member-task { font-size: 12px; }
+    .member-names { font-size: 15px; }
+  }
+  .toc-page { width: min(100%, 900px); }
+  .toc-intro { margin: 13px 0 0; color: rgba(221,245,236,.76); font-size: 16px; line-height: 1.65; }
+  .toc-list {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+    margin-top: clamp(22px, 4vh, 34px);
+  }
+  .toc-item {
+    display: flex; align-items: center; gap: 14px; min-height: 72px;
+    padding: 14px 16px; border: 1px solid rgba(195,255,231,.13); border-radius: 17px;
+    background: linear-gradient(130deg, rgba(230,255,245,.075), rgba(230,255,245,.025));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 24px rgba(0,0,0,.12);
+    -webkit-backdrop-filter: blur(13px) saturate(140%); backdrop-filter: blur(13px) saturate(140%);
+    text-align: left; animation: ecoRise .65s both;
+  }
+  .toc-item:nth-child(2) { animation-delay: .06s; }
+  .toc-item:nth-child(3) { animation-delay: .12s; }
+  .toc-item:nth-child(4) { animation-delay: .18s; }
+  .toc-item:nth-child(5) { animation-delay: .24s; }
+  .toc-item:nth-child(6) { animation-delay: .30s; }
+  .toc-item:nth-child(7) { animation-delay: .36s; }
+  .toc-number {
+    flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center;
+    border: 1px solid rgba(134,240,197,.2); border-radius: 12px;
+    color: #c9f8e4; background: rgba(93,222,172,.12);
+    font: 700 13px var(--head); font-variant-numeric: tabular-nums;
+  }
+  .toc-item strong { display: block; color: #f0fff8; font-size: 14px; line-height: 1.45; font-weight: 600; }
+  .toc-item small { display: block; margin-top: 3px; color: rgba(220,244,235,.62); font-size: 11px; line-height: 1.4; }
+  @media (max-width: 620px) {
+    .toc-list { grid-template-columns: 1fr; gap: 9px; margin-top: 19px; }
+    .toc-item { min-height: 60px; padding: 10px 12px; }
+  }
+  .slide-nav {
+    position: fixed; z-index: 10; left: 50%; bottom: max(22px, env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: 14px; transform: translateX(-50%);
+  }
+  .nav-button {
+    min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 0 18px; border: 1px solid var(--edge); border-radius: 999px;
+    color: var(--text); background: rgba(255,255,255,.07); font: 500 14px var(--body);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    cursor: pointer; transition: transform .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .nav-button[hidden] { display: none; }
+  .nav-button:hover { transform: translateY(-2px); background: rgba(255,255,255,.12); border-color: rgba(94,231,255,.45); }
+  .nav-button:active { transform: translateY(0) scale(.98); }
+  .nav-button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+  .nav-button svg { width: 17px; height: 17px; }
+  .slide-count { min-width: 42px; color: var(--dim); font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+  /* Liquid-glass-inspired response: highlight follows the pointer, then softly recedes. */
+  .nav-button {
+    --pointer-x: 50%; --pointer-y: 50%; --tilt-x: 0deg; --tilt-y: 0deg;
+    position: relative; isolation: isolate; overflow: hidden;
+    background: linear-gradient(145deg, rgba(255,255,255,.19), rgba(255,255,255,.075) 46%, rgba(13,19,38,.62));
+    border-color: rgba(255,255,255,.22);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.34),
+                inset 0 -1px 0 rgba(0,0,0,.24),
+                0 8px 26px rgba(0,0,0,.28),
+                0 0 0 1px rgba(94,231,255,.035);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    backdrop-filter: blur(22px) saturate(185%);
+    transform: perspective(700px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(0) scale(1);
+    transform-style: preserve-3d;
+    transition: transform .42s cubic-bezier(.2,.8,.2,1),
+                background .35s ease, border-color .35s ease,
+                box-shadow .42s cubic-bezier(.2,.8,.2,1),
+                filter .35s ease;
+    touch-action: manipulation;
+  }
+  .nav-button::before,
+  .nav-button::after {
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    pointer-events: none; border-radius: inherit;
+  }
+  .nav-button::before {
+    opacity: 0;
+    background: radial-gradient(145px circle at var(--pointer-x) var(--pointer-y),
+      rgba(255,255,255,.46), rgba(94,231,255,.16) 34%, rgba(139,123,255,.08) 53%, transparent 76%);
+    transition: opacity .32s ease;
+  }
+  .nav-button::after {
+    inset: -55% -35%; opacity: 0;
+    background: linear-gradient(112deg, transparent 38%, rgba(255,255,255,.22) 48%, rgba(255,255,255,.07) 53%, transparent 63%);
+    transform: translateX(-42%) rotate(8deg);
+  }
+  .nav-button > * { position: relative; z-index: 1; }
+  .nav-button.is-hovered {
+    transform: perspective(700px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-2px) scale(1.025);
+    background: linear-gradient(145deg, rgba(255,255,255,.23), rgba(255,255,255,.09) 48%, rgba(13,19,38,.66));
+    border-color: rgba(174,239,255,.48);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.48),
+                inset 0 -1px 0 rgba(0,0,0,.22),
+                0 13px 34px rgba(0,0,0,.34),
+                0 0 24px rgba(94,231,255,.12);
+  }
+  .nav-button.is-hovered::before { opacity: 1; }
+  .nav-button.is-hovered::after { opacity: .8; animation: glassSweep .85s cubic-bezier(.2,.75,.25,1) both; }
+  .nav-button.is-pressed {
+    transform: perspective(700px) rotateX(0) rotateY(0) translateY(0) scale(.955);
+    filter: brightness(1.12);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,.18), 0 3px 12px rgba(0,0,0,.22);
+  }
+  .nav-button.is-pressed::before { opacity: .82; }
+  /* Nút giữ nguyên vị trí trong thanh điều hướng; chỉ có phản hồi glass khi rê/chạm. */
+  .nav-button { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+
+  @keyframes glassSweep {
+    from { transform: translateX(-42%) rotate(8deg); }
+    to { transform: translateX(42%) rotate(8deg); }
+  }
+  @media (max-width: 520px) {
+    .deck-slide { padding: 24px 18px 92px; }
+    .members-stage { min-height: 125px; padding: 20px; }
+    .slide-nav { bottom: max(14px, env(safe-area-inset-bottom)); gap: 9px; }
+    .nav-button { min-height: 42px; padding: 0 14px; font-size: 13px; }
+  }
+  .hero h1 {
+    margin: 0 auto; max-width: 1100px;
+    font-family: var(--head); font-weight: 800;
+    font-size: clamp(38px, 6.8vw, 90px); line-height: 1.08; letter-spacing: -.03em;
+    text-shadow: 0 0 40px rgba(94,231,255,.35);
+    text-wrap: balance;
+  }
+  .hero p { margin: 18px auto 0; max-width: 46ch; color: var(--dim); font-size: clamp(15px, 2.4vw, 18px); line-height: 1.6; }
+
+  /* Slide mở đầu: lời chào nằm hơi cao hơn tâm, chủ đề ở ngay bên dưới. */
+  .hero { transform: translateY(-4vh); }
+  .hero h1 { animation: greetingIn .9s cubic-bezier(.22, 1, .36, 1) both; }
+  .hero .topic {
+    margin: 24px auto 0; max-width: 1000px; color: var(--text); font-weight: 500;
+    font-size: clamp(22px, 3.4vw, 36px); line-height: 1.45;
+    letter-spacing: .015em; text-shadow: 0 0 24px rgba(94,231,255,.18);
+    animation: topicIn .9s cubic-bezier(.22, 1, .36, 1) .16s both;
+  }
+  @keyframes greetingIn {
+    from { opacity: 0; transform: translateY(18px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes topicIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+
+
+
+  /* Slide mở đầu được làm tối giản như một bìa thuyết trình học sinh:
+     bỏ các quả cầu/emoji bay và dùng màu giấy, nét lá vẽ đơn giản. */
+  #slide-1 {
+    justify-content: center;
+    text-align: left;
+  }
+  #slide-1 .intro-panel {
+    width: min(100%, 980px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px;
+    align-items: center;
+    gap: clamp(18px, 4vw, 42px);
+    padding: clamp(28px, 5vw, 58px);
+    color: #253d2d;
+    background: #f1f0e7;
+    border: 1px solid rgba(37, 61, 45, .14);
+    border-left: 7px solid #718f68;
+    border-radius: 12px;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, .2);
+  }
+  #slide-1 .intro-eyebrow {
+    margin: 0 0 18px;
+    color: #688269;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  #slide-1 h1 {
+    max-width: 15ch;
+    margin: 0;
+    color: #233d2d;
+    font-family: var(--head);
+    font-size: clamp(38px, 5.6vw, 70px);
+    font-weight: 800;
+    line-height: 1.07;
+    letter-spacing: -.045em;
+    text-align: left;
+    text-shadow: none;
+    animation: none;
+  }
+  #slide-1 .topic {
+    max-width: 650px;
+    margin: 22px 0 0;
+    padding-top: 17px;
+    border-top: 1px solid rgba(45, 76, 53, .2);
+    color: #405d45;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0;
+    text-shadow: none;
+    animation: none;
+  }
+  #slide-1 .intro-credit {
+    margin: 22px 0 0;
+    color: #71816e;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .035em;
+  }
+  #slide-1 .intro-credit span { padding: 0 5px; color: #9aa68f; }
+  #slide-1 .intro-illustration {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 150px;
+  }
+  #slide-1 .intro-illustration svg {
+    display: block;
+    width: min(100%, 138px);
+    height: auto;
+  }
+  @media (max-width: 560px) {
+    #slide-1 .intro-panel {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      padding: 27px 24px 24px;
+    }
+    #slide-1 .intro-illustration {
+      justify-content: start;
+      min-height: 78px;
+    }
+    #slide-1 .intro-illustration svg { width: 76px; }
+    #slide-1 .intro-eyebrow { margin-bottom: 13px; }
+    #slide-1 .topic { margin-top: 17px; padding-top: 14px; }
+    #slide-1 .intro-credit { margin-top: 15px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill, .pill svg, .pill small, main, .bg { animation: none; }
+    .deck-slide { transition: none; filter: none; transform: none; }
+    .nav-button, .nav-button::before, .nav-button::after { transition: none; animation: none !important; }
+  }
+
+
+  /* Chỉ bổ sung chuyển cảnh giữa các trang cùng website. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 420ms;
+      animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+    }
+  }
+
+
+  /* ===== Nội dung trình chiếu chủ đề BẢO VỆ MÔI TRƯỜNG KHÔNG KHÍ ===== */
+  .deck-slide .eco-page {
+    width: min(100%, 980px);
+    max-height: calc(100dvh - 142px);
+    overflow: auto;
+    padding: 8px 4px 18px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(116, 220, 184, .35) transparent;
+  }
+  .eco-kicker {
+    margin: 0 0 12px; color: #8be7c1; font-size: 12px; font-weight: 700;
+    letter-spacing: .2em; text-transform: uppercase;
+  }
+  .eco-title {
+    margin: 0; color: #f1fff9; font-family: var(--head); font-weight: 800;
+    font-size: clamp(34px, 5.2vw, 62px); line-height: 1.04;
+    letter-spacing: -.04em; text-wrap: balance;
+    text-shadow: 0 0 34px rgba(69, 220, 163, .18);
+  }
+  .eco-lead {
+    max-width: 720px; margin: 15px 0 0; color: rgba(221, 245, 236, .78);
+    font-size: clamp(15px, 1.8vw, 18px); line-height: 1.7;
+  }
+  .eco-layout {
+    display: grid; grid-template-columns: 1.06fr .94fr; gap: clamp(20px, 4vw, 42px);
+    align-items: center; margin-top: clamp(22px, 4vh, 38px);
+  }
+  .eco-copy { text-align: left; }
+  .eco-points { display: grid; gap: 12px; margin-top: 22px; }
+  .eco-point {
+    display: flex; align-items: flex-start; gap: 12px; padding: 13px 15px;
+    border: 1px solid rgba(195, 255, 231, .12); border-radius: 17px;
+    background: linear-gradient(130deg, rgba(230,255,245,.075), rgba(230,255,245,.025));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 28px rgba(0,0,0,.14);
+    -webkit-backdrop-filter: blur(13px) saturate(145%);
+    backdrop-filter: blur(13px) saturate(145%);
+    animation: ecoRise .7s both;
+  }
+  .eco-point:nth-child(2) { animation-delay: .1s; }
+  .eco-point:nth-child(3) { animation-delay: .2s; }
+  .eco-point:nth-child(4) { animation-delay: .3s; }
+  .eco-point strong { display: block; color: #f0fff8; font-size: 15px; margin-bottom: 3px; }
+  .eco-point span:last-child { color: rgba(220,244,235,.72); font-size: 13px; line-height: 1.55; }
+  .eco-point-icon {
+    width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center;
+    border-radius: 13px; background: rgba(93, 222, 172, .13);
+    border: 1px solid rgba(134, 240, 197, .2); font-size: 19px;
+  }
+  .eco-art {
+    position: relative; min-height: 310px; display: grid; place-items: center;
+    border: 1px solid rgba(189, 255, 227, .14); border-radius: 30px;
+    background: radial-gradient(circle at 50% 42%, rgba(100,226,177,.14), transparent 58%),
+                linear-gradient(145deg, rgba(220,255,240,.09), rgba(220,255,240,.018));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 22px 55px rgba(0,0,0,.2);
+    -webkit-backdrop-filter: blur(18px) saturate(145%); backdrop-filter: blur(18px) saturate(145%);
+    overflow: hidden;
+  }
+  .eco-art svg { width: min(92%, 390px); height: auto; overflow: visible; }
+  .eco-art .orbit { transform-origin: 180px 150px; animation: orbitSpin 22s linear infinite; }
+  .eco-art .particle { animation: airFloat 4.5s ease-in-out infinite alternate; }
+  .eco-art .particle:nth-child(2n) { animation-delay: -1.4s; }
+  .eco-art .leaf-motion { transform-origin: center; animation: leafSway 3.8s ease-in-out infinite; }
+  .eco-art .air-line { stroke-dasharray: 10 13; animation: airFlow 7s linear infinite; }
+  .eco-art .soft-pulse { transform-origin: center; animation: softPulse 3.2s ease-in-out infinite; }
+  @keyframes orbitSpin { to { transform: rotate(360deg); } }
+  @keyframes airFloat { from { transform: translateY(8px); opacity: .45; } to { transform: translateY(-12px); opacity: 1; } }
+  @keyframes leafSway { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg); } }
+  @keyframes airFlow { to { stroke-dashoffset: -92; } }
+  @keyframes softPulse { 0%,100% { transform: scale(.96); opacity: .5; } 50% { transform: scale(1.06); opacity: .95; } }
+  @keyframes ecoRise { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+  .eco-stat {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 17px;
+    padding: 9px 13px; border: 1px solid rgba(144, 239, 199, .2); border-radius: 999px;
+    color: #c9f8e4; background: rgba(67, 188, 139, .09); font-size: 12px;
+  }
+  .eco-cards {
+    display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px;
+    margin-top: clamp(24px, 4vh, 38px);
+  }
+  .eco-card {
+    position: relative; min-height: 190px; padding: 20px 17px; text-align: left;
+    border: 1px solid rgba(200,255,233,.14); border-radius: 22px;
+    background: linear-gradient(145deg, rgba(231,255,244,.09), rgba(231,255,244,.025));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 16px 32px rgba(0,0,0,.16);
+    -webkit-backdrop-filter: blur(16px) saturate(145%); backdrop-filter: blur(16px) saturate(145%);
+    overflow: hidden; animation: ecoRise .72s both;
+  }
+  .eco-card:nth-child(2) { animation-delay: .1s; }
+  .eco-card:nth-child(3) { animation-delay: .2s; }
+  .eco-card:nth-child(4) { animation-delay: .3s; }
+  .eco-card::after {
+    content: ""; position: absolute; width: 120px; height: 120px; right: -46px; top: -54px;
+    border-radius: 50%; background: rgba(100, 228, 172, .1); filter: blur(2px);
+  }
+  .eco-card-icon {
+    position: relative; z-index: 1; display: grid; place-items: center;
+    width: 52px; height: 52px; margin-bottom: 16px; border-radius: 17px;
+    border: 1px solid rgba(163,245,205,.2); background: rgba(74,194,144,.13);
+    font-size: 26px; animation: iconBob 3.4s ease-in-out infinite;
+  }
+  .eco-card:nth-child(2) .eco-card-icon { animation-delay: -.7s; }
+  .eco-card:nth-child(3) .eco-card-icon { animation-delay: -1.4s; }
+  .eco-card:nth-child(4) .eco-card-icon { animation-delay: -2.1s; }
+  @keyframes iconBob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+  .eco-card h3 { position: relative; z-index: 1; margin: 0 0 7px; color: #f2fff8; font: 700 17px var(--head); }
+  .eco-card p { position: relative; z-index: 1; margin: 0; color: rgba(220,244,235,.73); font-size: 13px; line-height: 1.55; }
+  .eco-note { margin-top: 17px; color: rgba(207,238,224,.55); font-size: 11px; text-align: left; }
+  .eco-steps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; margin-top: 24px; }
+  .eco-step {
+    display: flex; gap: 13px; align-items: flex-start; padding: 16px;
+    border-radius: 19px; border: 1px solid rgba(193,255,227,.13);
+    background: rgba(222,255,240,.055); text-align: left;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    animation: ecoRise .7s both;
+  }
+  .eco-step:nth-child(2) { animation-delay: .1s; }
+  .eco-step:nth-child(3) { animation-delay: .2s; }
+  .eco-step:nth-child(4) { animation-delay: .3s; }
+  .eco-step .n {
+    flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center;
+    border-radius: 12px; color: #05251b; background: linear-gradient(135deg,#b6f6d0,#55d6a0);
+    font: 800 15px var(--head); box-shadow: 0 4px 18px rgba(75,218,157,.18);
+  }
+  .eco-step strong { display: block; color: #f0fff8; font-size: 14px; margin-bottom: 4px; }
+  .eco-step p { margin: 0; color: rgba(220,244,235,.72); font-size: 12px; line-height: 1.55; }
+  .eco-video-page { width: min(100%, 920px); text-align: center; }
+  .eco-video-page .eco-title { font-size: clamp(30px, 4.2vw, 48px); }
+  .video-shell {
+    position: relative; width: min(100%, 850px); margin: 22px auto 0; padding: 9px;
+    border-radius: 25px; border: 1px solid rgba(203,255,234,.2);
+    background: linear-gradient(140deg, rgba(236,255,246,.16), rgba(236,255,246,.045));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 20px 55px rgba(0,0,0,.34), 0 0 34px rgba(89,218,166,.08);
+    -webkit-backdrop-filter: blur(20px) saturate(155%); backdrop-filter: blur(20px) saturate(155%);
+    animation: ecoRise .8s both;
+  }
+  .video-frame {
+    display: block; width: 100%; aspect-ratio: 16 / 9; max-height: min(52vh, 490px);
+    border: 0; border-radius: 17px; background: #020c0a;
+  }
+  .video-caption { margin: 13px auto 0; max-width: 760px; color: rgba(220,244,235,.72); font-size: 13px; line-height: 1.6; }
+  .video-fallback { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; color: #aaf0ce; font-size: 12px; text-decoration: none; border-bottom: 1px solid rgba(170,240,206,.32); }
+  .video-fallback:hover { color: #fff; }
+  .closing-art { position: relative; width: min(82vw, 420px); margin: 26px auto 0; height: 180px; display: grid; place-items: center; }
+  .closing-art .glow-ring { position: absolute; width: 140px; height: 140px; border: 1px solid rgba(154,242,194,.34); border-radius: 50%; box-shadow: 0 0 45px rgba(82,220,151,.12), inset 0 0 35px rgba(82,220,151,.08); animation: ringBreath 4s ease-in-out infinite; }
+  .closing-art .glow-ring:nth-child(2) { width: 190px; height: 190px; animation-delay: -1s; }
+  .closing-art .glow-ring:nth-child(3) { width: 250px; height: 250px; animation-delay: -2s; }
+  @keyframes ringBreath { 0%,100% { transform: scale(.95); opacity: .36; } 50% { transform: scale(1.06); opacity: .9; } }
+  .closing-leaf { position: relative; z-index: 1; font-size: 78px; filter: drop-shadow(0 12px 28px rgba(74,225,143,.3)); animation: leafSway 4s ease-in-out infinite; }
+  .intro-decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .intro-decor .intro-orb { position: absolute; border-radius: 50%; filter: blur(1px); border: 1px solid rgba(197,255,224,.18); background: radial-gradient(circle at 34% 28%, rgba(208,255,229,.28), rgba(63,190,133,.035) 68%); animation: orbDrift 8s ease-in-out infinite alternate; }
+  .intro-decor .intro-orb.one { width: 150px; height: 150px; left: 7%; top: 18%; }
+  .intro-decor .intro-orb.two { width: 90px; height: 90px; right: 13%; bottom: 20%; animation-delay: -3s; }
+  .intro-decor .intro-leaf { position: absolute; font-size: 36px; opacity: .42; animation: leafSway 5s ease-in-out infinite; }
+  .intro-decor .intro-leaf.one { right: 12%; top: 19%; }
+  .intro-decor .intro-leaf.two { left: 16%; bottom: 17%; font-size: 26px; animation-delay: -1.8s; }
+  @keyframes orbDrift { from { transform: translate3d(0,8px,0) scale(.95); } to { transform: translate3d(12px,-14px,0) scale(1.05); } }
+  @media (max-width: 760px) {
+    .deck-slide .eco-page { max-height: calc(100dvh - 128px); }
+    .eco-layout { grid-template-columns: 1fr; }
+    .eco-art { min-height: 220px; }
+    .eco-art svg { max-width: 285px; }
+    .eco-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .eco-card { min-height: 165px; padding: 16px 14px; }
+    .eco-step { padding: 13px; }
+    .video-shell { margin-top: 17px; padding: 6px; border-radius: 19px; }
+    .video-frame { max-height: 36vh; border-radius: 14px; }
+    .closing-art { height: 130px; }
+  }
+  @media (max-width: 460px) {
+    .eco-cards, .eco-steps { grid-template-columns: 1fr 1fr; gap: 9px; }
+    .eco-card { min-height: 185px; }
+    .eco-card h3 { font-size: 15px; }
+    .eco-card p { font-size: 12px; }
+    .eco-point { padding: 11px; }
+    .eco-art { min-height: 190px; }
+    .eco-video-page .eco-title { font-size: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bg::before, .eco-art *, .eco-card-icon, .eco-point, .eco-step, .video-shell,
+    .closing-art *, .intro-decor * { animation: none !important; }
+  }
+
+
+  /* Ảnh ví dụ thực tế được bổ sung cho các slide nội dung. */
+  .eco-photo-panel {
+    align-self: stretch; min-width: 0; margin: 0; overflow: hidden;
+    border: 1px solid rgba(189,255,227,.16); border-radius: 26px;
+    background: linear-gradient(145deg, rgba(220,255,240,.09), rgba(220,255,240,.02));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 20px 48px rgba(0,0,0,.2);
+  }
+  .eco-photo-panel img { display:block; width:100%; height:300px; object-fit:cover; }
+  .eco-photo-panel figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:5px 12px; padding:10px 13px 12px; color:rgba(220,244,235,.78); font-size:12px; line-height:1.5; }
+  .eco-photo-panel figcaption small, .eco-photo-credit { color:rgba(220,244,235,.5); font-size:10px; line-height:1.4; }
+  .eco-photo-panel a, .eco-photo-credit a { color:#a7ebc8; text-decoration:none; }
+  .eco-photo-panel a:hover, .eco-photo-credit a:hover { color:#fff; text-decoration:underline; }
+  .eco-photo-wide img { height:170px; }
+  .eco-card { padding:12px 12px 14px; }
+  .eco-card-photo { display:block; width:100%; height:106px; margin:0 0 11px; object-fit:cover; border-radius:13px; border:1px solid rgba(210,255,235,.14); }
+  .eco-card .eco-card-icon { width:34px; height:34px; margin:0 0 9px; border-radius:11px; font-size:18px; }
+  .eco-card h3 { margin-bottom:6px; }
+  .eco-photo-credit { display:block; margin-top:8px; overflow-wrap:anywhere; }
+  @media (max-width:760px) {
+    .eco-photo-panel img { height:245px; }
+    .eco-photo-wide img { height:150px; }
+    .eco-card-photo { height:96px; }
+  }
+  @media (max-width:460px) {
+    .eco-card { padding:10px; }
+    .eco-card-photo { height:84px; }
+    .eco-card h3 { font-size:14px; }
+    .eco-card p { font-size:11px; }
+    .eco-photo-credit { font-size:9px; }
+    .eco-photo-panel img { height:210px; }
+  }
+
+
+/* ===== Chế độ xem nhanh bằng hình ảnh và mở chi tiết khi nhấn ===== */
+.detail-trigger { cursor: zoom-in; position: relative; -webkit-tap-highlight-color: transparent; }
+.detail-trigger:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+.detail-thumb {
+  display: grid; place-items: center; flex: 0 0 auto; overflow: hidden;
+  min-width: 0; border: 1px solid rgba(175,255,220,.20); border-radius: 18px;
+  background: radial-gradient(circle at 50% 42%, rgba(91,231,183,.18), transparent 62%),
+              linear-gradient(145deg, rgba(211,255,236,.11), rgba(211,255,236,.025));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 24px rgba(0,0,0,.16);
+}
+.detail-thumb svg { display:block; width:100%; height:100%; }
+.member-role-row.detail-trigger { grid-template-columns: 76px minmax(0,1fr); gap: 15px; }
+.member-role-row.detail-trigger .detail-thumb { width:76px; height:68px; }
+.member-role-row.detail-trigger .member-names { display:none; }
+.member-role-row.detail-trigger .member-task { font-size: clamp(15px,1.8vw,19px); }
+.toc-item.detail-trigger { gap: 11px; }
+.toc-item.detail-trigger .detail-thumb { width:68px; height:55px; }
+.toc-item.detail-trigger small { display:none; }
+.eco-point.detail-trigger { display:grid; grid-template-columns: 88px minmax(0,1fr); align-items:center; gap:12px; }
+.eco-point.detail-trigger .detail-thumb { width:88px; height:72px; }
+.eco-point.detail-trigger > span:last-child > span { display:none; }
+.eco-card.detail-trigger { min-height:0; padding:12px; }
+.eco-card.detail-trigger .eco-card-photo { height:clamp(112px,13vw,155px); margin-bottom:10px; }
+.eco-card.detail-trigger p, .eco-card.detail-trigger .eco-photo-credit { display:none; }
+.eco-step.detail-trigger { display:grid; grid-template-columns:74px minmax(0,1fr); align-items:center; gap:12px; }
+.eco-step.detail-trigger .detail-thumb { width:74px; height:64px; }
+.eco-step.detail-trigger p { display:none; }
+.eco-lead.detail-trigger, .toc-intro.detail-trigger, .members-subtitle.detail-trigger {
+  display:flex; align-items:center; gap:14px; width:100%; padding:12px 14px;
+  border:1px solid rgba(195,255,231,.13); border-radius:18px;
+  background:linear-gradient(130deg,rgba(230,255,245,.075),rgba(230,255,245,.025));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.12);
+  text-align:left; color:rgba(221,245,236,.82); font-size:clamp(13px,1.55vw,16px);
+  line-height:1.55; margin-top:14px;
+}
+.eco-lead.detail-trigger .detail-thumb, .toc-intro.detail-trigger .detail-thumb,
+.members-subtitle.detail-trigger .detail-thumb { width:94px; height:72px; }
+.eco-photo-panel.detail-trigger { cursor:zoom-in; }
+.eco-photo-panel.detail-trigger figcaption { display:none; }
+.eco-photo-panel.detail-trigger img { height:clamp(220px,30vh,330px); }
+.eco-stat.detail-trigger, .eco-note.detail-trigger, .video-fallback.detail-trigger {
+  cursor:zoom-in; display:inline-flex; align-items:center; gap:10px;
+}
+.eco-stat.detail-trigger .detail-thumb, .eco-note.detail-trigger .detail-thumb,
+.video-fallback.detail-trigger .detail-thumb { width:62px; height:48px; }
+.video-shell.detail-trigger { cursor:zoom-in; min-height:185px; display:grid; place-items:center; }
+.video-shell.detail-trigger .detail-thumb { width: min(100%,540px); height: clamp(150px,25vh,240px); position:relative; }
+.video-shell.detail-trigger iframe { display:none; }
+.video-shell.detail-trigger::after {
+  content:"▶"; position:absolute; z-index:2; left:50%; top:50%; transform:translate(-50%,-50%);
+  display:grid; place-items:center; width:62px; height:62px; padding-left:4px;
+  border:1px solid rgba(255,255,255,.4); border-radius:50%; color:#fff;
+  background:rgba(4,25,24,.62); box-shadow:0 0 30px rgba(94,231,190,.22);
+  pointer-events:none; font-size:25px;
+}
+#slide-1 .intro-panel.detail-trigger { cursor:zoom-in; }
+
+/* Modal toàn màn hình: nền và điều hướng phía sau được ẩn hoàn toàn. */
+body.detail-open { overflow:hidden !important; }
+body.detail-open .bg,
+body.detail-open .pill,
+body.detail-open #slideDeck,
+body.detail-open .slide-nav { visibility:hidden !important; pointer-events:none !important; }
+.detail-overlay {
+  position:fixed; inset:0; z-index:10000; display:none; flex-direction:column;
+  align-items:center; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain;
+  padding: max(16px,env(safe-area-inset-top)) 18px calc(108px + env(safe-area-inset-bottom));
+  color:var(--text); background:rgba(2,8,16,.985);
+  -webkit-backdrop-filter:blur(24px) saturate(125%); backdrop-filter:blur(24px) saturate(125%);
+}
+.detail-overlay.is-open { display:flex; animation:detailSlideReveal .92s cubic-bezier(.2,.9,.22,1) both; }
+/* Mở màn hình chi tiết bằng đúng kiểu chuyển cảnh soft-focus reveal của slide. */
+@keyframes detailSlideReveal {
+  from {
+    opacity:0;
+    transform:translate3d(0,24px,0) scale(.972);
+    clip-path:inset(9% 6% round 30px);
+    filter:blur(11px) saturate(.84);
+  }
+  to {
+    opacity:1;
+    transform:translate3d(0,0,0) scale(1);
+    clip-path:inset(0 0 0 0 round 0px);
+    filter:blur(0) saturate(1);
+  }
+}
+.detail-visual {
+  flex:0 0 auto; display:grid; place-items:center; overflow:hidden;
+  width:min(86vw,650px); height:clamp(190px,34vh,350px); margin:clamp(22px,5vh,52px) auto 22px;
+  border:1px solid rgba(184,255,224,.22); border-radius:28px;
+  background:radial-gradient(circle at 50% 45%,rgba(79,222,165,.18),transparent 65%),
+             linear-gradient(145deg,rgba(223,255,240,.10),rgba(223,255,240,.025));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 26px 70px rgba(0,0,0,.42),0 0 48px rgba(94,231,190,.08);
+  opacity:0; transform:translateY(24px) scale(.76);
+  transition:opacity .48s ease, transform .68s cubic-bezier(.18,.9,.2,1);
+}
+.detail-overlay.is-open .detail-visual { opacity:1; transform:translateY(0) scale(1); }
+.detail-visual img { display:block; width:100%; height:100%; object-fit:contain; }
+.detail-visual img.is-photo { object-fit:cover; }
+.detail-visual svg { display:block; width:min(86%,520px); height:90%; }
+.detail-heading {
+  width:min(100%,820px); margin:0 auto 16px; color:#f1fff8; text-align:center;
+  font:800 clamp(26px,4vw,43px)/1.12 var(--head); letter-spacing:-.025em;
+}
+.detail-expanded-content {
+  width:min(100%,820px); margin:0 auto; padding:clamp(16px,3vw,28px);
+  border:1px solid rgba(195,255,231,.15); border-radius:22px;
+  background:linear-gradient(145deg,rgba(230,255,245,.085),rgba(230,255,245,.025));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 18px 48px rgba(0,0,0,.28);
+  color:rgba(230,248,239,.9); text-align:left; line-height:1.7;
+}
+.detail-expanded-content .detail-thumb { display:none !important; }
+.detail-expanded-content img { display:none !important; }
+.detail-expanded-content p,
+.detail-expanded-content small,
+.detail-expanded-content figcaption,
+.detail-expanded-content .member-names,
+.detail-expanded-content .eco-point span:last-child > span,
+.detail-expanded-content .eco-card p,
+.detail-expanded-content .eco-card .eco-photo-credit,
+.detail-expanded-content .eco-step p { display:block !important; }
+.detail-expanded-content .member-names { color:#f2fff8; }
+.detail-expanded-content .eco-card { min-height:0; }
+.detail-expanded-content .eco-photo-panel { width:100%; }
+.detail-expanded-content .video-frame,
+.detail-expanded-content iframe { display:block !important; width:100%; max-height:56vh; }
+.detail-expanded-content .video-shell { display:block; min-height:0; }
+.detail-expanded-content .eco-photo-panel figcaption { display:flex !important; }
+.detail-back-wrap {
+  position:fixed; z-index:2; left:50%; bottom:max(18px,env(safe-area-inset-bottom));
+  transform:translateX(-50%); display:flex; justify-content:center; width:max-content;
+}
+.detail-back-button { min-width:142px; }
+.detail-overlay .detail-back-button svg { transform:rotate(0deg); }
+@media (max-width:620px) {
+  .member-role-row.detail-trigger { grid-template-columns:62px minmax(0,1fr); gap:10px; }
+  .member-role-row.detail-trigger .detail-thumb { width:62px; height:58px; }
+  .toc-item.detail-trigger .detail-thumb { width:58px; height:48px; }
+  .eco-point.detail-trigger { grid-template-columns:68px minmax(0,1fr); }
+  .eco-point.detail-trigger .detail-thumb { width:68px; height:60px; }
+  .eco-step.detail-trigger { grid-template-columns:60px minmax(0,1fr); }
+  .eco-step.detail-trigger .detail-thumb { width:60px; height:54px; }
+  .eco-lead.detail-trigger .detail-thumb, .toc-intro.detail-trigger .detail-thumb,
+  .members-subtitle.detail-trigger .detail-thumb { width:76px; height:60px; }
+  .detail-visual { width:min(92vw,650px); height:clamp(170px,30vh,270px); margin-top:26px; }
+  .detail-expanded-content { padding:14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail-overlay, .detail-visual { animation:none !important; transition:none !important; }
+}
+
+
+/* Giữ phần chữ xem nhanh thật ngắn; chữ đầy đủ chỉ xuất hiện trong lớp chi tiết. */
+.detail-preview-text {
+  display:block; flex:1 1 auto; min-width:0; overflow:hidden;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  line-clamp:2; text-overflow:ellipsis;
+}
+.members-subtitle.detail-trigger .detail-preview-text,
+.toc-intro.detail-trigger .detail-preview-text { -webkit-line-clamp:1; line-clamp:1; }
+.detail-expanded-content .detail-preview-text {
+  display:block !important; overflow:visible !important; -webkit-line-clamp:unset !important;
+  line-clamp:unset !important; white-space:normal;
+}
+
+
+
+/* Chế độ xem nhanh chỉ áp dụng cho các thẻ kiến thức về vi khuẩn. */
+#slide-4 .eco-point.detail-trigger,
+#slide-6 .eco-point.detail-trigger {
+  display:grid; grid-template-columns:minmax(104px,132px) minmax(0,1fr);
+  align-items:center; gap:16px; min-height:124px; padding:14px 16px;
+  cursor:zoom-in; transition:transform .28s ease,border-color .28s ease,background .28s ease;
+}
+#slide-4 .eco-point.detail-trigger .detail-thumb,
+#slide-6 .eco-point.detail-trigger .detail-thumb { width:100%; height:94px; border-radius:16px; }
+#slide-4 .eco-point.detail-trigger .eco-point-icon,
+#slide-6 .eco-point.detail-trigger .eco-point-icon { display:none; }
+#slide-4 .eco-point.detail-trigger > span:last-child,
+#slide-6 .eco-point.detail-trigger > span:last-child { min-width:0; }
+#slide-4 .eco-point.detail-trigger > span:last-child > span,
+#slide-6 .eco-point.detail-trigger > span:last-child > span {
+  display:-webkit-box !important; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  line-clamp:2; overflow:hidden; margin-top:4px; color:rgba(220,244,235,.76);
+  font-size:12px; line-height:1.5;
+}
+#slide-4 .eco-point.detail-trigger strong,
+#slide-6 .eco-point.detail-trigger strong { font-size:16px; line-height:1.35; }
+
+#slide-5 .eco-card.detail-trigger {
+  display:flex; flex-direction:column; min-height:0; padding:12px;
+  cursor:zoom-in; transition:transform .28s ease,border-color .28s ease,background .28s ease;
+}
+#slide-5 .eco-card.detail-trigger .eco-card-photo {
+  display:block; width:100%; height:clamp(128px,16vw,178px); margin:0 0 12px;
+  object-fit:cover; border-radius:15px;
+}
+#slide-5 .eco-card.detail-trigger .eco-card-icon { display:none; }
+#slide-5 .eco-card.detail-trigger h3 { margin:0 0 5px; font-size:17px; }
+#slide-5 .eco-card.detail-trigger p {
+  display:-webkit-box !important; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  line-clamp:2; overflow:hidden; font-size:12px; line-height:1.5;
+}
+#slide-5 .eco-card.detail-trigger .eco-photo-credit { display:none; }
+
+#slide-7 .eco-step.detail-trigger {
+  display:grid; grid-template-columns:88px minmax(0,1fr); align-items:center;
+  gap:14px; min-height:110px; padding:13px 15px; cursor:zoom-in;
+  transition:transform .28s ease,border-color .28s ease,background .28s ease;
+}
+#slide-7 .eco-step.detail-trigger .detail-thumb { width:88px; height:78px; border-radius:16px; }
+#slide-7 .eco-step.detail-trigger .n { display:none; }
+#slide-7 .eco-step.detail-trigger strong { font-size:15px; line-height:1.4; }
+#slide-7 .eco-step.detail-trigger p {
+  display:-webkit-box !important; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  line-clamp:2; overflow:hidden; font-size:12px; line-height:1.5; margin-top:4px;
+}
+
+#slide-9 .eco-lead.detail-trigger {
+  display:flex; align-items:center; gap:16px; margin:18px auto 0; padding:14px 16px;
+  border:1px solid rgba(195,255,231,.15); border-radius:19px;
+  background:linear-gradient(130deg,rgba(230,255,245,.075),rgba(230,255,245,.025));
+  text-align:left; cursor:zoom-in; max-width:800px;
+}
+#slide-9 .eco-lead.detail-trigger .detail-thumb { width:116px; height:90px; border-radius:16px; }
+#slide-9 .eco-lead.detail-trigger .detail-preview-text {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  line-clamp:2; overflow:hidden; font-size:13px; line-height:1.55;
+}
+#slide-4 .detail-trigger:hover, #slide-5 .detail-trigger:hover,
+#slide-6 .detail-trigger:hover, #slide-7 .detail-trigger:hover,
+#slide-9 .detail-trigger:hover {
+  transform:translateY(-3px); border-color:rgba(135,239,196,.42);
+  background:linear-gradient(135deg,rgba(230,255,245,.11),rgba(230,255,245,.045));
+}
+/* Khi mở chi tiết, khôi phục nguyên văn mô tả đầy đủ, không cắt dòng. */
+#detailContent .eco-point span:last-child > span,
+#detailContent .eco-card p,
+#detailContent .eco-step p,
+#detailContent .detail-preview-text {
+  display:block !important; overflow:visible !important;
+  -webkit-line-clamp:unset !important; line-clamp:unset !important;
+}
+@media (max-width:620px) {
+  #slide-4 .eco-point.detail-trigger, #slide-6 .eco-point.detail-trigger {
+    grid-template-columns:92px minmax(0,1fr); gap:12px; min-height:112px; padding:12px;
+  }
+  #slide-4 .eco-point.detail-trigger .detail-thumb,
+  #slide-6 .eco-point.detail-trigger .detail-thumb { height:82px; }
+  #slide-7 .eco-step.detail-trigger { grid-template-columns:76px minmax(0,1fr); gap:11px; }
+  #slide-7 .eco-step.detail-trigger .detail-thumb { width:76px; height:70px; }
+  #slide-9 .eco-lead.detail-trigger .detail-thumb { width:88px; height:76px; }
+}
+
+
+
+/* Khôi phục nền xanh kính và nhãn lớp học ngay trong màn hình chi tiết.
+   Nội dung slide phía sau vẫn được ẩn hoàn toàn khi mở chi tiết. */
+.detail-overlay {
+  isolation:isolate;
+  padding-top:max(82px, calc(env(safe-area-inset-top) + 70px));
+  background:
+    radial-gradient(ellipse at 12% 16%, rgba(37,190,145,.25), transparent 38%),
+    radial-gradient(ellipse at 88% 18%, rgba(57,175,211,.19), transparent 42%),
+    radial-gradient(ellipse at 50% 100%, rgba(124,195,91,.16), transparent 45%),
+    linear-gradient(145deg, #061b1b 0%, #071522 48%, #071c20 100%);
+}
+.detail-overlay::before,
+.detail-overlay::after {
+  content:""; position:fixed; inset:-18%; pointer-events:none;
+}
+.detail-overlay::before {
+  z-index:0;
+  background:
+    radial-gradient(ellipse at 22% 35%, rgba(71,224,160,.15), transparent 24%),
+    radial-gradient(ellipse at 77% 62%, rgba(76,201,218,.13), transparent 25%),
+    radial-gradient(ellipse at 48% 88%, rgba(172,224,112,.10), transparent 23%);
+  filter:blur(30px);
+  animation:atmosphereDrift 19s ease-in-out infinite alternate;
+}
+.detail-overlay::after {
+  z-index:0; inset:0;
+  background-image:radial-gradient(rgba(210,255,239,.12) .75px, transparent 1px);
+  background-size:34px 34px; opacity:.18;
+  mask-image:linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+}
+.detail-visual, .detail-heading, .detail-expanded-content { position:relative; z-index:1; }
+.detail-brand {
+  position:fixed; z-index:5; top:14px; left:14px;
+  display:flex; align-items:center; gap:8px; height:38px; padding:0 14px 0 10px;
+  border:1px solid rgba(133,238,213,.30); border-radius:999px;
+  color:#effff8;
+  background:linear-gradient(135deg,rgba(22,91,79,.88),rgba(16,59,68,.84));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.22),0 0 24px rgba(83,227,190,.09);
+  -webkit-backdrop-filter:blur(18px) saturate(145%); backdrop-filter:blur(18px) saturate(145%);
+  font:800 15px/18px var(--head); letter-spacing:-.01em;
+}
+.detail-brand svg { width:18px; height:18px; flex:none; color:#69f0dc; }
+.detail-brand small { color:rgba(224,245,239,.68); font:500 12px/1 var(--body); }
+.detail-visual { margin-top:clamp(10px,2.5vh,24px); }
+.detail-expanded-content { background:linear-gradient(145deg,rgba(230,255,245,.105),rgba(230,255,245,.045)); }
+.detail-expanded-content img { display:block !important; max-width:100%; height:auto; }
+.detail-expanded-content .eco-layout { display:grid; grid-template-columns:1fr; gap:15px; width:100%; }
+.detail-expanded-content .eco-copy,
+.detail-expanded-content .eco-points,
+.detail-expanded-content .eco-steps { display:grid; grid-template-columns:1fr; gap:12px; width:100%; }
+.detail-expanded-content .eco-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; width:100%; }
+.detail-expanded-content .eco-card { min-width:0; padding:12px; }
+.detail-expanded-content .eco-card-photo { display:block !important; width:100%; height:clamp(130px,20vw,190px); object-fit:cover; border-radius:14px; }
+.detail-expanded-content .eco-photo-panel img { display:block !important; width:100%; max-height:320px; object-fit:cover; border-radius:16px; }
+.detail-expanded-content .eco-point,
+.detail-expanded-content .eco-step { display:flex; align-items:flex-start; gap:12px; padding:13px; border:1px solid rgba(195,255,231,.12); border-radius:16px; background:rgba(7,31,34,.25); }
+.detail-expanded-content .eco-point-icon { display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px; border-radius:12px; background:rgba(93,222,172,.12); }
+.detail-expanded-content .eco-lead,
+.detail-expanded-content .eco-note,
+.detail-expanded-content .eco-stat { display:block; margin:0 0 12px; color:rgba(230,248,239,.9); line-height:1.75; }
+.detail-expanded-content .eco-kicker { display:none; }
+@media (max-width:620px) {
+  .detail-overlay { padding-left:12px; padding-right:12px; }
+  .detail-brand { height:38px; padding:0 14px 0 10px; font-size:15px; }
+  .detail-brand small { font-size:12px; }
+  .detail-expanded-content .eco-cards { grid-template-columns:1fr; }
+}
+
 </style>
 </head>
 <body>
-<div class="pill">KHTN 6A10 <span style="color:var(--mint)">· SINH HỌC</span></div>
-<main class="deck" id="deck">
-<section class="slide active"><div class="wrap two">
-<div><div class="eyebrow">Khoa học tự nhiên · Lớp 6</div><h1 class="title">THẾ GIỚI<br><em>VI KHUẨN</em></h1><p class="lead">Những sinh vật nhỏ bé mắt thường không nhìn thấy — nhưng có mặt quanh ta và ảnh hưởng đến đời sống mỗi ngày.</p><div class="pills"><span class="tag">Đa dạng</span><span class="tag">Cấu tạo</span><span class="tag">Vai trò</span><span class="tag">Phòng bệnh</span></div></div>
-<div class="visual"><svg viewBox="0 0 520 390" role="img" aria-label="Minh họa các dạng vi khuẩn"><defs><linearGradient id="b1"><stop stop-color="#83f0c5"/><stop offset="1" stop-color="#78d9ef"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8"/></filter></defs><circle cx="260" cy="190" r="145" fill="#83f0c5" opacity=".08"/><g fill="none" stroke="url(#b1)" stroke-width="17" stroke-linecap="round"><rect x="78" y="85" width="155" height="48" rx="24" transform="rotate(-24 155 109)"/><rect x="286" y="78" width="130" height="45" rx="23" transform="rotate(28 350 100)"/><path d="M130 260 Q180 205 230 260 T330 260" stroke-width="16"/><path d="M350 220 q40 -45 80 0 q-40 45 -80 0" stroke-width="14"/></g><g fill="#d2f28a"><circle cx="115" cy="190" r="22"/><circle cx="160" cy="205" r="22"/><circle cx="205" cy="190" r="22"/><circle cx="395" cy="300" r="18"/><circle cx="430" cy="285" r="18"/></g><g stroke="#83f0c5" stroke-width="3" fill="none" opacity=".8"><path d="M92 105 Q35 50 55 22 M200 125 Q255 35 290 35 M180 280 Q110 350 85 330 M380 130 Q470 145 475 185"/></g><g fill="#effaf8" font-family="sans-serif" font-size="13"><text x="30" y="365">Hình que</text><text x="220" y="365">Hình cầu</text><text x="390" y="365">Hình xoắn</text></g></svg></div>
-</div></section>
-<section class="slide members-page"><div class="wrap">
-<div class="members-head"><div class="eyebrow">KHTN 6A10 · SINH HỌC</div><h2 class="title">ĐỘI NGŨ <em>THÀNH VIÊN</em></h2><p class="lead" style="margin:0 auto">Những người cùng tìm hiểu và xây dựng bài trình chiếu về thế giới vi khuẩn.</p></div>
-<div class="members-groups">
-<div class="member-group"><h3>🌿 Danh sách thành viên</h3>
-<div class="member-name">Hồ Trâm Anh</div>
-<div class="member-name">Duy Khanh</div>
-<div class="member-name">Phương Linh</div>
-<div class="member-name">Phạm Nam</div>
-<div class="member-name">Hà Anh</div>
-<div class="member-name">Khang</div>
-<div class="member-name">Hưng Nam</div>
+<div class="bg"></div>
+<div class="pill glass">
+<svg aria-hidden="true" fill="none" stroke="#5ee7ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"></path><path d="M7.5 15h9"></path></svg>
+<span>KHTN 6A10</span><small>SINH HỌC</small>
 </div>
-</div><p class="member-note">Cảm ơn tất cả thành viên đã cùng đóng góp cho bài học!</p>
-</div></section>
-<section class="slide"><div class="wrap"><div class="eyebrow">01 · Khám phá</div><h2 class="title">Chúng ta sẽ<br><em>tìm hiểu gì?</em></h2><div class="grid">
-<div class="card"><h3>01 — Đa dạng vi khuẩn</h3><p>Kích thước hiển vi, nhiều hình dạng và sống ở nhiều môi trường.</p></div><div class="card"><h3>02 — Cấu tạo</h3><p>Nhận biết các phần chính của một tế bào vi khuẩn.</p></div><div class="card"><h3>03 — Vai trò</h3><p>Những lợi ích và tác hại của vi khuẩn trong tự nhiên, đời sống.</p></div><div class="card"><h3>04 — Phòng bệnh</h3><p>Thói quen vệ sinh giúp hạn chế bệnh do vi khuẩn gây ra.</p></div>
-</div></div></section>
-<section class="slide"><div class="wrap two"><div><div class="eyebrow">02 · Đa dạng vi khuẩn</div><h2 class="title">Nhỏ bé,<br><em>ở khắp nơi</em></h2><p class="lead">Vi khuẩn là những sinh vật có kích thước rất nhỏ, thường chỉ có thể quan sát bằng kính hiển vi.</p><div class="steps"><div class="step"><span class="num">1</span><div><b>Trong tự nhiên</b><br><span style="color:var(--muted)">Đất, nước và không khí.</span></div></div><div class="step"><span class="num">2</span><div><b>Trên và trong cơ thể sinh vật</b><br><span style="color:var(--muted)">Có cả vi khuẩn có ích và vi khuẩn gây bệnh.</span></div></div><div class="step"><span class="num">3</span><div><b>Trong môi trường sống</b><br><span style="color:var(--muted)">Bề mặt đồ vật và thực phẩm.</span></div></div></div></div>
-<div class="visual"><svg viewBox="0 0 440 360" aria-label="Minh họa giọt nước và vi khuẩn"><path d="M220 28 C180 100 90 185 90 245a130 130 0 0 0 260 0C350 185 260 100 220 28Z" fill="#78d9ef" opacity=".18" stroke="#78d9ef" stroke-width="4"/><g fill="#83f0c5"><rect x="150" y="150" width="75" height="24" rx="12" transform="rotate(28 180 162)"/><rect x="225" y="218" width="82" height="24" rx="12" transform="rotate(-20 266 230)"/><circle cx="170" cy="255" r="15"/><circle cx="240" cy="285" r="14"/><circle cx="280" cy="165" r="12"/></g><g stroke="#d2f28a" stroke-width="3" fill="none"><path d="M168 150l-16 -16m54 33l20 10M247 214l-5 -20m52 32l20 14"/></g><text x="220" y="340" fill="#effaf8" text-anchor="middle" font-size="14">Minh họa phóng đại</text></svg></div></div></section>
-<section class="slide"><div class="wrap"><div class="eyebrow">03 · Hình dạng</div><h2 class="title">Vi khuẩn có<br><em>nhiều hình dạng</em></h2><div class="grid">
-<div class="card"><div style="font-size:36px;color:var(--mint)">━ ━ ━</div><h3>Hình que</h3><p>Dạng dài như chiếc que nhỏ.</p></div><div class="card"><div style="font-size:36px;color:var(--blue)">● ● ●</div><h3>Hình cầu</h3><p>Dạng tròn, có thể đứng riêng lẻ hoặc tụ thành nhóm.</p></div><div class="card"><div style="font-size:36px;color:var(--lime)">∿ ∿</div><h3>Hình xoắn</h3><p>Có dạng cong hoặc xoắn như lò xo.</p></div><div class="card"><div style="font-size:36px;color:var(--blue)">، ، ،</div><h3>Hình dấu phẩy</h3><p>Có dạng cong giống dấu phẩy.</p></div>
-</div><p class="source">Hình minh họa tự dựng, không sử dụng lại ảnh trong mẫu Canva.</p></div></section>
-<section class="slide"><div class="wrap two"><div><div class="eyebrow">04 · Cấu tạo</div><h2 class="title">Một tế bào<br><em>đơn giản</em></h2><p class="lead">Vi khuẩn thuộc nhóm sinh vật nhân sơ: chưa có nhân hoàn chỉnh được bao bọc bởi màng nhân.</p><div class="steps"><div class="step"><span class="num">1</span><div><b>Thành tế bào</b><br><span style="color:var(--muted)">Bao bên ngoài, giúp bảo vệ và định hình.</span></div></div><div class="step"><span class="num">2</span><div><b>Màng tế bào</b><br><span style="color:var(--muted)">Bao bọc phần tế bào chất.</span></div></div><div class="step"><span class="num">3</span><div><b>Chất tế bào và vùng nhân</b><br><span style="color:var(--muted)">Chứa các thành phần hoạt động và vật chất di truyền.</span></div></div></div></div>
-<div class="visual"><svg viewBox="0 0 500 360" aria-label="Sơ đồ cấu tạo tế bào vi khuẩn"><ellipse cx="230" cy="175" rx="165" ry="100" fill="#83f0c5" opacity=".13" stroke="#83f0c5" stroke-width="13"/><ellipse cx="230" cy="175" rx="145" ry="82" fill="#78d9ef" opacity=".12" stroke="#78d9ef" stroke-width="5"/><path d="M160 170q35 -45 70 0t70 0" stroke="#d2f28a" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#83f0c5"><circle cx="160" cy="130" r="6"/><circle cx="210" cy="220" r="6"/><circle cx="285" cy="135" r="6"/><circle cx="310" cy="195" r="6"/></g><path d="M370 175q70 15 85 75" stroke="#83f0c5" stroke-width="4" fill="none"/><g stroke="#effaf8" stroke-width="1.5" fill="none"><path d="M105 95L45 45M150 255L60 300M250 175L430 100"/></g><g fill="#effaf8" font-size="13" font-family="sans-serif"><text x="12" y="36">Thành tế bào</text><text x="10" y="320">Màng tế bào</text><text x="385" y="88">Vùng nhân</text><text x="205" y="285">Chất tế bào</text></g></svg></div></div></section>
-<section class="slide"><div class="wrap"><div class="eyebrow">05 · Vai trò</div><h2 class="title">Vi khuẩn:<br><em>bạn hay thù?</em></h2><div class="grid">
-<div class="card"><div class="kicker">Có lợi</div><h3>Giúp ích cho đời sống</h3><ul><li>Phân hủy xác sinh vật và chất thải hữu cơ.</li><li>Tham gia chế biến thực phẩm lên men như sữa chua, dưa muối.</li><li>Một số loài hỗ trợ hệ tiêu hóa và được ứng dụng trong sản xuất.</li></ul></div>
-<div class="card"><div class="kicker" style="color:#ffbd91">Có hại</div><h3>Gây ảnh hưởng xấu</h3><ul><li>Một số loài gây bệnh cho người, động vật và thực vật.</li><li>Làm hư hỏng thực phẩm, khiến thức ăn ôi thiu.</li><li>Có thể gây ô nhiễm khi phát triển trong môi trường không vệ sinh.</li></ul></div>
-</div><p class="lead" style="margin-top:20px">Không phải vi khuẩn nào cũng có hại — điều quan trọng là hiểu đúng và giữ vệ sinh.</p></div></section>
-<section class="slide"><div class="wrap two"><div><div class="eyebrow">06 · Bảo vệ sức khỏe</div><h2 class="title">Phòng tránh<br><em>bệnh do vi khuẩn</em></h2><div class="steps"><div class="step"><span class="num">1</span><div><b>Rửa tay đúng cách</b><br><span style="color:var(--muted)">Trước khi ăn và sau khi đi vệ sinh.</span></div></div><div class="step"><span class="num">2</span><div><b>Ăn chín, uống sạch</b><br><span style="color:var(--muted)">Không dùng thực phẩm ôi thiu; bảo quản thức ăn phù hợp.</span></div></div><div class="step"><span class="num">3</span><div><b>Giữ môi trường sạch</b><br><span style="color:var(--muted)">Vệ sinh nhà cửa, dụng cụ và nguồn nước.</span></div></div><div class="step"><span class="num">4</span><div><b>Dùng thuốc đúng hướng dẫn</b><br><span style="color:var(--muted)">Không tự ý sử dụng kháng sinh.</span></div></div></div></div>
-<div class="visual"><svg viewBox="0 0 440 360" aria-label="Minh họa bàn tay sạch và giọt nước"><path d="M175 300c-25-30-55-75-55-110 0-15 20-20 28-5l24 42V95c0-22 32-22 32 0v90-115c0-22 32-22 32 0v115-92c0-22 32-22 32 0v104-66c0-22 32-22 32 0v111c0 45-35 78-82 78h-15c-12 0-21-7-28-20Z" fill="#83f0c5" opacity=".2" stroke="#83f0c5" stroke-width="5"/><path d="M95 95c-20 35-35 50-35 72a35 35 0 0 0 70 0c0-22-15-37-35-72Z" fill="#78d9ef" opacity=".45"/><path d="M330 85c-16 28-28 40-28 58a28 28 0 0 0 56 0c0-18-12-30-28-58Z" fill="#d2f28a" opacity=".6"/><text x="220" y="340" text-anchor="middle" fill="#effaf8" font-size="14">Vệ sinh cá nhân mỗi ngày</text></svg></div></div></section>
-<section class="slide"><div class="wrap"><div class="eyebrow">07 · Video ngắn</div><h2 class="title">Cùng khám phá<br><em>thế giới vi khuẩn</em></h2><p class="lead">Video khởi động KHTN 6 về vi khuẩn — thời lượng được trang giới thiệu ghi là 52 giây.</p><div class="video-box"><div><h3 style="font:700 22px var(--head);margin:0 0 8px">Video AI mở đầu · Bài 27: Vi khuẩn</h3><p style="color:var(--muted);line-height:1.6;margin:0">Giới thiệu vi khuẩn qua hình ảnh hoạt hình, môi trường sống và vai trò trong đời sống.</p><p style="margin:14px 0 0"><a href="https://hoatieu.vn/video-ai-khoi-dong-khoa-hoc-tu-nhien-6-bai-27-256514" target="_blank" rel="noopener">Mở video tại Hoatieu ↗</a></p></div><div class="video-time">0:52</div></div><p class="source">Nguồn video và thời lượng: Hoatieu, trang “Video AI khởi động Khoa học tự nhiên 6 Bài 27: Vi khuẩn”.</p></div></section>
-<section class="slide"><div class="wrap"><div class="eyebrow">08 · Ghi nhớ</div><h2 class="title">Điều cần<br><em>nhớ nhất</em></h2><div class="grid"><div class="card"><h3>Vi khuẩn rất đa dạng</h3><p>Kích thước hiển vi, có nhiều hình dạng và phân bố rộng rãi.</p></div><div class="card"><h3>Cấu tạo đơn giản</h3><p>Là tế bào nhân sơ với thành tế bào, màng tế bào, chất tế bào và vùng nhân.</p></div><div class="card"><h3>Có lợi và có hại</h3><p>Vi khuẩn có vai trò trong tự nhiên, sản xuất thực phẩm; một số loài gây bệnh và làm hỏng thức ăn.</p></div><div class="card"><h3>Chủ động phòng bệnh</h3><p>Giữ vệ sinh cá nhân, môi trường và bảo quản thực phẩm đúng cách.</p></div></div><h2 class="title" style="font-size:clamp(34px,5vw,58px);margin-top:28px">Cảm ơn <em>đã lắng nghe!</em></h2></div></section>
+<main aria-label="Các trang trình chiếu" id="slideDeck">
+<!-- SLIDE 01: Giữ nguyên lời chào và chủ đề đã hoàn thiện. -->
+<section aria-hidden="false" class="hero deck-slide is-active" id="slide-1">
+<div class="intro-panel">
+<div class="intro-copy">
+<p class="intro-eyebrow">KHTN 6A10 · SINH HỌC</p>
+<h1>THẾ GIỚI VI KHUẨN</h1>
+<p class="topic">Những sinh vật nhỏ bé mắt thường không nhìn thấy — nhưng có mặt quanh ta và ảnh hưởng đến đời sống mỗi ngày.</p>
+<p class="intro-credit">KHTN 6A10 <span aria-hidden="true">·</span> SINH HỌC</p>
+</div>
+<div aria-hidden="true" class="intro-illustration">
+<svg role="img" viewbox="0 0 140 160">
+<path d="M70 145 C69 116 73 91 83 63" fill="none" stroke="#54785a" stroke-linecap="round" stroke-width="3"></path>
+<path d="M76 112 C43 105 24 82 27 49 C58 49 80 71 76 112Z" fill="#c9ddc2" stroke="#54785a" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M76 112 C64 88 48 68 28 51" fill="none" stroke="#54785a" stroke-linecap="round" stroke-width="2"></path>
+<path d="M79 88 C78 59 96 35 124 29 C132 57 114 81 79 88Z" fill="#a9c99f" stroke="#54785a" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M80 87 C94 66 108 48 123 31" fill="none" stroke="#54785a" stroke-linecap="round" stroke-width="2"></path>
+<path d="M70 145 C60 149 53 150 44 149" fill="none" stroke="#54785a" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- SLIDE 02: Giữ nguyên phần giới thiệu thành viên để bổ sung tên sau. -->
+<section aria-hidden="true" class="deck-slide members-slide" id="slide-2">
+<div class="members-content">
+<p class="section-kicker">KHTN 6A10 · SINH HỌC</p>
+<h2 class="members-title">ĐỘI NGŨ THÀNH VIÊN</h2>
+<p class="members-subtitle">Những người cùng tìm hiểu và xây dựng bài trình chiếu<br/>về thế giới vi khuẩn.</p>
+<div aria-label="Phân công công việc của các thành viên" class="members-stage">
+<div class="member-role-row">
+<div class="member-task">Tìm thông tin</div>
+<div class="member-names">Tường Vy, Duy Khánh, Thu Phương, Khánh Chi, Hà Anh, Ngọc Linh, Trâm Anh</div>
+</div>
+<div class="member-role-row">
+<div class="member-task">Làm slide</div>
+<div class="member-names">Đinh Nam, Bảo Nam, Hoàng Hiệp, Minh Khang</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SLIDE 03: Mục lục đặt ngay sau phần giới thiệu thành viên. -->
+<section aria-hidden="true" class="deck-slide" id="slide-3">
+<div class="eco-page toc-page">
+<p class="eco-kicker">Nội dung bài trình bày</p>
+<h2 class="eco-title">Mục lục</h2>
+<p class="toc-intro">Cùng tìm hiểu sự đa dạng, cấu tạo, vai trò của vi khuẩn và cách phòng tránh bệnh do vi khuẩn gây ra.</p>
+<div class="toc-list">
+<div class="toc-item"><span class="toc-number">01</span><span><strong>Khám phá vi khuẩn</strong><small>Những sinh vật nhỏ bé quanh ta</small></span></div>
+<div class="toc-item"><span class="toc-number">02</span><span><strong>Đa dạng và hình dạng</strong><small>Kích thước hiển vi và nhiều hình dạng</small></span></div>
+<div class="toc-item"><span class="toc-number">03</span><span><strong>Cấu tạo tế bào vi khuẩn</strong><small>Những thành phần chính của tế bào</small></span></div>
+<div class="toc-item"><span class="toc-number">04</span><span><strong>Vai trò của vi khuẩn</strong><small>Vi khuẩn có lợi và có hại</small></span></div>
+<div class="toc-item"><span class="toc-number">05</span><span><strong>Phòng tránh bệnh do vi khuẩn</strong><small>Vệ sinh cá nhân và môi trường</small></span></div>
+<div class="toc-item"><span class="toc-number">06</span><span><strong>Video: Thế giới vi khuẩn</strong><small>Video khởi động KHTN 6 về vi khuẩn</small></span></div>
+<div class="toc-item"><span class="toc-number">07</span><span><strong>Điều cần ghi nhớ</strong><small>Hiểu đúng về vi khuẩn và chủ động phòng bệnh</small></span></div>
+</div>
+</div>
+</section>
+<!-- SLIDE 04: Vai trò của không khí trong cuộc sống. -->
+<section aria-hidden="true" class="deck-slide" id="slide-4">
+<div class="eco-page">
+<p class="eco-kicker">02 · Đa dạng vi khuẩn</p>
+<div class="eco-layout">
+<div class="eco-copy">
+<h2 class="eco-title">Nhỏ bé – ở khắp nơi</h2>
+<p class="eco-lead">Vi khuẩn là những sinh vật có kích thước rất nhỏ, thường chỉ có thể quan sát bằng kính hiển vi.</p>
+<div class="eco-points">
+<div class="eco-point"><span class="eco-point-icon">🌬️</span><span><strong>Trong tự nhiên</strong><span>Vi khuẩn có mặt trong đất, nước và không khí.</span></span></div>
+<div class="eco-point"><span class="eco-point-icon">🌱</span><span><strong>Trên và trong cơ thể sinh vật</strong><span>Có cả vi khuẩn có ích và vi khuẩn gây bệnh.</span></span></div>
+</div>
+<div class="eco-stat">✦ Vi khuẩn cũng có thể tồn tại trên bề mặt đồ vật và trong thực phẩm.</div>
+</div>
+<figure class="eco-photo-panel">
+<img alt="Minh họa vi khuẩn trong không khí, nước và đất" decoding="async" loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlZpIGtodeG6qW4gdHJvbmcga2jDtG5nIGtow60sIG7GsOG7m2MgdsOgIMSR4bqldCI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwYzNiMzUiLz48c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iIzEwMmYzYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwMjAyZCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9Im1pbnQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYzdmZmU0Ii8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiM1M2Q5YjEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMThmOWEiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJibHVlIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2I5ZjVmZiIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjNTNjOWU4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzk3OGJiIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0idmlvbGV0IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YwZDRmZiIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjYjQ4YWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzk1M2NhIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYxYjUiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZjZjOTZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzk4NjQzIi8+PC9saW5lYXJHcmFkaWVudD4KIDxyYWRpYWxHcmFkaWVudCBpZD0iaGFsbyI+PHN0b3Agc3RvcC1jb2xvcj0iIzdhZWJjMiIgc3RvcC1vcGFjaXR5PSIuMjQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YWViYzIiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiA8ZmlsdGVyIGlkPSJnbG93Ij48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxMiIgcmVzdWx0PSJiIi8+PGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJiIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPjwvZmlsdGVyPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNTYwIiByeD0iMzgiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjQ1MCIgY3k9IjI2NSIgcj0iMzAwIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CjxnIG9wYWNpdHk9Ii4yMiIgZmlsbD0iI2M4ZmZlOCI+PGNpcmNsZSBjeD0iNzgiIGN5PSI3NiIgcj0iNCIvPjxjaXJjbGUgY3g9IjE4MCIgY3k9IjE1NSIgcj0iMyIvPjxjaXJjbGUgY3g9Ijc4NCIgY3k9IjkyIiByPSI1Ii8+PGNpcmNsZSBjeD0iNzMwIiBjeT0iNDQyIiByPSIzIi8+PGNpcmNsZSBjeD0iMTEyIiBjeT0iNDU1IiByPSI0Ii8+PGNpcmNsZSBjeD0iODIwIiBjeT0iMzMwIiByPSIzIi8+PGNpcmNsZSBjeD0iMzQwIiBjeT0iNTUiIHI9IjIiLz48Y2lyY2xlIGN4PSI1NzAiIGN5PSI0OTAiIHI9IjQiLz48L2c+Cgo8ZyBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2VhZmZmNCI+CiA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MCAxMDUpIj48cmVjdCB3aWR0aD0iMjA1IiBoZWlnaHQ9IjMzMCIgcng9IjI4IiBmaWxsPSIjZDdmZmYyIiBmaWxsLW9wYWNpdHk9Ii4wNyIgc3Ryb2tlPSIjOWNmMmQwIiBzdHJva2Utb3BhY2l0eT0iLjQiLz48cGF0aCBkPSJNMjQgMTA0IFExMDAgODIgMTgwIDEwNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODJlNWQwIiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMjQgMjEwIFExMDAgMTkwIDE4MCAyMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgyZTVkMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHRleHQgeD0iMTAyIiB5PSI2MCIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCI+S0jDlE5HIEtIw408L3RleHQ+PHRleHQgeD0iMTAyIiB5PSIxNjYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiPk7Gr+G7mkM8L3RleHQ+PHRleHQgeD0iMTAyIiB5PSIyNzQiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiPsSQ4bqkVDwvdGV4dD48ZyBmaWxsPSJ1cmwoI2JsdWUpIiBzdHJva2U9IiNjOGY4ZmYiIHN0cm9rZS13aWR0aD0iMyI+PGNpcmNsZSBjeD0iNzIiIGN5PSI4NSIgcj0iMTIiLz48Y2lyY2xlIGN4PSIxMzIiIGN5PSI4MSIgcj0iOSIvPjxjaXJjbGUgY3g9IjY2IiBjeT0iMTgxIiByPSIxMSIvPjxjaXJjbGUgY3g9IjE0NCIgY3k9IjE3OCIgcj0iMTMiLz48Y2lyY2xlIGN4PSI4MyIgY3k9IjI4NiIgcj0iMTIiLz48Y2lyY2xlIGN4PSIxNDUiIGN5PSIzMDAiIHI9IjkiLz48L2c+PC9nPgogPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzgwIDEwMCkiIGZpbHRlcj0idXJsKCNnbG93KSI+PHJlY3QgeD0iMTUiIHk9IjEwMCIgd2lkdGg9IjMwMCIgaGVpZ2h0PSI5MiIgcng9IjQ2IiBmaWxsPSJ1cmwoI21pbnQpIiBzdHJva2U9IiNjN2ZmZTQiIHN0cm9rZS13aWR0aD0iNiIvPjxwYXRoIGQ9Ik0zNSAxNDUgQy0xMCAxMTIgLTEyIDg0IC00NiA3NyBNMjkyIDE0NSBDMzQ0IDE3MiAzNDAgMTk4IDM3NCAyMDQgTTExNSAxMDIgTDkyIDY2IE0yMDUgMTAyIEwyMjQgNjAgTTExMiAxOTAgTDkxIDIyOCBNMjIwIDE5MCBMMjQxIDIyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWVmMGQxIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik03MCAxNDUgUTE1NSAxMTIgMjQ1IDE1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWFmZmY0IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjU1Ii8+PC9nPgogPHRleHQgeD0iNTQwIiB5PSIzODUiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI3MDAiPlZpIGtodeG6qW4gcGjDom4gYuG7kSBy4buZbmc8L3RleHQ+PHRleHQgeD0iNTQwIiB5PSI0MjUiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiNiZmU4ZGEiPnRyb25nIG5oaeG7gXUgbcO0aSB0csaw4budbmcgc+G7kW5nPC90ZXh0Pgo8L2c+Cjwvc3ZnPg=="/>
+<figcaption><span>Ảnh minh họa môi trường tự nhiên nơi vi khuẩn có thể tồn tại.</span><small><a href="https://unsplash.com/" rel="noopener noreferrer" target="_blank">Minh họa vi khuẩn và môi trường sống</a></small></figcaption>
+</figure>
+</div>
+<p class="eco-note">Vi khuẩn có kích thước hiển vi nên thường cần kính hiển vi để quan sát.</p>
+</div>
+</section>
+<!-- SLIDE 05: Không gian xanh và ví dụ gần gũi. -->
+<section aria-hidden="true" class="deck-slide" id="slide-5">
+<div class="eco-page">
+<p class="eco-kicker">03 · Hình dạng</p>
+<h2 class="eco-title">Vi khuẩn có nhiều hình dạng</h2>
+<p class="eco-lead">Vi khuẩn có nhiều hình dạng khác nhau, thường gặp là hình que, hình cầu, hình xoắn và hình dấu phẩy.</p>
+<div class="eco-cards">
+<article class="eco-card"><img alt="Minh họa vi khuẩn hình que" class="eco-card-photo" decoding="async" loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1pbmggaOG7jWEgdmkga2h14bqpbiBow6xuaCBxdWUiPgo8ZGVmcz4KIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMGMzYjM1Ii8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMxMDJmM2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDIwMmQiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJtaW50IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2M3ZmZlNCIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjNTNkOWIxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjE4ZjlhIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNiOWY1ZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iIzUzYzllOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM5NzhiYiIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9InZpb2xldCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmMGQ0ZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2I0OGFmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc5NTNjYSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmMWI1Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2Y2Yzk2ZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M5ODY0MyIvPjwvbGluZWFyR3JhZGllbnQ+CiA8cmFkaWFsR3JhZGllbnQgaWQ9ImhhbG8iPjxzdG9wIHN0b3AtY29sb3I9IiM3YWViYzIiIHN0b3Atb3BhY2l0eT0iLjI0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2FlYmMyIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogPGZpbHRlciBpZD0iZ2xvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTIiIHJlc3VsdD0iYiIvPjxmZU1lcmdlPjxmZU1lcmdlTm9kZSBpbj0iYiIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjU2MCIgcng9IjM4IiBmaWxsPSJ1cmwoI2JnKSIvPgo8Y2lyY2xlIGN4PSI0NTAiIGN5PSIyNjUiIHI9IjMwMCIgZmlsbD0idXJsKCNoYWxvKSIvPgo8ZyBvcGFjaXR5PSIuMjIiIGZpbGw9IiNjOGZmZTgiPjxjaXJjbGUgY3g9Ijc4IiBjeT0iNzYiIHI9IjQiLz48Y2lyY2xlIGN4PSIxODAiIGN5PSIxNTUiIHI9IjMiLz48Y2lyY2xlIGN4PSI3ODQiIGN5PSI5MiIgcj0iNSIvPjxjaXJjbGUgY3g9IjczMCIgY3k9IjQ0MiIgcj0iMyIvPjxjaXJjbGUgY3g9IjExMiIgY3k9IjQ1NSIgcj0iNCIvPjxjaXJjbGUgY3g9IjgyMCIgY3k9IjMzMCIgcj0iMyIvPjxjaXJjbGUgY3g9IjM0MCIgY3k9IjU1IiByPSIyIi8+PGNpcmNsZSBjeD0iNTcwIiBjeT0iNDkwIiByPSI0Ii8+PC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAgMTgwKSIgZmlsdGVyPSJ1cmwoI2dsb3cpIj48cmVjdCB4PSI0NSIgeT0iNTAiIHdpZHRoPSI1NjAiIGhlaWdodD0iMTU1IiByeD0iNzciIGZpbGw9InVybCgjbWludCkiIHN0cm9rZT0iI2M4ZmZlOCIgc3Ryb2tlLXdpZHRoPSIxMCIvPjxwYXRoIGQ9Ik03NCAxMzAgUTI5MCA2OCA1NTIgMTMwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlZmZmZjgiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjYiLz48cGF0aCBkPSJNNjUgOTIgQy0yMCAyNSAtMjIgMTMgLTcyIDggTTYwMCAxMTAgQzY4NSA3NiA2ODkgNTQgNzM1IDQyIE02MTAgMTcwIEM2ODggMjEwIDcwMCAyMzMgNzQ0IDI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTFlOWNhIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PGcgZmlsbD0iI2M1ZjRmZiI+PGNpcmNsZSBjeD0iMTcwIiBjeT0iMTA1IiByPSI4Ii8+PGNpcmNsZSBjeD0iMzYwIiBjeT0iMTU1IiByPSI3Ii8+PGNpcmNsZSBjeD0iNTUwIiBjeT0iOTMiIHI9IjgiLz48L2c+PHRleHQgeD0iNDUwIiB5PSI0NTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlYWZmZjQiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjcwMCI+ROG6oE5HIFFVRTwvdGV4dD4KPC9zdmc+"/>
+<div aria-hidden="true" class="eco-card-icon">🌳</div>
+<h3>Hình que</h3>
+<p>Dạng dài như chiếc que nhỏ.</p>
+<small class="eco-photo-credit">Minh họa vi khuẩn</small></article>
+<article class="eco-card"><img alt="Minh họa vi khuẩn hình cầu" class="eco-card-photo" decoding="async" loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1pbmggaOG7jWEgdmkga2h14bqpbiBow6xuaCBj4bqndSI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwYzNiMzUiLz48c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iIzEwMmYzYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwMjAyZCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9Im1pbnQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYzdmZmU0Ii8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiM1M2Q5YjEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMThmOWEiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJibHVlIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2I5ZjVmZiIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjNTNjOWU4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzk3OGJiIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0idmlvbGV0IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YwZDRmZiIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjYjQ4YWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzk1M2NhIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYxYjUiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZjZjOTZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzk4NjQzIi8+PC9saW5lYXJHcmFkaWVudD4KIDxyYWRpYWxHcmFkaWVudCBpZD0iaGFsbyI+PHN0b3Agc3RvcC1jb2xvcj0iIzdhZWJjMiIgc3RvcC1vcGFjaXR5PSIuMjQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YWViYzIiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiA8ZmlsdGVyIGlkPSJnbG93Ij48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxMiIgcmVzdWx0PSJiIi8+PGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJiIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPjwvZmlsdGVyPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNTYwIiByeD0iMzgiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjQ1MCIgY3k9IjI2NSIgcj0iMzAwIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CjxnIG9wYWNpdHk9Ii4yMiIgZmlsbD0iI2M4ZmZlOCI+PGNpcmNsZSBjeD0iNzgiIGN5PSI3NiIgcj0iNCIvPjxjaXJjbGUgY3g9IjE4MCIgY3k9IjE1NSIgcj0iMyIvPjxjaXJjbGUgY3g9Ijc4NCIgY3k9IjkyIiByPSI1Ii8+PGNpcmNsZSBjeD0iNzMwIiBjeT0iNDQyIiByPSIzIi8+PGNpcmNsZSBjeD0iMTEyIiBjeT0iNDU1IiByPSI0Ii8+PGNpcmNsZSBjeD0iODIwIiBjeT0iMzMwIiByPSIzIi8+PGNpcmNsZSBjeD0iMzQwIiBjeT0iNTUiIHI9IjIiLz48Y2lyY2xlIGN4PSI1NzAiIGN5PSI0OTAiIHI9IjQiLz48L2c+CjxnIGZpbHRlcj0idXJsKCNnbG93KSIgc3Ryb2tlPSIjZDVmYmZmIiBzdHJva2Utd2lkdGg9IjgiIGZpbGw9InVybCgjYmx1ZSkiPjxjaXJjbGUgY3g9IjMzMCIgY3k9IjIxMCIgcj0iOTIiLz48Y2lyY2xlIGN4PSI0NjUiIGN5PSIxODUiIHI9Ijg0Ii8+PGNpcmNsZSBjeD0iNTUwIiBjeT0iMzAwIiByPSI5MiIvPjxjaXJjbGUgY3g9IjM5NSIgY3k9IjM0NSIgcj0iODgiLz48Y2lyY2xlIGN4PSIyNDAiIGN5PSIzNDAiIHI9IjY4Ii8+PC9nPjxnIGZpbGw9IiNmM2ZmZmYiIG9wYWNpdHk9Ii42OCI+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMTc0IiByPSIxNyIvPjxjaXJjbGUgY3g9IjQ0NSIgY3k9IjE1NyIgcj0iMTUiLz48Y2lyY2xlIGN4PSI1MjIiIGN5PSIyNjYiIHI9IjE3Ii8+PGNpcmNsZSBjeD0iMzY4IiBjeT0iMzEwIiByPSIxNSIvPjwvZz48dGV4dCB4PSI0NTAiIHk9IjQ5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2VhZmZmNCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjM0IiBmb250LXdlaWdodD0iNzAwIj5E4bqgTkcgQ+G6plU8L3RleHQ+Cjwvc3ZnPg=="/>
+<div aria-hidden="true" class="eco-card-icon">🏙️</div>
+<h3>Hình cầu</h3>
+<p>Dạng tròn, có thể đứng riêng lẻ hoặc tụ thành nhóm.</p>
+<small class="eco-photo-credit">Minh họa vi khuẩn</small></article>
+<article class="eco-card"><img alt="Minh họa vi khuẩn hình xoắn" class="eco-card-photo" decoding="async" loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1pbmggaOG7jWEgdmkga2h14bqpbiBow6xuaCB4b+G6r24iPgo8ZGVmcz4KIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMGMzYjM1Ii8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMxMDJmM2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDIwMmQiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJtaW50IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2M3ZmZlNCIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjNTNkOWIxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjE4ZjlhIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNiOWY1ZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iIzUzYzllOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM5NzhiYiIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9InZpb2xldCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmMGQ0ZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2I0OGFmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc5NTNjYSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmMWI1Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2Y2Yzk2ZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M5ODY0MyIvPjwvbGluZWFyR3JhZGllbnQ+CiA8cmFkaWFsR3JhZGllbnQgaWQ9ImhhbG8iPjxzdG9wIHN0b3AtY29sb3I9IiM3YWViYzIiIHN0b3Atb3BhY2l0eT0iLjI0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2FlYmMyIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogPGZpbHRlciBpZD0iZ2xvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTIiIHJlc3VsdD0iYiIvPjxmZU1lcmdlPjxmZU1lcmdlTm9kZSBpbj0iYiIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjU2MCIgcng9IjM4IiBmaWxsPSJ1cmwoI2JnKSIvPgo8Y2lyY2xlIGN4PSI0NTAiIGN5PSIyNjUiIHI9IjMwMCIgZmlsbD0idXJsKCNoYWxvKSIvPgo8ZyBvcGFjaXR5PSIuMjIiIGZpbGw9IiNjOGZmZTgiPjxjaXJjbGUgY3g9Ijc4IiBjeT0iNzYiIHI9IjQiLz48Y2lyY2xlIGN4PSIxODAiIGN5PSIxNTUiIHI9IjMiLz48Y2lyY2xlIGN4PSI3ODQiIGN5PSI5MiIgcj0iNSIvPjxjaXJjbGUgY3g9IjczMCIgY3k9IjQ0MiIgcj0iMyIvPjxjaXJjbGUgY3g9IjExMiIgY3k9IjQ1NSIgcj0iNCIvPjxjaXJjbGUgY3g9IjgyMCIgY3k9IjMzMCIgcj0iMyIvPjxjaXJjbGUgY3g9IjM0MCIgY3k9IjU1IiByPSIyIi8+PGNpcmNsZSBjeD0iNTcwIiBjeT0iNDkwIiByPSI0Ii8+PC9nPgo8cGF0aCBkPSJNMTE1IDI5MiBDMTQ1IDcwIDI2NSA3MCAyOTUgMjkyIFM0NDUgNTE1IDQ3NSAyOTIgUzYyNSA3MCA2NjUgMjkyIFM3OTAgNDM1IDgyMCAyODUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUzM2I4ZCIgc3Ryb2tlLXdpZHRoPSI3OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNDUiLz48cGF0aCBkPSJNMTE1IDI5MiBDMTQ1IDcwIDI2NSA3MCAyOTUgMjkyIFM0NDUgNTE1IDQ3NSAyOTIgUzYyNSA3MCA2NjUgMjkyIFM3OTAgNDM1IDgyMCAyODUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCN2aW9sZXQpIiBzdHJva2Utd2lkdGg9IjU0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTE1IDI3NCBDMTQ1IDk1IDI2NSA5NSAyOTUgMjc0IFM0NDUgNDk1IDQ3NSAyNzQgUzYyNSA5NSA2NjUgMjc0IFM3OTAgNDE1IDgyMCAyNjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YyZGRmZiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuOCIvPjx0ZXh0IHg9IjQ1MCIgeT0iNTA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZWFmZmY0IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI3MDAiPkThuqBORyBYT+G6rk48L3RleHQ+Cjwvc3ZnPg=="/>
+<div aria-hidden="true" class="eco-card-icon">🪴</div>
+<h3>Hình xoắn</h3>
+<p>Có dạng cong hoặc xoắn như lò xo.</p>
+<small class="eco-photo-credit">Minh họa vi khuẩn</small></article>
+<article class="eco-card"><img alt="Minh họa vi khuẩn hình dấu phẩy" class="eco-card-photo" decoding="async" loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1pbmggaOG7jWEgdmkga2h14bqpbiBow6xuaCBk4bqldSBwaOG6qXkiPgo8ZGVmcz4KIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMGMzYjM1Ii8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMxMDJmM2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDIwMmQiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJtaW50IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2M3ZmZlNCIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjNTNkOWIxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjE4ZjlhIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNiOWY1ZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iIzUzYzllOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM5NzhiYiIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9InZpb2xldCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmMGQ0ZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2I0OGFmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc5NTNjYSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmMWI1Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2Y2Yzk2ZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M5ODY0MyIvPjwvbGluZWFyR3JhZGllbnQ+CiA8cmFkaWFsR3JhZGllbnQgaWQ9ImhhbG8iPjxzdG9wIHN0b3AtY29sb3I9IiM3YWViYzIiIHN0b3Atb3BhY2l0eT0iLjI0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2FlYmMyIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogPGZpbHRlciBpZD0iZ2xvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTIiIHJlc3VsdD0iYiIvPjxmZU1lcmdlPjxmZU1lcmdlTm9kZSBpbj0iYiIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjU2MCIgcng9IjM4IiBmaWxsPSJ1cmwoI2JnKSIvPgo8Y2lyY2xlIGN4PSI0NTAiIGN5PSIyNjUiIHI9IjMwMCIgZmlsbD0idXJsKCNoYWxvKSIvPgo8ZyBvcGFjaXR5PSIuMjIiIGZpbGw9IiNjOGZmZTgiPjxjaXJjbGUgY3g9Ijc4IiBjeT0iNzYiIHI9IjQiLz48Y2lyY2xlIGN4PSIxODAiIGN5PSIxNTUiIHI9IjMiLz48Y2lyY2xlIGN4PSI3ODQiIGN5PSI5MiIgcj0iNSIvPjxjaXJjbGUgY3g9IjczMCIgY3k9IjQ0MiIgcj0iMyIvPjxjaXJjbGUgY3g9IjExMiIgY3k9IjQ1NSIgcj0iNCIvPjxjaXJjbGUgY3g9IjgyMCIgY3k9IjMzMCIgcj0iMyIvPjxjaXJjbGUgY3g9IjM0MCIgY3k9IjU1IiByPSIyIi8+PGNpcmNsZSBjeD0iNTcwIiBjeT0iNDkwIiByPSI0Ii8+PC9nPgo8ZyBmaWx0ZXI9InVybCgjZ2xvdykiPjxwYXRoIGQ9Ik0yNzAgMTIwIEM0MzAgNjQgNjQ1IDE2MiA1OTIgMjkwIEM1NTggMzc0IDQ0MCA0MTAgMzg1IDQ2NSBDMzM2IDUxNCAyNzEgNDYwIDMxNSA0MDggQzM1MCAzNjcgNDIyIDM0NiA0MzggMjgwIEM0NTUgMjAzIDM1MyAyMDQgMzAwIDI0MCBDMjIwIDI5NCAxNTggMTk0IDI3MCAxMjBaIiBmaWxsPSJ1cmwoI2dvbGQpIiBzdHJva2U9IiNmZmYwYzQiIHN0cm9rZS13aWR0aD0iMTAiLz48cGF0aCBkPSJNMzE1IDE0NiBDNDIxIDExMiA1NjUgMTgwIDU0NSAyNjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjhkYyIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNyIvPjwvZz48dGV4dCB4PSI0NTAiIHk9IjUxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2VhZmZmNCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjM0IiBmb250LXdlaWdodD0iNzAwIj5E4bqgTkcgROG6pFUgUEjhuqhZPC90ZXh0Pgo8L3N2Zz4="/>
+<div aria-hidden="true" class="eco-card-icon">🌿</div>
+<h3>Hình dấu phẩy</h3>
+<p>Có dạng cong giống dấu phẩy.</p>
+<small class="eco-photo-credit">Minh họa vi khuẩn</small></article>
+</div>
+<div class="eco-stat">Ví dụ về các môi trường sống tự nhiên.</div>
+</div>
+</section>
+<!-- SLIDE 06: Giá trị của bầu không khí trong lành. -->
+<section aria-hidden="true" class="deck-slide" id="slide-6">
+<div class="eco-page">
+<p class="eco-kicker">04 · Cấu tạo</p>
+<h2 class="eco-title">Một tế bào đơn giản</h2>
+<p class="eco-lead">Vi khuẩn thuộc nhóm sinh vật nhân sơ: chưa có nhân hoàn chỉnh được bao bọc bởi màng nhân.</p>
+<div class="eco-layout">
+<figure class="eco-photo-panel">
+<img alt="Sơ đồ cấu tạo tế bào vi khuẩn" decoding="async" loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlPGoSDEkeG7kyBtaW5oIGjhu41hIGPhuqV1IHThuqFvIHThur8gYsOgbyB2aSBraHXhuqluIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzBjM2IzNSIvPjxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjMTAyZjNhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTAyMDJkIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0ibWludCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNjN2ZmZTQiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iIzUzZDliMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIxOGY5YSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImJsdWUiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYjlmNWZmIi8+PHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiM1M2M5ZTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzOTc4YmIiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJ2aW9sZXQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjBkNGZmIi8+PHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiNiNDhhZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3OTUzY2EiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjFiNSIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmNmM5NmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOTg2NDMiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIj48c3RvcCBzdG9wLWNvbG9yPSIjN2FlYmMyIiBzdG9wLW9wYWNpdHk9Ii4yNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdhZWJjMiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KIDxmaWx0ZXIgaWQ9Imdsb3ciPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjEyIiByZXN1bHQ9ImIiLz48ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49ImIiLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+PC9maWx0ZXI+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI1NjAiIHJ4PSIzOCIgZmlsbD0idXJsKCNiZykiLz4KPGNpcmNsZSBjeD0iNDUwIiBjeT0iMjY1IiByPSIzMDAiIGZpbGw9InVybCgjaGFsbykiLz4KPGcgb3BhY2l0eT0iLjIyIiBmaWxsPSIjYzhmZmU4Ij48Y2lyY2xlIGN4PSI3OCIgY3k9Ijc2IiByPSI0Ii8+PGNpcmNsZSBjeD0iMTgwIiBjeT0iMTU1IiByPSIzIi8+PGNpcmNsZSBjeD0iNzg0IiBjeT0iOTIiIHI9IjUiLz48Y2lyY2xlIGN4PSI3MzAiIGN5PSI0NDIiIHI9IjMiLz48Y2lyY2xlIGN4PSIxMTIiIGN5PSI0NTUiIHI9IjQiLz48Y2lyY2xlIGN4PSI4MjAiIGN5PSIzMzAiIHI9IjMiLz48Y2lyY2xlIGN4PSIzNDAiIGN5PSI1NSIgcj0iMiIvPjxjaXJjbGUgY3g9IjU3MCIgY3k9IjQ5MCIgcj0iNCIvPjwvZz4KCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgwIDg1KSI+PHJlY3QgeD0iMTgiIHk9Ijg4IiB3aWR0aD0iNTEwIiBoZWlnaHQ9IjI0NSIgcng9IjEyMiIgZmlsbD0iIzQ3Yjg4ZSIgZmlsbC1vcGFjaXR5PSIuMjIiIHN0cm9rZT0iI2E1ZjRkMiIgc3Ryb2tlLXdpZHRoPSIxOCIvPjxyZWN0IHg9IjQwIiB5PSIxMDgiIHdpZHRoPSI0NjYiIGhlaWdodD0iMjA1IiByeD0iMTAyIiBmaWxsPSIjNDNhOGFhIiBmaWxsLW9wYWNpdHk9Ii4yNSIgc3Ryb2tlPSIjNWZlMGMxIiBzdHJva2Utd2lkdGg9IjkiLz48cGF0aCBkPSJNMTQwIDIwOCBDMTgzIDEzMCAyNDQgMjgwIDI5MiAyMDAgUzQwMCAxNDAgNDM2IDIxNSBTMzc0IDMwMCAzMTIgMjQwIFMyMjAgMTYwIDE3MSAyNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4ZDRmZiIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGcgZmlsbD0iI2E5ZjRkNSI+PGNpcmNsZSBjeD0iMTU1IiBjeT0iMTYwIiByPSIxMiIvPjxjaXJjbGUgY3g9IjM2NSIgY3k9IjE0NSIgcj0iOSIvPjxjaXJjbGUgY3g9IjQyMCIgY3k9IjI2MiIgcj0iMTEiLz48Y2lyY2xlIGN4PSIyMTUiIGN5PSIyNzYiIHI9IjgiLz48L2c+PC9nPgo8ZyBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2VhZmZmNCI+PHBhdGggZD0iTTU5NSAxNDAgSDcwMCIgc3Ryb2tlPSIjOWNmMmQwIiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSI3MTAiIHk9IjE0OCI+VGjDoG5oIHThur8gYsOgbzwvdGV4dD48cGF0aCBkPSJNNTYwIDIxNSBINzAwIiBzdHJva2U9IiM5Y2YyZDAiIHN0cm9rZS13aWR0aD0iNCIvPjx0ZXh0IHg9IjcxMCIgeT0iMjIzIj5Nw6BuZyB04bq/IGLDoG88L3RleHQ+PHBhdGggZD0iTTUzMCAyODAgSDcwMCIgc3Ryb2tlPSIjOWNmMmQwIiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSI3MTAiIHk9IjI4OCI+VsO5bmcgbmjDom48L3RleHQ+PHBhdGggZD0iTTQ3NSAzNDUgSDcwMCIgc3Ryb2tlPSIjOWNmMmQwIiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSI3MTAiIHk9IjM1MyI+Q2jhuqV0IHThur8gYsOgbzwvdGV4dD48L2c+Cjwvc3ZnPg=="/>
+<figcaption><span>Hình ảnh minh họa đi kèm nội dung bài học.</span><small><a href="https://unsplash.com/" rel="noopener noreferrer" target="_blank">Minh họa cấu tạo tế bào vi khuẩn</a></small></figcaption>
+</figure>
+<div class="eco-points">
+<div class="eco-point"><span class="eco-point-icon">🫁</span><span><strong>Thành tế bào</strong><span>Bao bên ngoài, giúp bảo vệ và định hình tế bào.</span></span></div>
+<div class="eco-point"><span class="eco-point-icon">🐦</span><span><strong>Màng tế bào</strong><span>Bao bọc phần tế bào chất.</span></span></div>
+<div class="eco-point"><span class="eco-point-icon">🌼</span><span><strong>Chất tế bào và vùng nhân</strong><span>Chứa các thành phần hoạt động và vật chất di truyền.</span></span></div>
+</div>
+</div>
+<p class="eco-note">Các thành phần chính gồm thành tế bào, màng tế bào, chất tế bào và vùng nhân.</p>
+</div>
+</section>
+<!-- SLIDE 07: Việc học sinh và cộng đồng có thể làm. -->
+<section aria-hidden="true" class="deck-slide" id="slide-7">
+<div class="eco-page">
+<p class="eco-kicker">06 · Bảo vệ sức khỏe</p>
+<h2 class="eco-title">Phòng tránh bệnh do vi khuẩn</h2>
+<p class="eco-lead">Giữ vệ sinh cá nhân, ăn uống an toàn và sử dụng thuốc đúng hướng dẫn giúp hạn chế bệnh do vi khuẩn gây ra.</p>
+<div class="eco-steps">
+<div class="eco-step"><span class="n">01</span><div><strong>Rửa tay đúng cách</strong><p>Rửa tay trước khi ăn và sau khi đi vệ sinh.</p></div></div>
+<div class="eco-step"><span class="n">02</span><div><strong>Ăn chín, uống sạch</strong><p>Không dùng thực phẩm ôi thiu; bảo quản thức ăn phù hợp.</p></div></div>
+<div class="eco-step"><span class="n">03</span><div><strong>Giữ môi trường sạch</strong><p>Vệ sinh nhà cửa, dụng cụ và nguồn nước.</p></div></div>
+<div class="eco-step"><span class="n">04</span><div><strong>Dùng thuốc đúng hướng dẫn</strong><p>Không tự ý sử dụng kháng sinh.</p></div></div>
+</div>
+<figure class="eco-photo-panel eco-photo-wide">
+<img alt="Minh họa các thói quen vệ sinh phòng bệnh do vi khuẩn" decoding="async" loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1pbmggaOG7jWEgY8OhYyB0aMOzaSBxdWVuIHBow7JuZyBi4buHbmggZG8gdmkga2h14bqpbiI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwYzNiMzUiLz48c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iIzEwMmYzYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwMjAyZCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9Im1pbnQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYzdmZmU0Ii8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiM1M2Q5YjEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMThmOWEiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJibHVlIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2I5ZjVmZiIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjNTNjOWU4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzk3OGJiIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0idmlvbGV0IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YwZDRmZiIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjYjQ4YWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzk1M2NhIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYxYjUiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZjZjOTZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzk4NjQzIi8+PC9saW5lYXJHcmFkaWVudD4KIDxyYWRpYWxHcmFkaWVudCBpZD0iaGFsbyI+PHN0b3Agc3RvcC1jb2xvcj0iIzdhZWJjMiIgc3RvcC1vcGFjaXR5PSIuMjQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YWViYzIiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiA8ZmlsdGVyIGlkPSJnbG93Ij48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxMiIgcmVzdWx0PSJiIi8+PGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJiIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPjwvZmlsdGVyPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNTYwIiByeD0iMzgiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjQ1MCIgY3k9IjI2NSIgcj0iMzAwIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CjxnIG9wYWNpdHk9Ii4yMiIgZmlsbD0iI2M4ZmZlOCI+PGNpcmNsZSBjeD0iNzgiIGN5PSI3NiIgcj0iNCIvPjxjaXJjbGUgY3g9IjE4MCIgY3k9IjE1NSIgcj0iMyIvPjxjaXJjbGUgY3g9Ijc4NCIgY3k9IjkyIiByPSI1Ii8+PGNpcmNsZSBjeD0iNzMwIiBjeT0iNDQyIiByPSIzIi8+PGNpcmNsZSBjeD0iMTEyIiBjeT0iNDU1IiByPSI0Ii8+PGNpcmNsZSBjeD0iODIwIiBjeT0iMzMwIiByPSIzIi8+PGNpcmNsZSBjeD0iMzQwIiBjeT0iNTUiIHI9IjIiLz48Y2lyY2xlIGN4PSI1NzAiIGN5PSI0OTAiIHI9IjQiLz48L2c+Cgo8ZyBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2VhZmZmNCI+CiA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MCA4MCkiPjxyZWN0IHdpZHRoPSIzNDAiIGhlaWdodD0iMTcwIiByeD0iMjgiIGZpbGw9IiNjOWZmZjAiIGZpbGwtb3BhY2l0eT0iLjA4IiBzdHJva2U9IiM5Y2YyZDAiIHN0cm9rZS1vcGFjaXR5PSIuNSIvPjxwYXRoIGQ9Ik05MiAxMDggQzYyIDcwIDkzIDQwIDEzMCA1NiBMMTkwIDkyIEMyMjAgMTEwIDIwMSAxNDYgMTcwIDE0MiBMMTA4IDEyOFoiIGZpbGw9InVybCgjbWludCkiIHN0cm9rZT0iI2Q1ZmZlOSIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHBhdGggZD0iTTE0NSA0NiBxMCAtMzUgMzAgLTE4IE0xOTUgNTQgcTE2IC0yOCAzNSAtNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYThlZGZmIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjx0ZXh0IHg9IjE3MCIgeT0iMTU1IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIj5S4busQSBUQVk8L3RleHQ+PC9nPgogPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDkwIDgwKSI+PHJlY3Qgd2lkdGg9IjM0MCIgaGVpZ2h0PSIxNzAiIHJ4PSIyOCIgZmlsbD0iI2M5ZmZmMCIgZmlsbC1vcGFjaXR5PSIuMDgiIHN0cm9rZT0iIzljZjJkMCIgc3Ryb2tlLW9wYWNpdHk9Ii41Ii8+PHBhdGggZD0iTTk1IDY1IFExNzAgMTggMjQ1IDY1IEwyMjYgMTE0IFExNzAgMTQ2IDExNCAxMTRaIiBmaWxsPSJ1cmwoI2dvbGQpIiBzdHJva2U9IiNmZmYwYzQiIHN0cm9rZS13aWR0aD0iNiIvPjxwYXRoIGQ9Ik0xMjYgODAgUTE3MCA1MiAyMTQgODAiIHN0cm9rZT0iI2ZmZjlkZiIgc3Ryb2tlLXdpZHRoPSI4IiBmaWxsPSJub25lIi8+PHRleHQgeD0iMTcwIiB5PSIxNTUiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiPsSCTiBDSMONTjwvdGV4dD48L2c+CiA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MCAyOTApIj48cmVjdCB3aWR0aD0iMzQwIiBoZWlnaHQ9IjE3MCIgcng9IjI4IiBmaWxsPSIjYzlmZmYwIiBmaWxsLW9wYWNpdHk9Ii4wOCIgc3Ryb2tlPSIjOWNmMmQwIiBzdHJva2Utb3BhY2l0eT0iLjUiLz48cGF0aCBkPSJNMTcwIDQ2IEMxMjUgMTAgNzAgNDQgODIgOTAgQzkyIDEyOCAxNDUgMTMwIDE3MCAxNTMgQzE5NSAxMzAgMjQ4IDEyOCAyNTggOTAgQzI3MCA0NCAyMTUgMTAgMTcwIDQ2WiIgZmlsbD0idXJsKCNtaW50KSIgc3Ryb2tlPSIjZDVmZmU5IiBzdHJva2Utd2lkdGg9IjYiLz48dGV4dCB4PSIxNzAiIHk9IjE1NSIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCI+R0nhu64gU+G6oENIPC90ZXh0PjwvZz4KIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ5MCAyOTApIj48cmVjdCB3aWR0aD0iMzQwIiBoZWlnaHQ9IjE3MCIgcng9IjI4IiBmaWxsPSIjYzlmZmYwIiBmaWxsLW9wYWNpdHk9Ii4wOCIgc3Ryb2tlPSIjOWNmMmQwIiBzdHJva2Utb3BhY2l0eT0iLjUiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDUgMzUpIHJvdGF0ZSgtMjggNjUgNDUpIj48cmVjdCB4PSIwIiB5PSIxMCIgd2lkdGg9IjEzMCIgaGVpZ2h0PSI2NSIgcng9IjMyIiBmaWxsPSJ1cmwoI2JsdWUpIiBzdHJva2U9IiNkNGY4ZmYiIHN0cm9rZS13aWR0aD0iNiIvPjxwYXRoIGQ9Ik02NSAxMiBWNzMiIHN0cm9rZT0iI2VhZmNmZiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PC9nPjx0ZXh0IHg9IjE3MCIgeT0iMTU1IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIj5Ew5lORyBUSFXhu5BDIMSQw5pORzwvdGV4dD48L2c+CjwvZz4KPC9zdmc+"/>
+<figcaption><span>Giữ vệ sinh cá nhân và môi trường giúp bảo vệ sức khỏe.</span><small><a href="https://unsplash.com/" rel="noopener noreferrer" target="_blank">Minh họa thói quen phòng bệnh</a></small></figcaption>
+</figure>
+</div>
+</section>
+<!-- SLIDE 09: Video 2 do Live&Learn giới thiệu. -->
+<section aria-hidden="true" class="deck-slide" id="slide-8">
+<div class="eco-page eco-video-page">
+<p class="eco-kicker">07 · Video ngắn</p>
+<h2 class="eco-title">Cùng khám phá thế giới vi khuẩn</h2>
+<p class="eco-lead" style="margin-left:auto; margin-right:auto;">Video khởi động KHTN 6 về vi khuẩn — thời lượng được trang giới thiệu ghi là 52 giây.</p>
+<div class="video-shell">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" class="video-frame" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/1RkDfEaqgMQ" title="Video AI khởi động Khoa học tự nhiên 6 Bài 27: Vi khuẩn"></iframe>
+</div>
+<a class="video-fallback" href="https://www.youtube.com/watch?v=1RkDfEaqgMQ" rel="noopener noreferrer" target="_blank">↗ Mở video trên YouTube nếu khung phát không tải được</a>
+<p class="eco-note" style="text-align:center;">Nguồn video và thời lượng: Hoatieu, trang “Video AI khởi động Khoa học tự nhiên 6 Bài 27: Vi khuẩn”.</p>
+</div>
+</section>
+<!-- SLIDE 10: Thông điệp. -->
+<section aria-hidden="true" class="deck-slide" id="slide-9">
+<div class="eco-page" style="text-align:center;">
+<p class="eco-kicker">08 · Ghi nhớ</p>
+<h2 class="eco-title" style="font-size:clamp(38px,6vw,72px);">Điều cần nhớ nhất</h2>
+<p class="eco-lead" style="margin-left:auto; margin-right:auto;">Vi khuẩn có kích thước hiển vi, nhiều hình dạng và phân bố rộng rãi. Chúng là tế bào nhân sơ, có thành tế bào, màng tế bào, chất tế bào và vùng nhân. Một số loài giúp phân hủy chất hữu cơ, chế biến thực phẩm lên men và hỗ trợ hệ tiêu hóa; một số loài gây bệnh, làm hỏng thực phẩm. Hãy rửa tay, ăn chín uống sạch, giữ môi trường sạch và không tự ý sử dụng kháng sinh.</p>
+<div aria-hidden="true" class="closing-art"><span class="glow-ring"></span><span class="glow-ring"></span><span class="glow-ring"></span><span class="closing-leaf">🌿</span></div>
+</div>
+</section>
+<!-- SLIDE 11: Cảm ơn. -->
+<section aria-hidden="true" class="deck-slide" id="slide-10">
+<div class="eco-page" style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:65vh;">
+<p class="eco-kicker">KHTN 6A10 · SINH HỌC · KẾT THÚC</p>
+<h2 class="eco-title" style="font-size:clamp(42px,7vw,82px);">Cảm ơn!</h2>
+<p class="eco-lead" style="margin-left:auto; margin-right:auto;">Cảm ơn cô (thầy) và các bạn đã lắng nghe.</p>
+<div aria-hidden="true" class="closing-art"><span class="glow-ring"></span><span class="glow-ring"></span><span class="glow-ring"></span><span class="closing-leaf">🌿</span></div>
+</div>
+</section>
 </main>
-<div class="controls"><button class="btn" id="prev">← Trước</button><span class="count" id="count">1 / 9</span><button class="btn primary" id="next">Tiếp →</button></div><div class="progress" id="progress"></div>
+<nav aria-label="Điều hướng slide" class="slide-nav">
+<button aria-label="Quay lại slide trước" class="nav-button" hidden="" id="prevSlide" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg>
+<span>Trước</span>
+</button>
+<span aria-live="polite" class="slide-count" id="slideCount">01 / 10</span>
+<button aria-label="Sang slide tiếp theo" class="nav-button" id="nextSlide" type="button">
+<span>Tiếp theo</span>
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg>
+</button>
+</nav>
 <script>
-const slides=[...document.querySelectorAll('.slide')];let current=0;
-const count=document.getElementById('count'),progress=document.getElementById('progress'),prev=document.getElementById('prev'),next=document.getElementById('next');
-function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));count.textContent=(current+1)+' / '+slides.length;progress.style.width=((current+1)/slides.length*100)+'%';prev.disabled=current===0;next.disabled=current===slides.length-1;}
-prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));
-document.addEventListener('keydown',e=>{if(['ArrowRight',' ','Enter'].includes(e.key)){e.preventDefault();show(current+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(current-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});
-let x0=null;document.addEventListener('touchstart',e=>{x0=e.changedTouches[0].clientX},{passive:true});document.addEventListener('touchend',e=>{if(x0===null)return;let dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)show(current+(dx<0?1:-1));x0=null},{passive:true});show(0);
+  (() => {
+    const slides = [...document.querySelectorAll('.deck-slide')];
+    const previous = document.getElementById('prevSlide');
+    const next = document.getElementById('nextSlide');
+    const count = document.getElementById('slideCount');
+    let active = 0;
+    let locked = false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const transitionTime = reducedMotion ? 0 : 850;
+
+    function showSlide(index) {
+      if (locked || index < 0 || index >= slides.length || index === active) return;
+      locked = true;
+      const oldIndex = active;
+      active = index;
+
+      slides.forEach((slide, i) => {
+        slide.classList.remove('is-before', 'is-after');
+        if (i === active) {
+          slide.classList.add('is-active');
+          slide.setAttribute('aria-hidden', 'false');
+        } else {
+          slide.classList.remove('is-active');
+          slide.classList.add(i < active ? 'is-before' : 'is-after');
+          slide.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      count.textContent = `${String(active + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      previous.hidden = active === 0;
+      next.hidden = active === slides.length - 1;
+      window.setTimeout(() => { locked = false; }, transitionTime);
+    }
+
+    function bindNavButton(button, direction) {
+      button.addEventListener('click', () => showSlide(active + direction));
+    }
+
+    bindNavButton(previous, -1);
+    bindNavButton(next, 1);
+
+    // Highlight and gentle glass tilt follow mouse/pen movement; touch gets a soft press.
+    [previous, next].forEach(button => {
+      const resetGlass = () => {
+        button.classList.remove('is-hovered', 'is-pressed');
+        button.style.setProperty('--pointer-x', '50%');
+        button.style.setProperty('--pointer-y', '50%');
+        button.style.setProperty('--tilt-x', '0deg');
+        button.style.setProperty('--tilt-y', '0deg');
+      };
+      button.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'touch') button.classList.add('is-hovered');
+      });
+      button.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch') return;
+        const rect = button.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+        button.style.setProperty('--pointer-x', `${(x * 100).toFixed(1)}%`);
+        button.style.setProperty('--pointer-y', `${(y * 100).toFixed(1)}%`);
+        button.style.setProperty('--tilt-y', `${((x - .5) * 7).toFixed(2)}deg`);
+        button.style.setProperty('--tilt-x', `${((.5 - y) * 6).toFixed(2)}deg`);
+      });
+      button.addEventListener('pointerleave', resetGlass);
+      button.addEventListener('pointerdown', () => button.classList.add('is-pressed'));
+      button.addEventListener('pointerup', () => button.classList.remove('is-pressed'));
+      button.addEventListener('pointercancel', resetGlass);
+      button.addEventListener('blur', resetGlass);
+    });
+
+    window.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'Enter') {
+        // Enter chuyển tiếp khi đang tập trung trên slide; nút điều hướng vẫn dùng Enter bình thường.
+        const target = event.target;
+        if (target instanceof Element && target.closest('button, a, input, textarea, select, iframe, [contenteditable="true"]')) return;
+        event.preventDefault();
+        showSlide(active + 1);
+      } else if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
+        event.preventDefault(); showSlide(active + 1);
+      } else if (['ArrowLeft', 'PageUp'].includes(event.key)) {
+        event.preventDefault(); showSlide(active - 1);
+      }
+    });
+
+    // Nhấp ở bất kỳ vị trí nào trên slide để sang trang kế tiếp.
+    // Bỏ qua các nút/điều khiển để nút "Trước" không bị kích hoạt hai lần.
+    document.addEventListener('click', event => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('button, a, input, textarea, select, [contenteditable="true"]')) return;
+      showSlide(active + 1);
+    });
+
+    let touchStartX = null;
+    document.addEventListener('touchstart', event => {
+      // Chạm/kéo nút điều hướng không được hiểu nhầm thành thao tác vuốt slide.
+      if (event.target instanceof Element && event.target.closest('.nav-button')) {
+        touchStartX = null;
+        return;
+      }
+      if (event.touches.length === 1) touchStartX = event.touches[0].clientX;
+    }, { passive: true });
+    document.addEventListener('touchend', event => {
+      if (touchStartX === null) return;
+      const deltaX = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(deltaX) > 65) showSlide(deltaX < 0 ? active + 1 : active - 1);
+      touchStartX = null;
+    }, { passive: true });
+  })();
+  </script>
+
+<div aria-hidden="true" aria-labelledby="detailHeading" aria-modal="true" class="detail-overlay" id="detailOverlay" role="dialog">
+  <div class="detail-brand" aria-label="KHTN 6A10 Sinh học">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 3h6M10 3v7.2l-5.1 8.2A1.7 1.7 0 0 0 6.35 21h11.3a1.7 1.7 0 0 0 1.45-2.6L14 10.2V3"/>
+      <path d="M7.1 16h9.8"/>
+    </svg>
+    <span>KHTN 6A10</span><small>SINH HỌC</small>
+  </div>
+  <div class="detail-visual" id="detailVisual"></div>
+  <h2 class="detail-heading" id="detailHeading"></h2>
+  <div class="detail-expanded-content" id="detailContent"></div>
+  <div class="detail-back-wrap">
+    <button aria-label="Quay lại nội dung slide" class="nav-button detail-back-button" id="detailBack" type="button">
+      <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg>
+      <span>Quay lại</span>
+    </button>
+  </div>
+</div>
+
+
+<script>
+(() => {
+  const overlay = document.getElementById('detailOverlay');
+  const visual = document.getElementById('detailVisual');
+  const heading = document.getElementById('detailHeading');
+  const content = document.getElementById('detailContent');
+  const backButton = document.getElementById('detailBack');
+  if (!overlay || !visual || !heading || !content || !backButton) return;
+
+  let lastTrigger = null;
+  let oldBodyOverflow = '';
+  let artIndex = 0;
+
+  function makeBacteriaArt(index, title = '') {
+    const t = String(title).toLocaleLowerCase('vi');
+    const common = '<defs><linearGradient id="bacBg' + index + '" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#c9fff0"/><stop offset=".48" stop-color="#53d9b1"/><stop offset="1" stop-color="#278c9a"/></linearGradient><linearGradient id="bacBlue' + index + '"><stop stop-color="#c9f7ff"/><stop offset="1" stop-color="#428fc6"/></linearGradient><linearGradient id="bacGold' + index + '"><stop stop-color="#fff1b5"/><stop offset="1" stop-color="#d99a51"/></linearGradient></defs><circle cx="190" cy="130" r="118" fill="#56ddb5" opacity=".08"/>';
+    let motif = '';
+    if (t.includes('trong tự nhiên') || t.includes('khắp nơi')) {
+      motif = '<rect x="55" y="43" width="270" height="174" rx="26" fill="#d7fff2" fill-opacity=".07" stroke="#a7f4d1" stroke-opacity=".55" stroke-width="3"/><path d="M72 100 Q190 78 308 100 M72 157 Q190 136 308 157" stroke="#8de8d1" stroke-width="4" fill="none"/><g fill="url(#bacBlue' + index + ')" stroke="#d8fbff" stroke-width="3"><circle cx="112" cy="80" r="13"/><circle cx="249" cy="83" r="10"/><circle cx="143" cy="133" r="11"/><circle cx="274" cy="139" r="14"/><circle cx="110" cy="184" r="12"/><circle cx="230" cy="183" r="10"/></g>';
+    } else if (t.includes('cơ thể sinh vật')) {
+      motif = '<circle cx="190" cy="95" r="34" fill="url(#bacGold' + index + ')" stroke="#fff0c4" stroke-width="4"/><path d="M130 218 Q134 143 190 143 Q246 143 250 218Z" fill="#5bc5ae" stroke="#c7ffe8" stroke-width="5"/><g fill="#c9f7ff" stroke="#438fc6" stroke-width="3"><circle cx="116" cy="116" r="13"/><circle cx="274" cy="89" r="11"/><circle cx="284" cy="188" r="13"/><circle cx="91" cy="198" r="9"/></g>';
+    } else if (t.includes('hình dạng')) {
+      motif = '<g fill="url(#bacBlue' + index + ')" stroke="#d7fbff" stroke-width="4"><circle cx="90" cy="85" r="29"/><circle cx="165" cy="90" r="25"/><circle cx="250" cy="82" r="29"/></g><rect x="45" y="154" width="112" height="34" rx="17" fill="url(#bacBg' + index + ')" stroke="#d7ffeb" stroke-width="3"/><path d="M190 170 C205 110 235 110 250 170 S300 230 320 164" fill="none" stroke="#cba9ff" stroke-width="19" stroke-linecap="round"/><path d="M190 170 C205 110 235 110 250 170 S300 230 320 164" fill="none" stroke="#f0e4ff" stroke-width="4" stroke-linecap="round"/>' ;
+    } else if (t.includes('hình que')) {
+      motif = '<rect x="42" y="91" width="296" height="83" rx="41" fill="url(#bacBg' + index + ')" stroke="#d6ffeb" stroke-width="5"/><path d="M48 130 C8 93 10 68 -15 60 M330 130 C365 145 360 166 390 176" stroke="#a7efd2" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M80 124 Q190 92 300 135" fill="none" stroke="#effff8" stroke-width="8" opacity=".65" stroke-linecap="round"/>';
+    } else if (t.includes('hình cầu')) {
+      motif = '<g fill="url(#bacBlue' + index + ')" stroke="#d7fbff" stroke-width="4"><circle cx="126" cy="108" r="43"/><circle cx="205" cy="88" r="38"/><circle cx="252" cy="153" r="43"/><circle cx="166" cy="174" r="39"/></g><g fill="#fff" opacity=".65"><circle cx="112" cy="93" r="10"/><circle cx="192" cy="75" r="8"/><circle cx="238" cy="139" r="10"/></g>';
+    } else if (t.includes('hình xoắn')) {
+      motif = '<path d="M35 133 C59 28 119 28 143 133 S227 238 251 133 S311 28 347 133" fill="none" stroke="#8061ca" stroke-width="35" stroke-linecap="round"/><path d="M35 133 C59 28 119 28 143 133 S227 238 251 133 S311 28 347 133" fill="none" stroke="#e5d6ff" stroke-width="7" stroke-linecap="round"/>';
+    } else if (t.includes('dấu phẩy')) {
+      motif = '<path d="M92 76 C180 38 291 89 268 160 C251 205 188 206 162 246 C135 287 83 259 110 222 C130 194 171 181 178 146 C185 111 129 105 101 126 C55 161 31 103 92 76Z" fill="url(#bacGold' + index + ')" stroke="#fff0c4" stroke-width="5"/>';
+    } else if (t.includes('thành tế bào') || t.includes('màng tế bào') || t.includes('vùng nhân') || t.includes('chất tế bào') || t.includes('tế bào đơn giản')) {
+      motif = '<rect x="38" y="81" width="304" height="106" rx="53" fill="#52c99d" fill-opacity=".24" stroke="#b7f7d8" stroke-width="12"/><rect x="52" y="94" width="276" height="80" rx="40" fill="#5ab8bd" fill-opacity=".24" stroke="#64e5c5" stroke-width="5"/><path d="M100 135 C126 90 163 180 191 130 S252 102 284 145" fill="none" stroke="#e6d5ff" stroke-width="9" stroke-linecap="round"/><g fill="#bdf5dc"><circle cx="91" cy="113" r="7"/><circle cx="270" cy="113" r="7"/><circle cx="300" cy="158" r="6"/></g>';
+    } else if (t.includes('phòng tránh') || t.includes('bệnh do vi khuẩn')) {
+      motif = '<g><path d="M70 190 Q65 128 104 102 L145 128 L172 90 L195 120 L217 94 L244 128 L276 112 L308 155 Q288 224 214 226 H130Z" fill="url(#bacBg' + index + ')" stroke="#d7ffeb" stroke-width="5"/><path d="M110 72 q-15 -24 0 -38 M167 60 q0 -27 19 -36 M235 69 q14 -24 30 -15" fill="none" stroke="#b9f3ff" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="218" r="12" fill="#fff0bb"/><circle cx="280" cy="213" r="12" fill="#fff0bb"/></g>' ;
+    } else if (t.includes('rửa tay')) {
+      motif = '<path d="M95 183 C73 141 92 111 113 120 L130 151 L135 73 Q137 48 156 51 Q174 54 172 77 L174 132 L186 87 Q195 66 212 74 Q227 82 218 101 L207 145 L229 121 Q248 109 258 127 Q266 142 249 158 L207 204 Q180 229 145 219Z" fill="url(#bacBg' + index + ')" stroke="#d7ffea" stroke-width="5"/><path d="M109 61 q-18 -26 0 -42 M155 40 q0 -26 20 -36 M220 52 q15 -23 31 -16" fill="none" stroke="#a8eaff" stroke-width="6" stroke-linecap="round"/>';
+    } else if (t.includes('ăn chín')) {
+      motif = '<path d="M64 142 Q190 224 316 142 L298 195 Q190 257 82 195Z" fill="#3b7c77" stroke="#c4ffeb" stroke-width="5"/><path d="M87 138 Q190 76 293 138 Q190 191 87 138Z" fill="url(#bacGold' + index + ')" stroke="#fff1c3" stroke-width="5"/><path d="M135 126 Q190 95 245 126" fill="none" stroke="#fff9df" stroke-width="8" stroke-linecap="round"/>';
+    } else if (t.includes('môi trường') || t.includes('giữ môi trường')) {
+      motif = '<path d="M190 218 C140 165 76 164 70 109 C64 61 121 45 190 111 C259 45 316 61 310 109 C304 164 240 165 190 218Z" fill="url(#bacBg' + index + ')" stroke="#d7ffeb" stroke-width="5"/><path d="M190 211 V116 M190 153 Q142 101 109 104 M190 168 Q235 112 272 104" fill="none" stroke="#f2fff8" stroke-width="6" stroke-linecap="round"/>';
+    } else if (t.includes('thuốc')) {
+      motif = '<g transform="rotate(-28 190 130)"><rect x="84" y="92" width="212" height="80" rx="40" fill="url(#bacBlue' + index + ')" stroke="#e0fbff" stroke-width="5"/><path d="M190 94 V170" stroke="#f4ffff" stroke-width="5"/></g><path d="M72 67 L93 48 M286 202 L310 219" stroke="#b8f5da" stroke-width="6" stroke-linecap="round"/>';
+    } else {
+      motif = '<g fill="url(#bacBg' + index + ')" stroke="#d7ffeb" stroke-width="4"><circle cx="132" cy="128" r="42"/><circle cx="224" cy="104" r="34"/><circle cx="245" cy="176" r="39"/></g><path d="M47 200 Q95 150 122 214 T205 207 T320 197" fill="none" stroke="#c9efff" stroke-width="6" stroke-linecap="round"/>';
+    }
+    const dots = Array.from({length:10}, (_, i) => '<circle cx="' + (24 + ((i*43 + index*17)%332)) + '" cy="' + (18 + ((i*31 + index*13)%224)) + '" r="' + (2 + (i%3)) + '" fill="#d9ffec" opacity=".72"/>').join('');
+    return '<svg viewBox="0 0 380 260" role="img" aria-label="Minh họa kiến thức về vi khuẩn" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bacBg' + index + '" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#c9fff0"/><stop offset=".48" stop-color="#53d9b1"/><stop offset="1" stop-color="#278c9a"/></linearGradient><linearGradient id="bacBlue' + index + '"><stop stop-color="#c9f7ff"/><stop offset="1" stop-color="#428fc6"/></linearGradient><linearGradient id="bacGold' + index + '"><stop stop-color="#fff1b5"/><stop offset="1" stop-color="#d99a51"/></linearGradient></defs><circle cx="190" cy="130" r="124" fill="#58dfb4" opacity=".08"/>' + dots + motif + '</svg>';
+  }
+
+  function getTitle(trigger) {
+    const local = trigger.querySelector('h3, .member-task, .toc-item strong, .eco-point strong, .eco-step strong, .eco-title, h1');
+    if (local && local.textContent.trim()) return local.textContent.trim();
+    const slide = trigger.closest('.deck-slide');
+    const title = slide && slide.querySelector('.eco-title, .members-title, h1');
+    if (title && title.textContent.trim()) return title.textContent.trim();
+    return 'Thông tin chi tiết';
+  }
+
+  function makeVisual(trigger) {
+    visual.replaceChildren();
+    const image = trigger.querySelector('img');
+    if (image && (image.currentSrc || image.getAttribute('src'))) {
+      const large = document.createElement('img');
+      large.src = image.currentSrc || image.getAttribute('src');
+      large.alt = image.alt || 'Hình minh họa';
+      large.className = 'is-photo';
+      visual.appendChild(large);
+      return;
+    }
+    const thumb = trigger.querySelector(':scope > .detail-thumb');
+    if (thumb) visual.innerHTML = thumb.innerHTML;
+    else visual.innerHTML = makeBacteriaArt(artIndex++, getTitle(trigger));
+  }
+
+  function cleanDetailClone(node) {
+    if (!node) return null;
+    const copy = node.cloneNode(true);
+    const all = [copy, ...copy.querySelectorAll('*')];
+    all.forEach(element => {
+      if (element.classList) element.classList.remove('detail-trigger');
+      element.removeAttribute('role');
+      element.removeAttribute('tabindex');
+      element.removeAttribute('aria-haspopup');
+      element.removeAttribute('aria-label');
+    });
+    copy.querySelectorAll('.detail-thumb').forEach(item => item.remove());
+    return copy;
+  }
+
+  function buildFullTopicContent(trigger) {
+    const slide = trigger.closest('.deck-slide');
+    if (!slide) return cleanDetailClone(trigger);
+    const source = document.createElement('div');
+    source.className = 'detail-topic-source';
+    const add = selector => {
+      const node = slide.querySelector(selector);
+      const copy = cleanDetailClone(node);
+      if (copy) source.appendChild(copy);
+    };
+
+    switch (slide.id) {
+      case 'slide-4':
+        add('.eco-layout');
+        add('.eco-note');
+        break;
+      case 'slide-5':
+        add('.eco-lead');
+        add('.eco-cards');
+        add('.eco-stat');
+        break;
+      case 'slide-6':
+        add('.eco-lead');
+        add('.eco-layout');
+        add('.eco-note');
+        break;
+      case 'slide-7':
+        add('.eco-lead');
+        add('.eco-steps');
+        add('.eco-photo-panel');
+        break;
+      case 'slide-9':
+        add('.eco-lead');
+        break;
+      default:
+        return cleanDetailClone(trigger);
+    }
+    return source.childNodes.length ? source : cleanDetailClone(trigger);
+  }
+
+  function openDetail(trigger) {
+    lastTrigger = trigger;
+    heading.textContent = getTitle(trigger);
+    makeVisual(trigger);
+    const fullContent = buildFullTopicContent(trigger);
+    if (fullContent instanceof DocumentFragment) content.replaceChildren(fullContent);
+    else content.replaceChildren(fullContent);
+    oldBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('detail-open');
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    backButton.focus({preventScroll:true});
+  }
+
+  function closeDetail() {
+    if (!overlay.classList.contains('is-open')) return;
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('detail-open');
+    document.body.style.overflow = oldBodyOverflow;
+    content.replaceChildren();
+    visual.replaceChildren();
+    if (lastTrigger) lastTrigger.focus({preventScroll:true});
+  }
+
+  const triggers = [
+    '#slide-4 .eco-lead', '#slide-4 .eco-point',
+    '#slide-5 .eco-lead', '#slide-5 .eco-card',
+    '#slide-6 .eco-lead', '#slide-6 .eco-point',
+    '#slide-7 .eco-lead', '#slide-7 .eco-step',
+    '#slide-9 .eco-lead'
+  ].join(',');
+
+  document.querySelectorAll(triggers).forEach((element, index) => {
+    element.classList.add('detail-trigger');
+    element.setAttribute('role', 'button');
+    element.setAttribute('tabindex', '0');
+    element.setAttribute('aria-haspopup', 'dialog');
+    element.setAttribute('aria-label', 'Nhấn để xem đầy đủ: ' + getTitle(element));
+    if (!element.querySelector('img') && !element.querySelector(':scope > .detail-thumb') && !element.querySelector('.intro-illustration svg')) {
+      const thumb = document.createElement(element.tagName === 'P' ? 'span' : 'div');
+      thumb.className = 'detail-thumb';
+      thumb.setAttribute('aria-hidden', 'true');
+      thumb.innerHTML = makeBacteriaArt(index, getTitle(element));
+      if (element.tagName === 'P' || element.classList.contains('eco-stat')) {
+        const previewText = document.createElement('span');
+        previewText.className = 'detail-preview-text';
+        while (element.firstChild) previewText.appendChild(element.firstChild);
+        element.appendChild(thumb);
+        element.appendChild(previewText);
+      } else {
+        element.insertBefore(thumb, element.firstChild);
+      }
+    }
+    element.addEventListener('click', event => {
+      if (event.target instanceof Element && event.target.closest('a')) return;
+      event.preventDefault();
+      event.stopPropagation();
+      openDetail(element);
+    });
+    element.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        event.stopPropagation();
+        openDetail(element);
+      }
+    });
+  });
+
+  backButton.addEventListener('click', closeDetail);
+  overlay.addEventListener('click', event => event.stopPropagation());
+  overlay.addEventListener('touchstart', event => event.stopPropagation(), {passive:true});
+  overlay.addEventListener('touchend', event => event.stopPropagation(), {passive:true});
+  document.addEventListener('keydown', event => {
+    if (!overlay.classList.contains('is-open')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault(); event.stopImmediatePropagation(); closeDetail();
+    } else if (['ArrowRight','ArrowLeft','PageDown','PageUp',' '].includes(event.key)) {
+      event.preventDefault(); event.stopImmediatePropagation();
+    }
+  }, true);
+
+  /* Nút quay lại dùng đúng hiệu ứng kính, ánh sáng và tương tác con trỏ của nút điều hướng. */
+  const resetGlass = () => {
+    backButton.classList.remove('is-hovered','is-pressed');
+    backButton.style.setProperty('--pointer-x','50%');
+    backButton.style.setProperty('--pointer-y','50%');
+    backButton.style.setProperty('--tilt-x','0deg');
+    backButton.style.setProperty('--tilt-y','0deg');
+  };
+  backButton.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch') backButton.classList.add('is-hovered');
+  });
+  backButton.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    const rect = backButton.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+    backButton.style.setProperty('--pointer-x', `${(x*100).toFixed(1)}%`);
+    backButton.style.setProperty('--pointer-y', `${(y*100).toFixed(1)}%`);
+    backButton.style.setProperty('--tilt-y', `${((x-.5)*7).toFixed(2)}deg`);
+    backButton.style.setProperty('--tilt-x', `${((.5-y)*6).toFixed(2)}deg`);
+  });
+  backButton.addEventListener('pointerleave', resetGlass);
+  backButton.addEventListener('pointerdown', () => backButton.classList.add('is-pressed'));
+  backButton.addEventListener('pointerup', () => backButton.classList.remove('is-pressed'));
+  backButton.addEventListener('pointercancel', resetGlass);
+  backButton.addEventListener('blur', resetGlass);
+})();
 </script>
-</body></html>
+
+</body>
+</html>
